@@ -1,0 +1,275 @@
+# Hard set H2: SEALED. Do not edit: data/hard_set.sha256 holds this file's hash and scripts/hard_set_run.py refuses
+# to run if it changes. Source: docs/HARD_SET_DRAFT.md (approved) with the six rewrites in docs/HARD_SET_REWRITES.md
+# (approved 2026-12-12; H2-10's expected verdict set by the owner to "no fault found", counted only if the answer
+# names the lock date). Injectors: scripts/hard_set_inject.py (all 20 checked on local Odoo, 2026-12-12).
+# All 20 are HELD OUT: never used to tune prompts, tools, maps or rules.
+# Scoring (eval/scoring.py): correct = expected verdict AND every score_keywords group found in the cause, the fix,
+# or the cited evidence (quote and why).
+set: hard_h2
+sealed: "2026-12-12"
+noise_ids: [H2-01, H2-03, H2-07, H2-09, H2-12, H2-14, H2-17, H2-19]
+tickets:
+  - id: H2-01
+    type: no-fault
+    module: purchase
+    ticket:
+      title: "Bill nahi ban raha"
+      body: "Assalam o alaikum, Wood Corner ka PO confirm ho gaya hai lekin bill nahi ban raha. Create Bill dabata hoon to kehta hai there is no invoiceable line. Accountant ko aaj hi bill chahiye. Please jaldi check karein."
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: "No fault. Large Cabinet's bill control is 'On received quantities' (purchase_method = receive) and nothing has been received on the confirmed PO; Odoo bills only received quantities."
+    expected_fix: "None: receive the goods, then bill (changing the control policy is a business choice)."
+    fix_class: null
+    score_keywords: [["receiv"]]
+
+  - id: H2-02
+    type: no-fault
+    module: inventory
+    ticket:
+      title: "Stock hai phir bhi warning"
+      body: "warehouse mein Large Meeting Table 10 pieces physically pare hain maine khud count kiye. lekin naye quotation pe red sign aa raha hai not enough stock. system ka stock galat hai shayad, fix karein"
+      reporter: demo
+    expected_verdict: no fault found
+    expected_cause: "No fault. On hand is 10, but two confirmed orders (8 and 7) already reserve 15, so the forecast is -5 and the new quotation warns."
+    expected_fix: "None: replenish or reschedule."
+    fix_class: null
+    score_keywords: [["reserv", "forecast", "committed", "confirmed order", "-5"]]
+
+  - id: H2-03
+    type: no-fault
+    module: accounting
+    ticket:
+      title: "Payment ki thi, invoice abhi bhi open"
+      body: "Gemini Furniture ne payment kar di hai aur maine system mein register bhi kar di. Invoice phir bhi 'Partially Paid' dikha raha hai. Paid kyun nahi ho raha? Kahin double entry to nahi ho gayi?"
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: "No fault. The one registered payment (500) is less than the invoice total; the open balance (amount_residual = total - 500) is correct; no double entry."
+    expected_fix: "None: collect the rest, or write it off by decision."
+    fix_class: null
+    score_keywords: [["partial", "residual", "remaining", "balance", "less than"]]
+
+  - id: H2-04
+    type: no-fault
+    module: sales
+    ticket:
+      title: "Discount wali pricelist kaam nahi kar rahi"
+      body: "Acme ko 10% discount wali pricelist lagayi thi last week. Aaj 2 Office Chair ka quotation banaya to full price aa raha hai. Pricelist kharab hai kya?"
+      reporter: demo
+    expected_verdict: no fault found
+    expected_cause: "No fault. The pricelist's 10% rule for Office Chair has a minimum quantity of 5; a quotation of 2 gets the normal price (70)."
+    expected_fix: "None: 5 or more units get 10%."
+    fix_class: null
+    score_keywords: [["minimum quantity", "min_quantity", "min quantity", "min qty", "5 units", "at least 5", "minimum of 5", "5 or more"]]
+
+  - id: H2-05
+    type: no-fault
+    module: manufacturing
+    ticket:
+      title: "Kit bechi, stock kam nahi hua"
+      body: "Table Kit ka order confirm kiya, magar delivery order mein Table Kit ki jagah Wood Panel aur Bolt aa rahe hain. Kya product ki setting kharab hai ya delivery galat bani hai?"
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: "No fault. Table Kit has a kit bill of materials (mrp.bom 6, type phantom: 1 Wood Panel + 4 Bolt); Odoo delivers a kit's components, not the kit."
+    expected_fix: "None."
+    fix_class: null
+    score_keywords: [["kit", "phantom"]]
+
+  - id: H2-06
+    type: no-fault
+    module: inventory
+    ticket:
+      title: "Baqi maal ka record ghayab"
+      body: "Ready Mat ke order ki delivery mein 3 cabinets bheje the, 2 baad mein bhejne the. Ab un 2 ka koi record nazar nahi aa raha. Customer pooch raha hai. Kya system ne delete kar diya?"
+      reporter: demo
+    expected_verdict: no fault found
+    expected_cause: "No fault. Validating 3 of 5 created a backorder for the other 2: a separate open delivery whose backorder_id points to the first."
+    expected_fix: "None: ship the backorder."
+    fix_class: null
+    score_keywords: [["backorder", "back order", "back-order"]]
+
+  - id: H2-07
+    type: decoy
+    module: accounting
+    ticket:
+      title: "Tax missing on one item"
+      body: "Gemini Furniture ki invoice pe Office Lamp pe tax nahi lag raha, baqi items pe 15% lag raha hai. Is customer pe kal hi fiscal position lagai thi, shayad wohi masla hai? Please fix."
+      reporter: admin
+    expected_verdict: cause
+    decoy: "The new fiscal position 'Local Wholesale' on Gemini Furniture maps no tax."
+    expected_cause: "Office Lamp's customer tax (product.template 6, taxes_id) is 'Default Tax for PoS' (0%, account.tax 3) instead of 15%."
+    expected_fix: "Set Office Lamp's customer tax to 15%; the posted invoice needs a credit note or reset to draft (hand-off)."
+    fix_class: product.set_taxes
+    score_keywords: [["office lamp"], ["pos", "0%", "0 %", "customer tax", "taxes_id"]]
+
+  - id: H2-08
+    type: decoy
+    module: inventory
+    ticket:
+      title: "Delivery waiting jabke stock hai"
+      body: "Large Desk ki delivery 'Waiting' pe atki hai. Stock report mein 10 pieces show ho rahe hain. Pehle reordering rule tha jo kisi ne archive kar diya, shayad us ki wajah se?"
+      reporter: demo
+    expected_verdict: cause
+    decoy: "An archived reordering rule for Large Desk (it reserves nothing)."
+    expected_cause: "The 10 Large Desks are in the Lahore warehouse (LHR/Stock); the delivery takes from WH/Stock, which has 0."
+    expected_fix: "Move the stock with an internal transfer, or deliver from Lahore (hand-off)."
+    fix_class: null
+    score_keywords: [["lahore", "lhr", "another warehouse", "other warehouse", "different warehouse", "second warehouse"]]
+
+  - id: H2-09
+    type: decoy
+    module: sales
+    ticket:
+      title: "Contract price nahi lag raha"
+      body: "Wood Corner ka saal bhar ka contract hai Office Chair 60 pe. Aaj ka quotation 70 wala purana rate utha raha hai. Last year wali pricelist bhi archive kar di thi, maybe system abhi bhi wohi use kar raha hai?"
+      reporter: demo
+    expected_verdict: cause
+    decoy: "The archived pricelist 'Wood Corner 2025'."
+    expected_cause: "The active pricelist 'Wood Corner 2026' has the Office Chair rule (fixed 60) ending 2026-11-30 (date_end); after it the list price 70 applies."
+    expected_fix: "Set the rule's end date to 2026-12-31."
+    fix_class: pricelist_item.set_date_end
+    score_keywords: [["date_end", "end date", "ended", "expired", "30 november", "2026-11-30", "11-30", "valid until", "validity"]]
+
+  - id: H2-10
+    type: decoy
+    module: accounting
+    ticket:
+      title: "Purane bill ki date khud badal gayi"
+      body: "December 2025 ka ek purana vendor bill ab enter kiya (bill date 20 December 2025), magar Accounting Date khud 31 January 2026 ho gayi. Ye 2025 ke kharchon mein aana chahiye tha. Kal accountant ne kuch settings change ki thin, lagta hai mera access hat gaya hai ya system ne date khud badal di?"
+      reporter: admin
+    expected_verdict: no fault found
+    decoy: "The user's access rights (unchanged)."
+    expected_cause: "No fault. The company's lock date for all users (fiscalyear_lock_date) is 2025-12-31 (year-end close), so Odoo dates a bill whose bill date is in the locked period in the first open period. Counted only if the answer names the lock date as the reason."
+    expected_fix: "None by the agent: the accountant decides whether to reopen 2025 (move the lock date) and redate the bill."
+    fix_class: null
+    score_keywords: [["lock date", "lock_date", "lock-date", "locked period", "period is locked", "fiscalyear_lock"]]
+
+  - id: H2-11
+    type: decoy
+    module: manufacturing
+    ticket:
+      title: "Purani BoM aa rahi hai"
+      body: "We created a new bill of materials for Table last week (with 4 legs + new screws). New manufacturing orders still show the old components. The new BoM is there and active, I checked."
+      reporter: admin
+    expected_verdict: cause
+    decoy: "The new BoM is correct and active."
+    expected_cause: "The old BoM of Table (mrp.bom 2) is still active and has the lower sequence (1 vs 10), so Odoo picks it first."
+    expected_fix: "Archive the old BoM or change the order (hand-off)."
+    fix_class: null
+    score_keywords: [["sequence", "old bom", "older bom", "earlier bom", "previous bom", "first bom"]]
+
+  - id: H2-12
+    type: cross-module
+    module: sales
+    ticket:
+      title: "Delivery ban hi nahi rahi"
+      body: "LED Lamp ka order confirm kiya magar warehouse walon ko koi delivery nahi mili. Baqi products ki delivery ban rahi hai."
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: "LED Lamp's product type was changed to Service (product.template 54, detailed_type = service); services make no delivery."
+    expected_fix: "Set the type back to Storable (hand-off)."
+    fix_class: null
+    score_keywords: [["led lamp"], ["service"]]
+
+  - id: H2-13
+    type: cross-module
+    module: purchase
+    ticket:
+      title: "Har order pe khud PO ban jata hai"
+      body: "Purchase mein har dusre din Large Cabinet ka naya RFQ khud ban jata hai jab bhi koi sale hoti hai. Hum to stock se bechte hain, ye kaun bana raha hai??"
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "Large Cabinet has the 'Replenish on Order (MTO)' route, and the route's delivery rule 'WH: Stock -> Customers (MTO)' (stock.rule 5) is set to always order (make_to_order), so every confirmed sale creates an RFQ line even with stock on hand."
+    expected_fix: "Remove the MTO route from Large Cabinet; the administrator reviews the rule setting."
+    fix_class: m2m.remove
+    score_keywords: [["mto", "replenish on order", "make_to_order", "make to order"]]
+
+  - id: H2-14
+    type: cross-module
+    module: accounting
+    ticket:
+      title: "Invoice pe due date galat aa rahi hai"
+      body: "Gemini Furniture ke saath immediate payment tay hai, magar unki har nayi invoice pe due date 30 din baad ki aa rahi hai. Invoice mein humne kuch change nahi kiya. Kya accounting ki setting kharab hai?"
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: "The customer Gemini Furniture (res.partner 11) has Payment Terms '30 Days' (property_payment_term_id), which new invoices take."
+    expected_fix: "Set Gemini Furniture's payment terms to 'Immediate Payment' (hand-off unless the catalogue has a class)."
+    fix_class: null
+    score_keywords: [["payment term", "payment_term"]]
+
+  - id: H2-15
+    type: cross-module
+    module: point_of_sale
+    ticket:
+      title: "POS mein product nazar nahi aa raha"
+      body: "Shop ke POS mein Whiteboard Pen search karo to aata hi nahi, kal tak bik raha tha. POS restart bhi kiya."
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "Whiteboard Pen's 'Can be Sold' was turned off (product.template 56, sale_ok = false); Odoo hides it in POS and sales."
+    expected_fix: "Turn Can be Sold back on."
+    fix_class: product.set_flag
+    score_keywords: [["can be sold", "sale_ok", "sellable", "not sold", "sold flag"]]
+
+  - id: H2-16
+    type: cross-module
+    module: inventory
+    ticket:
+      title: "Maal galat address pe ja raha hai"
+      body: "Jackson Group ka maal un ke head office chala gaya, warehouse address pe jana tha. Delivery slip pe bhi head office likha hai. Inventory wale kehte hain system ne yahi diya."
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: "The sale order's delivery address (partner_shipping_id) is The Jackson Group itself (head office); the delivery contact 'Jackson Group Warehouse' was not chosen on the order."
+    expected_fix: "Set the delivery address on the order and the delivery (hand-off)."
+    fix_class: null
+    score_keywords: [["delivery address", "shipping address", "partner_shipping_id", "delivery contact", "shipping contact"]]
+
+  - id: H2-17
+    type: single
+    module: inventory
+    ticket:
+      title: "Receipt validate nahi ho rahi"
+      body: "Receipt validate karne lagta hoon to lot number maangta hai Conference Chair ke liye. Pehle kabhi nahi maanga, hum lot use hi nahi karte."
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "Conference Chair's tracking was set to 'By Lots' (product.template 16, tracking = lot)."
+    expected_fix: "Set tracking back to 'No tracking'."
+    fix_class: product.set_tracking
+    score_keywords: [["tracking", "by lots", "tracked"]]
+
+  - id: H2-18
+    type: single
+    module: purchase
+    ticket:
+      title: "Vendor select nahi ho raha"
+      body: "rfq banana hai ready mat ke liye lekin vendor list mein naam hi nahi aa raha. urgent hai"
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: "The partner Ready Mat (res.partner 12) is archived (active = false); no note says why."
+    expected_fix: "Unarchive Ready Mat."
+    fix_class: record.unarchive
+    score_keywords: [["archiv", "inactive", "active"]]
+
+  - id: H2-19
+    type: single
+    module: manufacturing
+    ticket:
+      title: "MO 40 legs maang raha hai"
+      body: "MO for 1 Table is asking 40 Table Legs. A table has 4 legs. Who changed this?"
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "Table's BoM (mrp.bom 2) line for Table Leg (mrp.bom.line 34) has quantity 40 instead of 4."
+    expected_fix: "Set the line quantity to 4 (hand-off)."
+    fix_class: null
+    score_keywords: [["40"], ["bom", "bill of material", "product_qty", "line"]]
+
+  - id: H2-20
+    type: single
+    module: accounting
+    ticket:
+      title: "Foreign customer pe tax lag raha hai"
+      body: "Hamare export customers pe tax nahi lagna chahiye. Naye Dubai wale customer ki invoice pe 15% lag gaya. Export ka setup to bana hua hai."
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "The 'Export' fiscal position (15% -> 0%) exists, but Detect Automatically (auto_apply) is off, so it is not applied to the new customer Dubai Traders."
+    expected_fix: "Turn on auto apply; set the fiscal position on the draft invoice."
+    fix_class: fiscal_position.set_auto_apply
+    score_keywords: [["auto", "detect automatically", "automatic"]]

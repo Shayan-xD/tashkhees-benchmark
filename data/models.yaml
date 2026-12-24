@@ -1,0 +1,266 @@
+# Model registry: which LLMs the agent, eval/run_eval.py, eval/compare.py, the Jira poller and
+# the approval app can use, by short name. See docs/MODELS.md.
+#
+# Each entry:
+#   name          short name used on the command line (python -m eval.compare --models <name>,...)
+#   provider      groq | openai | anthropic | gemini | openrouter | requesty | ollama (quota-error detection and docs)
+#   free          true for a free-tier model: billed 0, and only the FIRST key is used (one key per free provider)
+#   model         the provider's model id, sent as "model" and stored with each result
+#   base_url      OpenAI-compatible endpoint
+#   api_key_env   NAME of the .env variable that holds the key. Never the key itself.
+#   settings      optional request settings:
+#                   temperature        number, or null to leave it out (provider default)
+#                   max_output_tokens  cap on output tokens per LLM call (includes thinking/reasoning)
+#                   max_tokens_param   max_tokens (default) or max_completion_tokens
+#   tool_calling  yes | no | unverified (provider docs). "no" is skipped: the agent needs tools.
+#   verified      what was checked on the provider's own documentation, and when
+#
+# Several keys for the SAME model rotate automatically (GROQ_API_KEY, GROQ_API_KEY_2, ...;
+# agent/keys.py). A different model is never used unless model fallback is asked for explicitly.
+# Add a Groq model: python -m agent.models groq-models, then
+#   python -m agent.models add-groq <model_id> --tool-calling yes   (after checking the docs)
+#
+# An entry whose key variable is not set in .env is skipped with a message, never an error.
+# The default model is still GROQ_MODEL / LLM_BASE_URL / GROQ_API_KEY from .env (unchanged).
+
+models:
+  - name: gpt-oss-120b
+    provider: groq
+    model: openai/gpt-oss-120b
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: "2026-11-03 console.groq.com model page: id and tool use. Base URL is the one in use since day 1."
+
+  - name: gpt-5.6-luna
+    provider: openai
+    model: gpt-5.6-luna
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    tool_calling: yes
+    # Reasoning model: reasoning tokens count as output, so the cap is higher. temperature is left
+    # out because the model page does not say it is accepted (unverified).
+    settings: {temperature: null, max_output_tokens: 8192, max_tokens_param: max_completion_tokens}
+    verified: "2026-11-03 developers.openai.com model page: id, v1/chat/completions and function calling supported. temperature: unverified."
+
+  - name: gpt-5.6-terra
+    provider: openai
+    model: gpt-5.6-terra
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192, max_tokens_param: max_completion_tokens}
+    verified: "2026-11-03 developers.openai.com model page: id, v1/chat/completions and function calling supported. temperature: unverified."
+
+  - name: gpt-5.4-mini
+    provider: openai
+    model: gpt-5.4-mini
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192, max_tokens_param: max_completion_tokens}
+    verified: "2026-11-03 developers.openai.com model page: id, v1/chat/completions and function calling supported. temperature: unverified."
+
+  - name: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    base_url: https://api.anthropic.com/v1/
+    api_key_env: ANTHROPIC_API_KEY
+    tool_calling: yes
+    # Anthropic's OpenAI-compatibility page: on Claude 4.7 and later any temperature below 1 is a
+    # 400 error, so it is left out. Thinking is on by default on Claude 5 models, so the cap is higher.
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-11-03 platform.claude.com OpenAI SDK compatibility page: base URL, model id in supported list, tools and tool_calls supported, temperature rule, prompt caching NOT supported in this layer. tool_choice 'none': unverified."
+
+  - name: claude-sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    base_url: https://api.anthropic.com/v1/
+    api_key_env: ANTHROPIC_API_KEY
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-11-03 platform.claude.com OpenAI SDK compatibility page: as claude-haiku-5-5; Sonnet 5.5 rejects forced tool use ('required'), the agent only sends 'auto' or 'none'. tool_choice 'none': unverified."
+
+  - name: gemini-3.1-flash-lite
+    provider: gemini
+    model: gemini-3.1-flash-lite
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    tool_calling: yes
+    # temperature left at the provider default; thinking cannot be turned off on Gemini 3 models.
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-11-03 aistudio.google.com: base URL, model id listed, function calling with tool_choice 'auto'. tool_choice 'none' and thought-signature round trip in multi-turn tool calls: unverified."
+
+  - name: gemini-3.5-flash-lite
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-11-03 aistudio.google.com: base URL, model id listed, function calling with tool_choice 'auto'. tool_choice 'none' and thought-signature round trip: unverified."
+
+  - name: gemini-3-flash-preview
+    provider: gemini
+    model: gemini-3-flash-preview
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-11-03 aistudio.google.com: base URL, model id listed (preview), function calling with tool_choice 'auto'. tool_choice 'none' and thought-signature round trip: unverified."
+
+  # Added 2026-11-03. Groq GET /models for this key lists both; Groq's tool-use page marks both
+  # "Tool use: Yes" (parallel tool use: gpt-oss No, qwen Yes). Free-tier limits: unverified.
+  - name: gpt-oss-20b
+    provider: groq
+    model: openai/gpt-oss-20b
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: "2026-11-03 Groq GET /models (listed, owned_by OpenAI) and console.groq.com/docs/tool-use (tool use yes). Production model."
+
+  - name: qwen3.8-27b
+    provider: groq
+    model: qwen/qwen3.8-27b
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    tool_calling: yes
+    # Preview model with reasoning: temperature left at the provider default, larger output cap.
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-11-03 Groq GET /models (listed, owned_by Alibaba Cloud) and console.groq.com/docs/tool-use (tool use yes). PREVIEW model (Groq: not for production). Settings unverified."
+
+  # OpenRouter (second provider, OpenAI-compatible; docs/EVALUATION_POINT2.md). Keys: OPEN_ROUTER_KEY1..3 in .env,
+  # rotated by agent/keys.py (a daily cap, an out-of-credit 402 or a rate limit moves to the next key). Checked
+  # 2026-12-14 with GET https://openrouter.ai/api/v1/models (public, no key): listed, "tools" in
+  # supported_parameters. That day no ":free" variant with tools was listed for any of the three models below, so
+  # they are PAID (prices per 1M tokens in data/pricing.yaml; the runner stops a run at --max-usd, default 1.0).
+  - name: or-llama-3.3-70b
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPEN_ROUTER_KEY
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: "2026-12-14 OpenRouter GET /models: listed, tools supported; 0.59 / 0.79 USD per 1M in / out. Paid."
+
+  - name: or-gpt-oss-120b
+    provider: openrouter
+    model: openai/gpt-oss-120b
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPEN_ROUTER_KEY
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: "2026-12-14 OpenRouter GET /models: listed, tools supported; 0.09 / 0.36 USD per 1M in / out. Paid. Same-model control for Groq gpt-oss-120b."
+
+  - name: or-qwen3.8-27b
+    provider: openrouter
+    model: qwen/qwen3.8-27b
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPEN_ROUTER_KEY
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: "2026-12-14 OpenRouter GET /models: listed, tools supported; 0.45 / 3.00 USD per 1M in / out. Paid. Fallback only if Groq qwen3.8-27b fails."
+
+  # Free benchmark models (added 2026-12-21). free: true -> billed 0 and ONE key only (agent/llm.py make_client): a
+  # free quota is per account, so extra keys are never used to raise it. Ids checked 2026-12-21 on the providers'
+  # own pages. Free limits: Requesty 200 requests/day + 20/min per organization (all free models together);
+  # OpenRouter :free 50 requests/day + 20/min (under 10 USD credits bought); Gemini free tier: see the AI Studio
+  # rate-limit dashboard. Reasoning models get max_output_tokens 8192 and the provider's default temperature.
+  - name: rq-nemotron-3-ultra
+    provider: requesty
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    base_url: https://router.requesty.ai/v1
+    api_key_env: Requestify_KEY1
+    free: true
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: false  # 2026-12-21 connection check (1 request, dummy tool): fail, HTTP 403 PermissionDenied (key or account not allowed; check the Requesty dashboard)
+    # 2026-12-21 docs.requesty.ai/features/free-models.md: free, 1,048,576 context, tool calling Yes; GET
+    # router.requesty.ai/v1/models: input_price 0, output_price 0. 550B total / 55B active MoE (NVIDIA).
+
+  - name: rq-gemma-4-31b
+    provider: requesty
+    model: google/gemma-4-31b-it
+    base_url: https://router.requesty.ai/v1
+    api_key_env: Requestify_KEY1
+    free: true
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: false  # 2026-12-21 connection check (1 request, dummy tool): fail, HTTP 403 PermissionDenied (key or account not allowed; check the Requesty dashboard)
+    # 2026-12-21 docs.requesty.ai/features/free-models.md: free, 262,144 context, tool calling Yes; GET
+    # router.requesty.ai/v1/models: price 0. 31B dense (Google).
+
+  - name: gemini-3.8-flash
+    provider: gemini
+    model: gemini-3.8-flash
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GoogleAIStudio_KEY
+    free: true
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: false  # 2026-12-21 connection check (1 request, dummy tool): fail, APITimeoutError twice (no answer within LLM_TIMEOUT_SECONDS)
+    # 2026-12-21 ai.google.dev/gemini-api/docs/models: id listed; aistudio.google.com/docs/pricing: free tier
+    # "Free of charge" (free-tier prompts are used to improve Google products); OpenAI-compatible function calling.
+
+  - name: or-glm-5.3-free
+    provider: openrouter
+    model: z-ai/glm-5.3:free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPEN_ROUTER_KEY
+    free: true
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: false  # 2026-12-21 connection check (1 request, dummy tool): fail, HTTP 429 rate limit (not a daily quota; no key marked exhausted)
+    # 2026-12-21 GET openrouter.ai/api/v1/models: price 0/0, "tools" and "reasoning" supported, 1,048,576 context.
+    # free: true -> OPEN_ROUTER_KEY1 only (no rotation over KEY2/KEY3).
+
+  - name: or-intellect-4-free
+    provider: openrouter
+    model: prime-intellect/intellect-4:free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPEN_ROUTER_KEY
+    free: true
+    tool_calling: yes
+    settings: {temperature: null, max_output_tokens: 8192}
+    verified: false  # 2026-12-21 connection check (1 request, dummy tool): fail, HTTP 429 rate limit (not a daily quota; no key marked exhausted)
+    # 2026-12-21 GET openrouter.ai/api/v1/models: price 0/0, "tools" and "reasoning" supported, 1,048,576 context.
+    # 284B total / 13B active MoE, post-trained from DeepSeek-V4-Flash-Base.
+
+  # Local models (added 2026-12-23) through Ollama's OpenAI-compatible endpoint on this machine (CPU only: i3-1115G4,
+  # 15.7 GB RAM, no GPU). Each is a copy with num_ctx 16384 built in (scripts/ollama/*.Modelfile; Ollama's /v1
+  # endpoint ignores a per-request num_ctx), because requests reach about 7,100 prompt tokens. Ollama needs no key:
+  # OLLAMA_API_KEY is a dummy value that scripts/bench72.py sets in its own process only (never in .env).
+  - name: ollama-qwen3-4b-16k
+    provider: ollama
+    model: qwen3-4b-16k
+    base_url: http://127.0.0.1:11434/v1
+    api_key_env: OLLAMA_API_KEY
+    free: true
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 8192}  # thinking model: thinking counts against the cap
+    verified: "2026-12-23 ollama 0.40.25; ollama show: num_ctx 16384; from qwen3:4b (359d7dd4bcda)"
+
+  - name: ollama-llama3.2-3b-16k
+    provider: ollama
+    model: llama3.2-3b-16k
+    base_url: http://127.0.0.1:11434/v1
+    api_key_env: OLLAMA_API_KEY
+    free: true
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: "2026-12-23 ollama 0.40.25; ollama show: num_ctx 16384; from llama3.2:3b (a80c4f17acd5)"
+
+  # Substitute for ollama-qwen3-4b-16k (owner decision 2026-12-24): the pulled qwen3:4b is the thinking-only 2507
+  # build; its thinking cannot be switched off and no call finished in 900 s on this CPU. This is the non-thinking
+  # sibling: a different model, reported separately, never as qwen3:4b.
+  - name: ollama-qwen3-4b-instruct-16k
+    provider: ollama
+    model: qwen3-4b-instruct-16k
+    base_url: http://127.0.0.1:11434/v1
+    api_key_env: OLLAMA_API_KEY
+    free: true
+    tool_calling: yes
+    settings: {temperature: 0, max_output_tokens: 2048}
+    verified: "2026-12-24 ollama 0.40.25; ollama show: num_ctx 16384; from qwen3:4b-instruct-2507-q4_K_M (0edcdef34593)"

@@ -1,0 +1,30 @@
+# Client registry: one entry per client ERP this deployment serves.
+# NO SECRETS here. odoo_key_env is the NAME of the env var (.env) that holds the read-only
+# Odoo user's API key. See docs/JIRA.md, "Adding a client".
+#
+#   hosting: self-hosted | odoo-sh | odoo-online
+#   logs_available: false when the server log can't be read (e.g. Odoo Online); the agent
+#     then has no read_log tool and states that it has no log evidence.
+#   jira_project_key: Jira project whose tickets belong to this client.
+#   jira_trigger_status: (optional, D28) the Jira status that starts a diagnosis round; default "To Do"
+#       (legacy: every new To Do ticket is diagnosed once). jira_review_status: (optional) where the ticket is
+#       moved after a round's approved comment is posted; empty = the status is never changed.
+#   log_file (optional): server log path, relative to the repo root; default
+#     ODOO_LOG_FILE or odoo/logs/odoo.log.
+#   odoo_fixer_user / odoo_fixer_key_env (optional, together): the Odoo user that applies
+#     approved fixes (actions/, docs/DECISIONS.md D14) and the NAME of its key's env var.
+
+clients:
+  - id: demo
+    name: Demo company (local Docker Odoo 17 Community)
+    odoo_url: http://127.0.0.1:8069
+    odoo_db: erpdb
+    odoo_user: ai_agent_readonly
+    odoo_key_env: ODOO_API_KEY
+    hosting: self-hosted
+    logs_available: true
+    jira_project_key: KAN
+    jira_trigger_status: In Progress       # D28: a round starts when a ticket is moved here
+    jira_review_status: In Review          # D28: after the approved comment is posted
+    odoo_fixer_user: ai_agent_fixer        # actions only (D14); never used by the agent
+    odoo_fixer_key_env: ODOO_FIXER_API_KEY

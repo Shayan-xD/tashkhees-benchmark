@@ -1,0 +1,57 @@
+{
+ "seed": 42,
+ "val_fraction_of_groups": 0.2,
+ "labels": [
+  "access_rights",
+  "email",
+  "no_fault",
+  "payment_reconciliation",
+  "pricing",
+  "product_config",
+  "scheduled_job",
+  "settings",
+  "stock_config",
+  "tax_config",
+  "too_vague"
+ ],
+ "leak_check_train_val_vs_sealed": {
+  "jaccard": 0.396,
+  "ticket": "tk0568",
+  "part": "train",
+  "sealed": "F-09"
+ },
+ "files": {
+  "train.jsonl": {
+   "sha256": "e49637cff3db076c123d659fbe664f45d1d0eeeb24397e28add04aede75813a4",
+   "n": 298,
+   "scenarios": 23,
+   "seen_scenario": 280,
+   "seen_in_slm_train": 280,
+   "in_label_set": 298
+  },
+  "val.jsonl": {
+   "sha256": "4e8c7bbc32d2ca3b539c6a0e9b238e3ba5a7512f5ab183045d031cad9e6993fa",
+   "n": 72,
+   "scenarios": 5,
+   "seen_scenario": 68,
+   "seen_in_slm_train": 0,
+   "in_label_set": 72
+  },
+  "test_a.jsonl": {
+   "sha256": "2c80e327390d79a3a97e387ba881ff9fb3c2ee0e665a1a3927eca6c375b22194",
+   "n": 228,
+   "scenarios": 34,
+   "seen_scenario": 30,
+   "seen_in_slm_train": 26,
+   "in_label_set": 228
+  },
+  "test_b.jsonl": {
+   "sha256": "2c5c0a8d606a39d450c561e77002404012f5a9c6714f376e6759c3b713c4dc0e",
+   "n": 120,
+   "scenarios": 20,
+   "seen_scenario": 0,
+   "seen_in_slm_train": 0,
+   "in_label_set": 60
+  }
+ }
+}

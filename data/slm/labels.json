@@ -1,0 +1,13 @@
+[
+ "access_rights",
+ "email",
+ "no_fault",
+ "payment_reconciliation",
+ "pricing",
+ "product_config",
+ "scheduled_job",
+ "settings",
+ "stock_config",
+ "tax_config",
+ "too_vague"
+]

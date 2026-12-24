@@ -1,0 +1,371 @@
+id,text,label,language,style,source,scenario_id,author
+tk0001,The Daily Sales Summary has shown the same figures since Monday morning. It normally refreshes every day at 6. We did not change any settings. Could you check whether the job is still running?,scheduled_job,en,detailed,synthetic,1,claude-code
+tk0002,Daily sales summary stuck on Monday's numbers.,scheduled_job,en,short,synthetic,1,claude-code
+tk0003,Third time I'm asking: the daily sales summary has NOT updated all week. Management is reading stale numbers. Fix it today.,scheduled_job,en,angry,synthetic,1,claude-code
+tk0004,"The daily numbers look old, like they stopped at the start of the week.",scheduled_job,en,vague,synthetic,1,claude-code
+tk0005,"daily sales sumary not refreshng since monday, still showing old totals",scheduled_job,en,typos,synthetic,1,claude-code
+tk0006,Our morning sales summary used to update overnight. Since Monday it hasn't moved even though we confirmed about 15 orders yesterday. Is the automatic update turned off?,scheduled_job,en,detailed,synthetic,1,claude-code
+tk0007,Daily sales summary Monday se update nahi hui.,scheduled_job,roman_urdu,short,synthetic,1,claude-code
+tk0008,"Yaar daily sales summary poora hafta se same hai, koi dekh bhi raha hai? Boss roz poochte hain.",scheduled_job,roman_urdu,angry,synthetic,1,claude-code
+tk0009,"Har subah sales summary khud update hoti thi. Monday ke baad se wohi purane figures aa rahe hain, jabke kal bhi orders confirm hue. Shayad automatic job band ho gayi hai?",scheduled_job,roman_urdu,detailed,synthetic,1,claude-code
+tk0010,"Summary wale numbers purane lag rahe hain, kuch ruk gaya hai shayad.",scheduled_job,roman_urdu,vague,synthetic,1,claude-code
+tk0011,"dily sales summry update nai ho rhi monday se, plz check",scheduled_job,roman_urdu,typos,synthetic,1,claude-code
+tk0012,"Daily sales summary Monday se refresh nahi hui, it still shows the old totals. Kya scheduled job chal rahi hai?",scheduled_job,mixed,detailed,synthetic,1,claude-code
+tk0013,Sales summary stuck hai since Monday.,scheduled_job,mixed,short,synthetic,1,claude-code
+tk0014,"Daily summary is useless, Monday ke baad update hi nahi hui! Please fix ASAP.",scheduled_job,mixed,angry,synthetic,1,claude-code
+tk0015,"Every morning the summary used to refresh at 6 am. Is hafte Monday ke baad se koi update nahi aaya, orders to aa rahe hain. Can you check the automatic action?",scheduled_job,mixed,detailed,synthetic,1,claude-code
+tk0016,"the daly summery report hasnt updated since mon, is the cron off??",scheduled_job,en,typos,synthetic,1,claude-code
+tk0017,Is the daily sales summary job still active? No update since Monday.,scheduled_job,en,short,synthetic,1,claude-code
+tk0018,"Daily report wali cheez purani hai, since start of week.",scheduled_job,mixed,vague,synthetic,1,claude-code
+tk0019,Sales managers noticed the daily summary shows Monday's date as last update. Today is Thursday. Nothing else seems broken in Sales.,scheduled_job,en,detailed,synthetic,1,claude-code
+tk0020,Why is the daily sales summary frozen since Monday?! Nobody touched it on our side.,scheduled_job,en,angry,synthetic,1,claude-code
+tk0022,Daily sales summary job failing every run.,scheduled_job,en,short,synthetic,1b,claude-code
+tk0023,The daily summary job keeps crashing and the summary is empty again. This started after the last change someone made.,scheduled_job,en,angry,synthetic,1b,claude-code
+tk0024,"Something about the sales summary errors out, not sure what.",scheduled_job,en,vague,synthetic,1b,claude-code
+tk0025,"daily sales sumary job runs but gives error, sumary not updatd",scheduled_job,en,typos,synthetic,1b,claude-code
+tk0026,"The scheduled action for the sales summary shows it ran this morning, yet the numbers did not change. Our IT person says there is a traceback in the log mentioning the summary.",scheduled_job,en,detailed,synthetic,1b,claude-code
+tk0027,Sales summary wali job error de rahi hai.,scheduled_job,roman_urdu,short,synthetic,1b,claude-code
+tk0028,"Har roz summary job chalti hai aur fail ho jati hai, report khali! Kab theek hoga?",scheduled_job,roman_urdu,angry,synthetic,1b,claude-code
+tk0029,Scheduled job ka last run aaj subah ka hai lekin summary update nahi hui. Log mein koi error aa raha hai Daily Sales Summary ke naam se.,scheduled_job,roman_urdu,detailed,synthetic,1b,claude-code
+tk0030,"Summary mein kuch gadbad hai, job chal ke bhi kuch nahi hota.",scheduled_job,roman_urdu,vague,synthetic,1b,claude-code
+tk0031,"summry job chalti hai pr eror aata hai, numbrs update nai hote",scheduled_job,roman_urdu,typos,synthetic,1b,claude-code
+tk0032,Daily Sales Summary job run to hoti hai but it fails with an error in the log. Summary update nahi hoti.,scheduled_job,mixed,detailed,synthetic,1b,claude-code
+tk0033,Summary job fail ho rahi hai har din.,scheduled_job,mixed,short,synthetic,1b,claude-code
+tk0034,"Job chal rahi hai, error aa raha hai, summary zero. Seriously, who changed the code?",scheduled_job,mixed,angry,synthetic,1b,claude-code
+tk0035,IT ne bataya ke log mein traceback hai: something about a field that does not exist. Ye Daily Sales Summary job ke saath ho raha hai since yesterday.,scheduled_job,mixed,detailed,synthetic,1b,claude-code
+tk0036,"daily summery job erroring out, theres a valueerror in the log i think",scheduled_job,en,typos,synthetic,1b,claude-code
+tk0037,"Sales summary job runs, nothing updates, error in log.",scheduled_job,en,short,synthetic,1b,claude-code
+tk0038,Job ka status theek lagta hai but result nahi aata.,scheduled_job,mixed,vague,synthetic,1b,claude-code
+tk0039,"Last execution date of the Daily Sales Summary is today, so it is not stopped. But the summary is still old and the server log shows an error each time it runs.",scheduled_job,en,detailed,synthetic,1b,claude-code
+tk0040,"Our daily summary automation is broken AGAIN, failing with some invalid field error.",scheduled_job,en,angry,synthetic,1b,claude-code
+tk0041,When I open Sales > Reporting > Sales Analysis it shows no data at all. Yesterday I could see all my orders there. My colleagues with manager rights still see theirs.,access_rights,en,detailed,synthetic,2,claude-code
+tk0042,My sales analysis report is empty.,access_rights,en,short,synthetic,2,claude-code
+tk0043,"The sales report shows NOTHING for me. I have orders this month, I can see them in the list. What happened?",access_rights,en,angry,synthetic,2,claude-code
+tk0044,My report page is blank since today.,access_rights,en,vague,synthetic,2,claude-code
+tk0045,sales anlysis shows no records for me but my orders are there in quotatons,access_rights,en,typos,synthetic,2,claude-code
+tk0046,As a salesperson I normally see my own orders in the Sales Analysis pivot. Today the pivot is empty even with all filters removed. The orders list still shows my 12 orders.,access_rights,en,detailed,synthetic,2,claude-code
+tk0047,Mera sales analysis khali hai.,access_rights,roman_urdu,short,synthetic,2,claude-code
+tk0048,"Report mein mera ek bhi order nahi dikh raha! Orders list mein sab hain, report khali kyun hai?",access_rights,roman_urdu,angry,synthetic,2,claude-code
+tk0049,"Sales Analysis kholta hoon to koi record nahi aata, filters bhi hata diye. Orders wali list mein mere orders nazar aa rahe hain. Manager ko report theek dikhti hai.",access_rights,roman_urdu,detailed,synthetic,2,claude-code
+tk0050,Report mein kuch nahi aa raha aaj.,access_rights,roman_urdu,vague,synthetic,2,claude-code
+tk0051,"sles report mein mere ordrs nai dikh rhe, khali page",access_rights,roman_urdu,typos,synthetic,2,claude-code
+tk0052,"Sales Analysis report mujhe empty dikhti hai, but orders list mein sab orders hain. Manager ko sab dikh raha hai.",access_rights,mixed,detailed,synthetic,2,claude-code
+tk0053,Report khali hai for my user only.,access_rights,mixed,short,synthetic,2,claude-code
+tk0054,"Kal tak report theek thi, aaj completely empty! I need it for my target review.",access_rights,mixed,angry,synthetic,2,claude-code
+tk0055,Only my login has the problem: Sales Analysis shows zero rows. Admin ke login se same report mein mere orders dikhte hain. Maybe koi rule change hua?,access_rights,mixed,detailed,synthetic,2,claude-code
+tk0056,"my sales reprot is empty, admin sees my sales fine",access_rights,en,typos,synthetic,2,claude-code
+tk0057,Sales Analysis shows zero rows for salespeople.,access_rights,en,short,synthetic,2,claude-code
+tk0058,Mera dashboard wala sales part empty hai.,access_rights,mixed,vague,synthetic,2,claude-code
+tk0059,All users in the 'own documents only' sales group see an empty Sales Analysis since this morning. Users with full sales access are fine.,access_rights,en,detailed,synthetic,2,claude-code
+tk0060,Why can't I see my own sales in the report?? The data is obviously there.,access_rights,en,angry,synthetic,2,claude-code
+tk0062,"Customer paid, invoice still unpaid.",payment_reconciliation,en,short,synthetic,3,claude-code
+tk0063,We just sent a payment reminder to a customer who ALREADY PAID. The payment is in the system. Why is the invoice still open?,payment_reconciliation,en,angry,synthetic,3,claude-code
+tk0065,payemnt recieved and posted but invocie shows not paid,payment_reconciliation,en,typos,synthetic,3,claude-code
+tk0066,"The bank payment from the customer is visible under Payments with status Posted and the right amount. On the invoice there is a banner saying there is an outstanding credit, but it isn't applied.",payment_reconciliation,en,detailed,synthetic,3,claude-code
+tk0067,"Payment aa gayi, invoice abhi bhi unpaid.",payment_reconciliation,roman_urdu,short,synthetic,3,claude-code
+tk0068,Customer ne poore paise de diye aur humne reminder bhej diya! Invoice paid kyun nahi hui?,payment_reconciliation,roman_urdu,angry,synthetic,3,claude-code
+tk0070,Payment aur invoice match nahi ho rahe.,payment_reconciliation,roman_urdu,vague,synthetic,3,claude-code
+tk0071,paymnt posted hai pr invoce paid nai hui,payment_reconciliation,roman_urdu,typos,synthetic,3,claude-code
+tk0072,"Payment system mein posted hai, but invoice still not paid. Shayad match nahi hui?",payment_reconciliation,mixed,short,synthetic,3,claude-code
+tk0073,Invoice unpaid even after payment posted.,payment_reconciliation,mixed,short,synthetic,3,claude-code
+tk0074,"Customer is angry, paise de chuke hain aur hum unhe overdue bol rahe hain!",payment_reconciliation,mixed,angry,synthetic,3,claude-code
+tk0075,"Payment amount aur invoice amount exactly same hain, memo mein invoice number bhi hai. Phir bhi invoice open hai aur customer ledger mein dono alag alag dikh rahe hain.",payment_reconciliation,mixed,detailed,synthetic,3,claude-code
+tk0076,"invoce still open, payment is ther with same amount, not linked?",payment_reconciliation,en,typos,synthetic,3,claude-code
+tk0077,Posted payment not applied to invoice.,payment_reconciliation,en,short,synthetic,3,claude-code
+tk0078,Ledger mein kuch double sa lag raha hai for one customer.,payment_reconciliation,mixed,vague,synthetic,3,claude-code
+tk0079,"Customer statement shows both the invoice and the payment as separate open items, so the balance looks zero but the invoice itself is still open.",payment_reconciliation,en,detailed,synthetic,3,claude-code
+tk0080,Finance closed the month and this invoice is still open although the money came in two weeks ago!,payment_reconciliation,en,angry,synthetic,3,claude-code
+tk0081,"We quoted Ready Mat 4,600 for one Large Meeting Table including 15% tax. The invoice prepared today shows 4,000 with no tax line at all.",tax_config,en,detailed,synthetic,4,claude-code
+tk0082,"Invoice has no tax, quote had tax.",tax_config,en,short,synthetic,4,claude-code
+tk0083,Our invoice is 600 less than the quotation we sent! We cannot send an invoice without tax.,tax_config,en,angry,synthetic,4,claude-code
+tk0084,Invoice amount differs from what we quoted.,tax_config,en,vague,synthetic,4,claude-code
+tk0085,"new invoce for large meeting tabel has no tax, quote had 15%",tax_config,en,typos,synthetic,4,claude-code
+tk0086,"The sales order for Large Meeting Table shows tax 600 and total 4,600. A new invoice for the same product shows tax 0. Other products still get tax on invoices.",tax_config,en,detailed,synthetic,4,claude-code
+tk0087,Invoice mein tax nahi lag raha.,tax_config,roman_urdu,short,synthetic,4,claude-code
+tk0088,Quotation 4600 ki thi aur invoice 4000 ki ban gayi! Tax kahan gaya?,tax_config,roman_urdu,angry,synthetic,4,claude-code
+tk0089,Large Meeting Table ki quotation mein 15% tax tha. Aaj jo invoice banayi us mein tax line hi nahi hai. Baaki products pe tax theek lag raha hai.,tax_config,roman_urdu,detailed,synthetic,4,claude-code
+tk0090,Invoice ka total quotation se kam hai.,tax_config,roman_urdu,vague,synthetic,4,claude-code
+tk0091,invoic pe tx nai aa rha meeting table ka,tax_config,roman_urdu,typos,synthetic,4,claude-code
+tk0092,"Quotation had 15% tax but invoice pe tax zero hai, only for Large Meeting Table.",tax_config,mixed,short,synthetic,4,claude-code
+tk0093,"Invoice total quote se kam, tax missing.",tax_config,mixed,short,synthetic,4,claude-code
+tk0094,Kisne product ka tax hataya? Invoice 4000 ki ban rahi hai instead of 4600!,tax_config,mixed,angry,synthetic,4,claude-code
+tk0095,Ready Mat ke liye jo invoice banayi us mein taxes column khali hai. Same product ki purani quotation mein 15% tax tha. Maybe product setting change hui?,tax_config,mixed,detailed,synthetic,4,claude-code
+tk0096,"taxes colum empty on invoice line, meeting table only",tax_config,en,typos,synthetic,4,claude-code
+tk0097,Product invoice missing 15% tax.,tax_config,en,short,synthetic,4,claude-code
+tk0098,Ek product ka hisaab galat aa raha hai invoice mein.,tax_config,mixed,vague,synthetic,4,claude-code
+tk0099,"When I add Large Meeting Table to a new invoice, the Taxes field on the line stays empty. Quotations created last week for it had 15% filled in automatically.",tax_config,en,detailed,synthetic,4,claude-code
+tk0101,When I open Sales Analysis I only see this month's orders. Last month's sales seem to be gone. I didn't delete anything.,no_fault,en,detailed,synthetic,5,claude-code
+tk0102,Last month's sales missing in report.,no_fault,en,short,synthetic,5,claude-code
+tk0103,Half our sales data has disappeared from the report! Where did last month go?,no_fault,en,angry,synthetic,5,claude-code
+tk0104,Report only shows recent stuff now.,no_fault,en,vague,synthetic,5,claude-code
+tk0105,"sales anaylsis only shows this month, last mnth gone",no_fault,en,typos,synthetic,5,claude-code
+tk0106,"The Sales Analysis report opens with only November data. I need October for the monthly review, but it doesn't show. My colleague sees October fine on her login.",no_fault,en,detailed,synthetic,5,claude-code
+tk0107,Pichle mahine ki sales report mein nahi hai.,no_fault,roman_urdu,short,synthetic,5,claude-code
+tk0108,Pichle mahine ka saara data report se gayab hai! Ye kaise hua?,no_fault,roman_urdu,angry,synthetic,5,claude-code
+tk0109,Sales Analysis kholta hoon to sirf is mahine ke orders aate hain. October ki sales nahi dikh rahi. Maine kuch delete nahi kiya.,no_fault,roman_urdu,detailed,synthetic,5,claude-code
+tk0110,Report mein purana data nahi aa raha.,no_fault,roman_urdu,vague,synthetic,5,claude-code
+tk0111,pichle mahine ki sale report me nai dikh rhi,no_fault,roman_urdu,typos,synthetic,5,claude-code
+tk0112,"Sales Analysis mein sirf current month dikh raha hai, last month ka data missing hai.",no_fault,mixed,short,synthetic,5,claude-code
+tk0113,"Report only shows this month, pichla month gayab.",no_fault,mixed,short,synthetic,5,claude-code
+tk0114,Last month ki sales kahan gayi?? Review meeting kal hai!,no_fault,mixed,angry,synthetic,5,claude-code
+tk0115,"Report open karte hi ek filter laga hota hai jo sirf is month ka data dikhata hai, I think. Remove karne ka option samajh nahi aa raha.",no_fault,mixed,detailed,synthetic,5,claude-code
+tk0116,my sales report starts with only this month every time i open it,no_fault,en,typos,synthetic,5,claude-code
+tk0117,Can't see October in Sales Analysis.,no_fault,en,short,synthetic,5,claude-code
+tk0118,Old months report se hide ho gaye.,no_fault,mixed,vague,synthetic,5,claude-code
+tk0119,Every time I open the sales report a saved filter for this month is already applied. Is that why I can't see last month?,no_fault,en,detailed,synthetic,5,claude-code
+tk0120,Who deleted last month's orders from the report?!,no_fault,en,angry,synthetic,5,claude-code
+tk0141,Marc says the Sales app disappeared from his home screen this morning. He can still open invoices but has no access to quotations or orders anymore.,access_rights,en,detailed,synthetic,7,claude-code
+tk0142,Sales menu gone for one user.,access_rights,en,short,synthetic,7,claude-code
+tk0143,"I can't do my job, the Sales app is just gone from my menu! Who removed it?",access_rights,en,angry,synthetic,7,claude-code
+tk0144,One of my apps vanished.,access_rights,en,vague,synthetic,7,claude-code
+tk0145,"sales app dissapeared from my dashbord, invoicing still ther",access_rights,en,typos,synthetic,7,claude-code
+tk0146,Our salesperson lost the Sales menu after the user permissions were cleaned up yesterday. Other salespeople still have it.,access_rights,en,detailed,synthetic,7,claude-code
+tk0147,Mera Sales app gayab ho gaya.,access_rights,roman_urdu,short,synthetic,7,claude-code
+tk0148,Sales ka menu hi nahi dikh raha! Quotation kaise banaun?,access_rights,roman_urdu,angry,synthetic,7,claude-code
+tk0149,Aaj subah login kiya to home screen par Sales app nahi tha. Invoicing khul raha hai lekin quotations aur orders nahi. Kal tak sab theek tha.,access_rights,roman_urdu,detailed,synthetic,7,claude-code
+tk0150,Mera ek module nahi dikh raha.,access_rights,roman_urdu,vague,synthetic,7,claude-code
+tk0151,sale ka app mere login se gyab hai,access_rights,roman_urdu,typos,synthetic,7,claude-code
+tk0152,"Marc ke login se Sales app missing hai, baaki users ke paas hai.",access_rights,mixed,short,synthetic,7,claude-code
+tk0153,Sales app nahi dikh raha for me.,access_rights,mixed,short,synthetic,7,claude-code
+tk0154,Kisne meri sales access hata di? I have client meetings today!,access_rights,mixed,angry,synthetic,7,claude-code
+tk0155,"Kal user rights ki cleanup hui thi, uske baad se meri Sales app gayab hai. Invoices khul rahe hain but quotations nahi.",access_rights,mixed,detailed,synthetic,7,claude-code
+tk0156,cant find sales menu anymore after the user cleanup,access_rights,en,typos,synthetic,7,claude-code
+tk0157,User lost access to Sales app.,access_rights,en,short,synthetic,7,claude-code
+tk0158,Menu mein kuch kam ho gaya hai.,access_rights,mixed,vague,synthetic,7,claude-code
+tk0160,I am a salesperson and I don't have the Sales app. Ridiculous.,access_rights,en,angry,synthetic,7,claude-code
+tk0201,"On new invoices the total equals the product price. Large Desk is 1,799 and the invoice total is 1,799, with tax 234.65 shown inside it. Before, tax was added on top.",tax_config,en,detailed,synthetic,10,claude-code
+tk0202,Tax now included in price on invoices.,tax_config,en,short,synthetic,10,claude-code
+tk0203,We're losing 15% on every sale! The tax is being taken out of our price instead of added.,tax_config,en,angry,synthetic,10,claude-code
+tk0204,Invoice totals look lower than they should.,tax_config,en,vague,synthetic,10,claude-code
+tk0205,"tax is calculatd inside the price now, total = price",tax_config,en,typos,synthetic,10,claude-code
+tk0206,"Since this morning every invoice line shows a subtotal lower than the unit price, and the total equals the unit price. It looks like the 15% tax is treated as tax-included.",tax_config,en,detailed,synthetic,10,claude-code
+tk0208,Har invoice pe 15% ka nuqsan ho raha hai! Tax upar add hi nahi hota.,tax_config,roman_urdu,angry,synthetic,10,claude-code
+tk0209,Large Desk 1799 ka hai aur invoice ka total bhi 1799 aa raha hai. Untaxed amount 1564 dikha raha hai. Pehle tax upar lagta tha.,tax_config,roman_urdu,detailed,synthetic,10,claude-code
+tk0210,Invoice ka hisaab badal gaya hai.,tax_config,roman_urdu,vague,synthetic,10,claude-code
+tk0211,tx andar include ho rha hai invoic me,tax_config,roman_urdu,typos,synthetic,10,claude-code
+tk0212,"Invoice total = product price, tax upar add nahi ho raha, andar se calculate ho raha hai.",tax_config,mixed,short,synthetic,10,claude-code
+tk0213,Tax included ho gaya price mein suddenly.,tax_config,mixed,short,synthetic,10,claude-code
+tk0214,Kisne tax setting change ki? Every invoice is 15% short now!,tax_config,mixed,angry,synthetic,10,claude-code
+tk0215,Untaxed amount price se kam aata hai aur total exactly price ke barabar. Ye sab products pe ho raha hai jin pe 15% tax hai.,tax_config,mixed,detailed,synthetic,10,claude-code
+tk0216,"subtotal lower than unit price on every line, wierd",tax_config,en,typos,synthetic,10,claude-code
+tk0217,"Invoice total equals price, no tax added.",tax_config,en,short,synthetic,10,claude-code
+tk0218,Numbers thore off hain invoices mein.,tax_config,mixed,vague,synthetic,10,claude-code
+tk0219,"Quotations and invoices since today compute tax backwards: 1,799 becomes 1,564.35 + 234.65. Did someone tick 'Included in Price' on the sales tax?",tax_config,en,detailed,synthetic,10,claude-code
+tk0220,Our prices are now tax-inclusive without anyone asking for it!,tax_config,en,angry,synthetic,10,claude-code
+tk0261,"I posted an Azure Interior invoice dated 20 October, but the journal entry shows accounting date 1 November, so it doesn't appear in October's report.",settings,en,detailed,synthetic,13,claude-code
+tk0262,Invoice date moved to next month on posting.,settings,en,short,synthetic,13,claude-code
+tk0263,Odoo changed my invoice date to November without asking! October figures are now wrong.,settings,en,angry,synthetic,13,claude-code
+tk0264,An invoice ended up in the wrong month.,settings,en,vague,synthetic,13,claude-code
+tk0265,octobr invoice got accountng date in novembr after posting,settings,en,typos,synthetic,13,claude-code
+tk0266,"When posting a late October invoice, Odoo showed a note that the accounting date would change because of a lock date, and now it's booked on the 1st of this month.",settings,en,detailed,synthetic,13,claude-code
+tk0267,October ki invoice November mein chali gayi.,settings,roman_urdu,short,synthetic,13,claude-code
+tk0268,"Maine October ki date dali thi, system ne November kar di! Report galat ho gayi.",settings,roman_urdu,angry,synthetic,13,claude-code
+tk0270,Invoice ki date khud badal gayi.,settings,roman_urdu,vague,synthetic,13,claude-code
+tk0271,invoic post krne pe date next month ki ho gai,settings,roman_urdu,typos,synthetic,13,claude-code
+tk0272,Invoice date 20 Oct hai but journal entry ki date 1 Nov aa rahi hai after posting.,settings,mixed,short,synthetic,13,claude-code
+tk0273,Last month ki invoice is month mein book ho gayi.,settings,mixed,short,synthetic,13,claude-code
+tk0274,Why is Odoo moving my dates?! October close karna tha aur ye invoice November mein chali gayi.,settings,mixed,angry,synthetic,13,claude-code
+tk0275,Lagta hai kisi ne lock date October end pe set kar di. Ab late invoices post karo to accounting date next month ki ho jati hai.,settings,mixed,detailed,synthetic,13,claude-code
+tk0276,"accounting date differs from invoice date after post, lock date?",settings,en,typos,synthetic,13,claude-code
+tk0277,Posted invoice booked in November instead of October.,settings,en,short,synthetic,13,claude-code
+tk0278,Month end ke baad entry ka masla hai.,settings,mixed,vague,synthetic,13,claude-code
+tk0279,Our accountant locked October last week. Today a sales user posted an October invoice and it was booked on 1 November. Is this the lock date?,settings,en,detailed,synthetic,13,claude-code
+tk0280,Our October revenue is short because an invoice got shifted into November!,settings,en,angry,synthetic,13,claude-code
+tk0281,Acme Corporation always has 30 days to pay. The invoice I created today shows the due date as today and the customer is complaining about an overdue reminder.,settings,en,detailed,synthetic,14,claude-code
+tk0282,Invoice due today instead of 30 days.,settings,en,short,synthetic,14,claude-code
+tk0283,"Our customer got an invoice due immediately! They have 30-day terms, this is insulting.",settings,en,angry,synthetic,14,claude-code
+tk0284,The due date on an invoice looks off.,settings,en,vague,synthetic,14,claude-code
+tk0285,"acme invoce due date = invoice date, should be 30 days",settings,en,typos,synthetic,14,claude-code
+tk0287,"Invoice ki due date aaj ki hai, 30 din honi chahiye.",settings,roman_urdu,short,synthetic,14,claude-code
+tk0288,"Acme ko 30 din milte hain, invoice pe aaj ki due date aa gayi! Customer naraz hai.",settings,roman_urdu,angry,synthetic,14,claude-code
+tk0289,Acme Corporation ki nayi invoice mein payment terms 'Immediate Payment' aa rahi hain. Pehle hamesha 30 Days aati thi.,settings,roman_urdu,detailed,synthetic,14,claude-code
+tk0290,Invoice ki last date galat hai.,settings,roman_urdu,vague,synthetic,14,claude-code
+tk0291,due dte aaj ki aa rhi acme ki invoic pe,settings,roman_urdu,typos,synthetic,14,claude-code
+tk0292,"Acme ki invoice pe payment term Immediate aa raha hai, should be 30 Days.",settings,mixed,short,synthetic,14,claude-code
+tk0293,Payment terms galat aa rahe customer pe.,settings,mixed,short,synthetic,14,claude-code
+tk0294,Kisne customer ki payment terms change ki? Invoice is due today!,settings,mixed,angry,synthetic,14,claude-code
+tk0295,Customer form mein Payment Terms field 'Immediate Payment' dikha raha hai. Purani invoices 30 Days ki theen. Shayad kisi ne edit kiya.,settings,mixed,detailed,synthetic,14,claude-code
+tk0297,Wrong payment terms on customer invoices.,settings,en,short,synthetic,14,claude-code
+tk0298,Due date wala masla hai ek client ke saath.,settings,mixed,vague,synthetic,14,claude-code
+tk0299,The overdue report already lists today's Acme invoice because its due date equals the invoice date. Their default terms should be 30 Days.,settings,en,detailed,synthetic,14,claude-code
+tk0300,We just sent a 'payment due today' invoice to a 30-day customer. Who changed this?,settings,en,angry,synthetic,14,claude-code
+tk0321,Every email we send from Odoo now shows a red envelope icon in the chatter. Hovering it says the delivery failed. This started after IT added a new mail server.,email,en,detailed,synthetic,16,claude-code
+tk0322,All outgoing emails failing.,email,en,short,synthetic,16,claude-code
+tk0323,Every single email bounces inside Odoo with a red envelope! Customers get nothing.,email,en,angry,synthetic,16,claude-code
+tk0324,Mails have some red icon now.,email,en,vague,synthetic,16,claude-code
+tk0325,"emails fail with red envlope, smtp error maybe",email,en,typos,synthetic,16,claude-code
+tk0327,Saari emails fail ho rahi hain.,email,roman_urdu,short,synthetic,16,claude-code
+tk0328,"Har email pe laal envelope aa jata hai, kuch nahi jata! Kab theek hoga?",email,roman_urdu,angry,synthetic,16,claude-code
+tk0329,Kal IT ne naya outgoing mail server dala tha. Us ke baad se har email fail hoti hai aur error mein 'Name or service not known' likha hai.,email,roman_urdu,detailed,synthetic,16,claude-code
+tk0331,"emil bhejne pe fail ho jati, laal nishan",email,roman_urdu,typos,synthetic,16,claude-code
+tk0333,Mail server ka error aa raha hai.,email,mixed,short,synthetic,16,claude-code
+tk0334,Naya mail server lagaya aur sab emails band! Please fix the settings.,email,mixed,angry,synthetic,16,claude-code
+tk0335,Failed emails ka reason 'Name or service not known' hai. Lagta hai mail server ka host name galat hai.,email,mixed,detailed,synthetic,16,claude-code
+tk0336,smtp host not found error on all outgoing mail,email,en,typos,synthetic,16,claude-code
+tk0337,Emails fail: name or service not known.,email,en,short,synthetic,16,claude-code
+tk0338,Mail bhejte hi fail ho jati hai.,email,mixed,vague,synthetic,16,claude-code
+tk0339,"Test connection on the new outgoing mail server fails, and all emails queued after it was added are in 'Delivery Failed'. The old setup worked.",email,en,detailed,synthetic,16,claude-code
+tk0340,"Since the mail server change, Odoo can't send ANY email. Revert it!",email,en,angry,synthetic,16,claude-code
+tk0361,"Office Lamp doesn't show up when adding lines to a quotation, and it's also gone from the Products list. Yesterday it was there.",product_config,en,detailed,synthetic,H1,claude-code
+tk0362,Product disappeared from product list.,product_config,en,short,synthetic,H1,claude-code
+tk0363,Somebody deleted the Office Lamp product?! We have orders for it today.,product_config,en,angry,synthetic,H1,claude-code
+tk0364,An item is missing from the catalogue.,product_config,en,vague,synthetic,H1,claude-code
+tk0365,office lmap gone from products list and quotations,product_config,en,typos,synthetic,H1,claude-code
+tk0366,"Searching 'Office Lamp' in Sales > Products returns nothing, but if I add the Archived filter it shows up. Who archived it?",product_config,en,detailed,synthetic,H1,claude-code
+tk0367,Office Lamp product nazar nahi aa raha.,product_config,roman_urdu,short,synthetic,H1,claude-code
+tk0368,Office Lamp product hi gayab hai! Aaj customer ko quote dena tha.,product_config,roman_urdu,angry,synthetic,H1,claude-code
+tk0370,Ek product mil nahi raha.,product_config,roman_urdu,vague,synthetic,H1,claude-code
+tk0371,ofice lamp product list se gyab,product_config,roman_urdu,typos,synthetic,H1,claude-code
+tk0372,"Office Lamp product list se missing hai, archived mein dikh raha hai shayad.",product_config,mixed,short,synthetic,H1,claude-code
+tk0373,Product archive ho gaya lagta hai.,product_config,mixed,short,synthetic,H1,claude-code
+tk0374,Kisne Office Lamp archive kiya? We need to sell it today!,product_config,mixed,angry,synthetic,H1,claude-code
+tk0375,"Product search mein Office Lamp nahi aata, na Sales mein na Inventory mein. Lagta hai product inactive ho gaya.",product_config,mixed,detailed,synthetic,H1,claude-code
+tk0376,"product not found anywere, maybe archivd",product_config,en,typos,synthetic,H1,claude-code
+tk0378,Catalogue se ek cheez gayab hai.,product_config,mixed,vague,synthetic,H1,claude-code
+tk0379,"Office Lamp no longer appears in any product search, including purchase. Old orders still reference it. I suspect it was archived during cleanup.",product_config,en,detailed,synthetic,H1,claude-code
+tk0380,Our product list is missing items after someone's cleanup. Office Lamp is gone!,product_config,en,angry,synthetic,H1,claude-code
+tk0381,"New invoices show tax of 60 on a 4,000 product. It used to be 600. The tax is still called 15% on the line, but the amount is far too low.",tax_config,en,detailed,synthetic,H2,claude-code
+tk0382,Tax amount ten times too low.,tax_config,en,short,synthetic,H2,claude-code
+tk0384,Tax looks too small on invoices.,tax_config,en,vague,synthetic,H2,claude-code
+tk0385,15% tax only calculates 1.5 on new invocies,tax_config,en,typos,synthetic,H2,claude-code
+tk0386,"Gemini Furniture's invoice: untaxed 4,000, tax 60. The tax label says 15%. Someone may have changed the tax rate itself.",tax_config,en,detailed,synthetic,H2,claude-code
+tk0387,Invoices pe tax bohot kam aa raha hai.,tax_config,roman_urdu,short,synthetic,H2,claude-code
+tk0388,15% ki jagah 1.5% tax lag raha hai! Ye kis ne kiya?,tax_config,roman_urdu,angry,synthetic,H2,claude-code
+tk0389,Nayi invoice mein 4000 ke product pe sirf 60 tax hai. Tax ka naam 15% hi hai lekin amount das guna kam hai.,tax_config,roman_urdu,detailed,synthetic,H2,claude-code
+tk0390,Tax ka hisaab ghalat hai.,tax_config,roman_urdu,vague,synthetic,H2,claude-code
+tk0391,tx 600 ki jagah 60 aa rha,tax_config,roman_urdu,typos,synthetic,H2,claude-code
+tk0392,Tax 15% likha hai but calculate 1.5% ho raha hai on all new invoices.,tax_config,mixed,short,synthetic,H2,claude-code
+tk0393,Tax rate galat set hai.,tax_config,mixed,short,synthetic,H2,claude-code
+tk0394,Saari invoices pe tax galat! Somebody changed the tax rate.,tax_config,mixed,angry,synthetic,H2,claude-code
+tk0395,"Accounting > Taxes mein 15% wale tax ka amount check karo, mujhe lagta hai 1.5 ho gaya hai. Invoices pe tax 60 aa raha hai 4000 pe.",tax_config,mixed,detailed,synthetic,H2,claude-code
+tk0396,"sales tax amount wrong, 1.5 instead of 15",tax_config,en,typos,synthetic,H2,claude-code
+tk0397,All invoices undercharging tax.,tax_config,en,short,synthetic,H2,claude-code
+tk0398,Tax wali line mein numbers chhote hain.,tax_config,mixed,vague,synthetic,H2,claude-code
+tk0399,"Every invoice created today has a tax ten times smaller than expected, for every product. Quotations from last week are correct.",tax_config,en,detailed,synthetic,H2,claude-code
+tk0400,Our 15% tax is computing as 1.5%. This is a disaster for VAT filing.,tax_config,en,angry,synthetic,H2,claude-code
+tk0401,Marc Demo cannot log in since this morning: 'Wrong login/password'. He hasn't changed his password and others can log in fine.,access_rights,en,detailed,synthetic,H3,claude-code
+tk0402,User can't log in.,access_rights,en,short,synthetic,H3,claude-code
+tk0403,Marc is locked out of Odoo and has customers waiting! He did nothing wrong.,access_rights,en,angry,synthetic,H3,claude-code
+tk0404,Someone can't get into the system.,access_rights,en,vague,synthetic,H3,claude-code
+tk0405,"marc cant login, says wrong pasword but its correct",access_rights,en,typos,synthetic,H3,claude-code
+tk0406,Marc's user doesn't appear in Settings > Users anymore unless I use the Archived filter. He can't log in. Was his user deactivated?,access_rights,en,detailed,synthetic,H3,claude-code
+tk0407,Marc login nahi kar pa raha.,access_rights,roman_urdu,short,synthetic,H3,claude-code
+tk0408,"Marc ka account band ho gaya hai, login hi nahi hota! Kaam ruk gaya hai.",access_rights,roman_urdu,angry,synthetic,H3,claude-code
+tk0409,"Marc Demo login karta hai to 'Wrong login/password' aata hai. Users list mein bhi nahi dikh raha, sirf archived mein hai.",access_rights,roman_urdu,detailed,synthetic,H3,claude-code
+tk0410,Ek bande ka login masla hai.,access_rights,roman_urdu,vague,synthetic,H3,claude-code
+tk0411,"mark ka login nai ho rha, pasword sahi hai",access_rights,roman_urdu,typos,synthetic,H3,claude-code
+tk0412,"Marc ka user archived lag raha hai, login fail ho raha hai.",access_rights,mixed,short,synthetic,H3,claude-code
+tk0413,User account inactive ho gaya.,access_rights,mixed,short,synthetic,H3,claude-code
+tk0415,"Password reset bhi try kiya, email nahi aaya. Users list mein Marc nahi hai unless Archived filter lagao.",access_rights,mixed,detailed,synthetic,H3,claude-code
+tk0416,"users acount dissapeared from user list, cant login",access_rights,en,typos,synthetic,H3,claude-code
+tk0417,Marc Demo locked out.,access_rights,en,short,synthetic,H3,claude-code
+tk0418,Ek user ka access khatam ho gaya.,access_rights,mixed,vague,synthetic,H3,claude-code
+tk0419,"After the user cleanup yesterday, Marc Demo cannot sign in. His user record is archived. He still needs access.",access_rights,en,detailed,synthetic,H3,claude-code
+tk0420,A salesperson can't log in after your cleanup. Restore him now.,access_rights,en,angry,synthetic,H3,claude-code
+tk0421,Can you confirm the Daily Sales Summary job ran today? I want to be sure the numbers I'm reading are from this morning.,no_fault,en,detailed,synthetic,N1,claude-code
+tk0422,Did the daily summary run today?,no_fault,en,short,synthetic,N1,claude-code
+tk0423,I don't trust the daily summary anymore. Did it even run today?,no_fault,en,angry,synthetic,N1,claude-code
+tk0424,Is the summary thing working?,no_fault,en,vague,synthetic,N1,claude-code
+tk0425,just checkng daily sumary job ran this mornig?,no_fault,en,typos,synthetic,N1,claude-code
+tk0426,Last week the daily summary got stuck. Today the numbers look right but I want confirmation that the scheduled job is active and ran on time.,no_fault,en,detailed,synthetic,N1,claude-code
+tk0427,Aaj sales summary job chali?,no_fault,roman_urdu,short,synthetic,N1,claude-code
+tk0428,"Pichli dafa summary atak gayi thi, aaj chali bhi hai ya nahi?",no_fault,roman_urdu,angry,synthetic,N1,claude-code
+tk0429,Sales summary ke numbers theek lag rahe hain lekin confirm karna hai ke job aaj subah chali thi. Pichle hafte masla hua tha.,no_fault,roman_urdu,detailed,synthetic,N1,claude-code
+tk0430,Summary sahi hai na?,no_fault,roman_urdu,vague,synthetic,N1,claude-code
+tk0431,summry job aaj chli ya nai?,no_fault,roman_urdu,typos,synthetic,N1,claude-code
+tk0432,Kya Daily Sales Summary aaj run hui? Just want to confirm before the meeting.,no_fault,mixed,short,synthetic,N1,claude-code
+tk0433,Summary job ka status check kar dein.,no_fault,mixed,short,synthetic,N1,claude-code
+tk0434,Phir se summary stuck to nahi? Please confirm it ran today.,no_fault,mixed,angry,synthetic,N1,claude-code
+tk0436,is the daily job runing ok? want to double chek,no_fault,en,typos,synthetic,N1,claude-code
+tk0437,Please verify the summary job is OK.,no_fault,en,short,synthetic,N1,claude-code
+tk0438,Report wali job theek hai?,no_fault,mixed,vague,synthetic,N1,claude-code
+tk0439,"Not a problem report, just a check: is the daily summary scheduled action enabled and did its last run happen today?",no_fault,en,detailed,synthetic,N1,claude-code
+tk0440,"After last week's mess, I need proof the summary job ran today.",no_fault,en,angry,synthetic,N1,claude-code
+tk0461,Odoo is not working.,too_vague,en,vague,synthetic,vague,claude-code
+tk0462,Error.,too_vague,en,short,synthetic,vague,claude-code
+tk0465,plz fix odoo asap its brokn,too_vague,en,typos,synthetic,vague,claude-code
+tk0466,"I have a problem, please call me.",too_vague,en,vague,synthetic,vague,claude-code
+tk0467,It doesn't work.,too_vague,en,short,synthetic,vague,claude-code
+tk0468,The screen is acting weird since the update.,too_vague,en,vague,synthetic,vague,claude-code
+tk0469,Fix it!!! Same issue as before!!!,too_vague,en,angry,synthetic,vague,claude-code
+tk0471,System kaam nahi kar raha.,too_vague,roman_urdu,short,synthetic,vague,claude-code
+tk0472,"Kuch masla hai, dekh lein please.",too_vague,roman_urdu,vague,synthetic,vague,claude-code
+tk0473,"Ye software bilkul bekaar hai, kuch nahi chalta!",too_vague,roman_urdu,angry,synthetic,vague,claude-code
+tk0475,Wohi purana masla phir se aa gaya.,too_vague,roman_urdu,vague,synthetic,vague,claude-code
+tk0476,Help chahiye.,too_vague,roman_urdu,short,synthetic,vague,claude-code
+tk0477,Kal se sab ajeeb chal raha hai.,too_vague,roman_urdu,vague,synthetic,vague,claude-code
+tk0479,"Odoo mein issue hai, please check.",too_vague,mixed,vague,synthetic,vague,claude-code
+tk0480,Error aa raha hai bas.,too_vague,mixed,short,synthetic,vague,claude-code
+tk0482,"kuch to gadbad hai sytem mein, plz chek",too_vague,mixed,typos,synthetic,vague,claude-code
+tk0484,Numbers match nahi ho rahe somewhere.,too_vague,mixed,vague,synthetic,vague,claude-code
+tk0485,Need help urgently.,too_vague,en,short,synthetic,vague,claude-code
+tk0487,smth wrong w my odoo,too_vague,en,typos,synthetic,vague,claude-code
+tk0488,Login ke baad kuch issue.,too_vague,mixed,short,synthetic,vague,claude-code
+tk0489,"Report looks wrong, not sure which one.",too_vague,en,vague,synthetic,vague,claude-code
+tk0490,I am sick of these problems. Please sort it out.,too_vague,en,angry,synthetic,vague,claude-code
+tk0491,Confirming the Ready Mat quotation fails with an error that ends with 'Verify the routes configuration on the product'. Office Chair has not been touched and confirming worked yesterday.,stock_config,en,detailed,synthetic,18,claude-code-for-review
+tk0493,"Orders won't go through any more, some error about configuration.",stock_config,en,vague,synthetic,18,claude-code-for-review
+tk0494,We cannot confirm a single sales order since this morning! 'Verify the routes configuration' - we never changed any routes. Customers are waiting.,stock_config,en,angry,synthetic,18,claude-code-for-review
+tk0496,"Hi, hope you had a good weekend. The printer on the second floor is low on toner, but that's not why I'm writing: when I confirm the Ready Mat order Odoo says to verify the routes configuration on the product. Also the coffee machine is fixed, thanks.",stock_config,en,noisy,synthetic,18,claude-code-for-review
+tk0498,"My orders ship from the Chicago warehouse now, nothing gets reserved.",stock_config,en,short,synthetic,19,claude-code-for-review
+tk0499,"My deliveries never get ready, only mine.",stock_config,en,vague,synthetic,19,claude-code-for-review
+tk0500,"Why are MY orders the only ones stuck as not available?! Same products, same customers, my colleague's orders are reserved straight away.",stock_config,en,angry,synthetic,19,claude-code-for-review
+tk0501,"Jo bhi order main confirm karta hoon uski delivery 'waiting' ya not available rehti hai. Stock to WH mein bohot hai, aur doosre users ke orders theek reserve hote hain.",stock_config,mixed,detailed,synthetic,19,claude-code-for-review
+tk0502,Quick one before my lunch meeting with the Lumber Inc buyer: the deliveries for orders I confirm show Chicago 1 as the warehouse and stay unavailable. We don't even ship from Chicago. By the way the new chairs in the meeting room are great.,stock_config,en,noisy,synthetic,19,claude-code-for-review
+tk0503,Deliveries for today's orders are all 'Waiting Another Operation' and there is a new PICK transfer for each order that nobody asked for. Yesterday the delivery could be validated directly.,stock_config,en,detailed,synthetic,20,claude-code-for-review
+tk0504,Every delivery now has an extra Pick step first.,stock_config,en,short,synthetic,20,claude-code-for-review
+tk0505,"The warehouse process changed by itself, there is an extra step.",stock_config,en,vague,synthetic,20,claude-code-for-review
+tk0506,Who added an extra picking step to our deliveries?! The OUT orders just sit in Waiting and the drivers are standing around.,stock_config,en,angry,synthetic,20,claude-code-for-review
+tk0507,Aaj se har order ke saath ek PICK document ban raha hai aur delivery 'Waiting Another Operation' mein phansi hai. Pehle seedha validate ho jati thi.,stock_config,mixed,detailed,synthetic,20,claude-code-for-review
+tk0508,"Our forklift is back from service and the loading dock is repainted. Problem: since this morning each sales order makes a Pick transfer plus a delivery, and the delivery waits for the pick. We always delivered in one step.",stock_config,en,noisy,synthetic,20,claude-code-for-review
+tk0509,Validating a delivery of 2 Large Cabinets asks me for a lot or serial number for each cabinet. We have never tracked cabinets by serial number.,product_config,en,detailed,synthetic,21,claude-code-for-review
+tk0510,Large Cabinet suddenly needs serial numbers.,product_config,en,short,synthetic,21,claude-code-for-review
+tk0511,Odoo wants some numbers before I can ship the cabinets.,product_config,en,vague,synthetic,21,claude-code-for-review
+tk0512,I can't ship a single Large Cabinet because Odoo demands serial numbers we don't have! Who turned that on?,product_config,en,angry,synthetic,21,claude-code-for-review
+tk0513,Large Cabinet ki delivery validate karta hoon to har piece ka serial number maang raha hai. Hum ne kabhi serial numbers use hi nahi kiye.,product_config,mixed,detailed,synthetic,21,claude-code-for-review
+tk0515,On the new quotation for Ready Mat the Office Chair comes in at 7.00 instead of 70.00. Other customers get the right price. It looks like their price list has the wrong amount.,pricing,en,detailed,synthetic,22,claude-code-for-review
+tk0516,Ready Mat gets Office Chair for 7 instead of 70.,pricing,en,short,synthetic,22,claude-code-for-review
+tk0517,One customer's prices look way too low.,pricing,en,vague,synthetic,22,claude-code-for-review
+tk0519,"Ready Mat ke quotation mein Office Chair 7.00 ki aa rahi hai, asal price 70 hai. Baqi customers ke liye price theek hai, sirf inke contract wale prices mein masla hai.",pricing,mixed,detailed,synthetic,22,claude-code-for-review
+tk0520,"Ready Mat called twice today about their delivery date and also wants a new catalogue. While making their quotation I saw Office Chair priced at 7.00 per unit, not 70.00. Their contract pricelist must be off.",pricing,en,noisy,synthetic,22,claude-code-for-review
+tk0522,Wood Corner's 10% contract discount stopped working.,pricing,en,short,synthetic,23,claude-code-for-review
+tk0523,A customer discount isn't applied any more.,pricing,en,vague,synthetic,23,claude-code-for-review
+tk0524,Wood Corner's contract says 10% off until December and Odoo charges full price. They will cancel the deal if we invoice like this!,pricing,en,angry,synthetic,23,claude-code-for-review
+tk0526,"Wood Corner's office moved to a new street, please note it for deliveries. Also their quotation today has no discount at all although the 10% contract runs to year end.",pricing,en,noisy,synthetic,23,claude-code-for-review
+tk0527,The Invoicing app has vanished from my home screen and opening a customer invoice from a link says I don't have access. Yesterday I created two invoices.,access_rights,en,detailed,synthetic,24,claude-code-for-review
+tk0528,Invoicing menu gone for Marc.,access_rights,en,short,synthetic,24,claude-code-for-review
+tk0529,I lost one of my apps.,access_rights,en,vague,synthetic,24,claude-code-for-review
+tk0530,"Month end and suddenly I can't open Invoicing at all! I didn't change anything, give me my access back.",access_rights,en,angry,synthetic,24,claude-code-for-review
+tk0531,"Mere home screen se Invoicing app gayab ho gayi hai, invoice kholo to access error aata hai. Kal tak main khud invoices bana raha tha.",access_rights,mixed,detailed,synthetic,24,claude-code-for-review
+tk0532,"My laptop was updated over the night and now the screen is brighter, fine. But the Invoicing app is no longer in my menu and I can't open invoices. Sales still works for me.",access_rights,en,noisy,synthetic,24,claude-code-for-review
+tk0534,"Logged in as Chicago company, my data is missing.",access_rights,en,short,synthetic,25,claude-code-for-review
+tk0535,Most of my records disappeared after logging in.,access_rights,en,vague,synthetic,25,claude-code-for-review
+tk0536,"Where did all my customers and orders go?! The screen says Chicago, we are in San Francisco. This is a disaster.",access_rights,en,angry,synthetic,25,claude-code-for-review
+tk0537,Login karte hi upar 'My Company (Chicago)' likha aata hai aur mere saare orders aur invoices gayab hain. Hum San Francisco company mein kaam karte hain.,access_rights,mixed,detailed,synthetic,25,claude-code-for-review
+tk0538,"Good morning, the parking card reader is broken again. Separately, Odoo opens in My Company (Chicago) for me today and I can hardly see any orders.",access_rights,en,noisy,synthetic,25,claude-code-for-review
+tk0539,"Since this morning every new customer invoice has zero tax, for example Wood Corner, 10 Office Chairs, total 700 with no VAT. Older invoices have 15% as usual.",tax_config,en,detailed,synthetic,26,claude-code-for-review
+tk0540,All new invoices come out without tax.,tax_config,en,short,synthetic,26,claude-code-for-review
+tk0541,Taxes look wrong on the new invoices.,tax_config,en,vague,synthetic,26,claude-code-for-review
+tk0542,Every single invoice today has NO tax! We'll have to redo all of them. Somebody changed something in accounting.,tax_config,en,angry,synthetic,26,claude-code-for-review
+tk0543,"Aaj ki saari nayi invoices mein tax zero aa raha hai, jaise Wood Corner ki 700 wali invoice. Purani invoices mein 15% theek hai, aur customers bhi local hain.",tax_config,mixed,detailed,synthetic,26,claude-code-for-review
+tk0544,"The auditors arrive next week, so we are tidying up. While doing that I noticed every invoice created today has no tax line, and the invoice shows a fiscal position called Domestic B2B.",tax_config,en,noisy,synthetic,26,claude-code-for-review
+tk0546,Automatic invoice sending stopped overnight.,scheduled_job,en,short,synthetic,27,claude-code-for-review
+tk0547,The nightly e-mails don't happen any more.,scheduled_job,en,vague,synthetic,27,claude-code-for-review
+tk0549,"Raat ko jo invoices khud email hoti thi wo kal se nahi ja rahi. Scheduled job active dikh rahi hai, lekin chal nahi rahi lagti.",scheduled_job,mixed,detailed,synthetic,27,claude-code-for-review
+tk0550,"Small things first: the logo on the website is a bit blurry. Bigger thing: the invoices queued for 'Send & Print' in the background were not sent last night, the job seems scheduled for next year.",scheduled_job,en,noisy,synthetic,27,claude-code-for-review
+tk0551,Clicking 'Send by Email' on any quotation shows an error instead of the e-mail window. The message mentions quote_reference. Order confirmation e-mails still work.,email,en,detailed,synthetic,28,claude-code-for-review
+tk0552,Send by Email on quotations throws a quote_reference error.,email,en,short,synthetic,28,claude-code-for-review
+tk0553,"Can't e-mail quotes, some template error.",email,en,vague,synthetic,28,claude-code-for-review
+tk0554,I've got ten quotes to send and every 'Send by Email' crashes! What is quote_reference?,email,en,angry,synthetic,28,claude-code-for-review
+tk0555,Kisi bhi quotation pe 'Send by Email' dabao to error aa jata hai jisme quote_reference likha hai. Confirmation wali emails theek ja rahi hain.,email,mixed,detailed,synthetic,28,claude-code-for-review
+tk0556,"We are preparing the trade fair booth and need many quotes out today. The quotation e-mail fails with an error about quote_reference, maybe somebody edited the e-mail template. The booth posters look good.",email,en,noisy,synthetic,28,claude-code-for-review
+tk0557,"I entered the Lumber Inc order this morning, 10 Office Chairs, 700 before tax, but Sales Analysis doesn't show it. Other orders from today are there.",no_fault,en,detailed,synthetic,29,claude-code-for-review
+tk0558,Today's Lumber Inc order isn't in the sales report.,no_fault,en,short,synthetic,29,claude-code-for-review
+tk0559,One order is missing from the report.,no_fault,en,vague,synthetic,29,claude-code-for-review
+tk0560,"The sales report is wrong again, the Lumber Inc order I made this morning is just not counted!",no_fault,en,angry,synthetic,29,claude-code-for-review
+tk0561,"Maine subah Lumber Inc ka order banaya tha, 10 Office Chairs, lekin Sales Analysis report mein nahi aa raha. Kya maine confirm karna tha?",no_fault,mixed,detailed,synthetic,29,claude-code-for-review
+tk0563,"I confirmed the Acme Corporation order by mistake and want to delete it, but Odoo says I can not delete a confirmed sales order and must cancel it first. Is that a bug?",no_fault,en,detailed,synthetic,30,claude-code-for-review
+tk0564,Delete button refuses on a confirmed order.,no_fault,en,short,synthetic,30,claude-code-for-review
+tk0565,I can't remove an order I don't need.,no_fault,en,vague,synthetic,30,claude-code-for-review
+tk0567,"Acme Corporation ka order ghalti se confirm ho gaya, ab delete karta hoon to error aata hai ke pehle cancel karo. Kya system mein masla hai?",no_fault,mixed,detailed,synthetic,30,claude-code-for-review
+tk0568,Acme's buyer is on holiday until Monday. I confirmed their order for 2 Large Cabinets by accident and Odoo refuses to delete it with a message about cancelling first.,no_fault,en,noisy,synthetic,30,claude-code-for-review

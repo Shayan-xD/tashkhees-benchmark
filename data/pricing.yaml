@@ -1,0 +1,204 @@
+# LLM prices for the cost columns (approval page, dashboard, eval/compare.py report).
+# Read by approval/pricing.py. USD per 1,000,000 tokens. Never invent a price: a model with
+# null input/output prices shows "price not set" (the comparison counts it as zero cost).
+#
+# Keys are the provider model ids stored with each result ("model"), as in data/models.yaml.
+#
+# Source of the numbers: third-party price summaries dated Oct 2026, supplied by the project
+# owner -> marked "third-party summary, verify on the provider's pricing page". On 2026-11-03
+# each was also compared with the provider's own page (provider_page); all matched. Recheck
+# before relying on them: prices change.
+
+models:
+  openai/gpt-oss-120b:
+    provider: groq
+    free_tier: true
+    input_usd_per_million_tokens: null
+    cached_input_usd_per_million_tokens: null
+    output_usd_per_million_tokens: null
+    note: "free tier (Groq free plan: rate-limited, no charge). Left null on purpose."
+    source: ""
+    checked_on: null
+    # Reference only, NOT used for cost (we use the free plan): Groq's paid Developer-tier price.
+    developer_tier_reference: {input_usd_per_million_tokens: 0.15, output_usd_per_million_tokens: 0.60,
+                               source: "https://console.groq.com/docs/models", checked_on: 2026-11-03}
+
+  openai/gpt-oss-20b:
+    provider: groq
+    free_tier: true
+    input_usd_per_million_tokens: null
+    cached_input_usd_per_million_tokens: null
+    output_usd_per_million_tokens: null
+    note: "free tier (Groq free plan). Left null on purpose."
+    source: ""
+    checked_on: null
+    developer_tier_reference: {input_usd_per_million_tokens: 0.075, output_usd_per_million_tokens: 0.30,
+                               source: "https://console.groq.com/docs/models", checked_on: 2026-11-03}
+
+  qwen/qwen3.8-27b:
+    provider: groq
+    free_tier: true
+    input_usd_per_million_tokens: null
+    cached_input_usd_per_million_tokens: null
+    output_usd_per_million_tokens: null
+    note: "free tier (Groq free plan). Left null on purpose. Preview model."
+    source: ""
+    checked_on: null
+    developer_tier_reference: {input_usd_per_million_tokens: 0.80, output_usd_per_million_tokens: 4.00,
+                               source: "https://console.groq.com/docs/models", checked_on: 2026-11-03}
+
+  gpt-5.6-luna:
+    provider: openai
+    input_usd_per_million_tokens: 0.20
+    cached_input_usd_per_million_tokens: 0.02
+    output_usd_per_million_tokens: 1.20
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://developers.openai.com/api/docs/models/gpt-5.6-luna
+    provider_page_checked: 2026-11-03   # matched
+
+  gpt-5.6-terra:
+    provider: openai
+    input_usd_per_million_tokens: 2.00
+    cached_input_usd_per_million_tokens: 0.20
+    output_usd_per_million_tokens: 12.00
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://developers.openai.com/api/docs/models/gpt-5.6-terra
+    provider_page_checked: 2026-11-03   # matched
+
+  gpt-5.4-mini:
+    provider: openai
+    input_usd_per_million_tokens: 0.75
+    cached_input_usd_per_million_tokens: 0.075
+    output_usd_per_million_tokens: 4.50
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+    provider_page_checked: 2026-11-03   # matched
+
+  claude-haiku-5-5:
+    provider: anthropic
+    # prompts up to 100,000 tokens
+    input_usd_per_million_tokens: 0.10
+    cached_input_usd_per_million_tokens: 0.01
+    output_usd_per_million_tokens: 0.50
+    long_prompt:            # a request whose prompt is over 100,000 tokens
+      above_prompt_tokens: 100000
+      input_usd_per_million_tokens: 0.50
+      cached_input_usd_per_million_tokens: 0.05
+      output_usd_per_million_tokens: 2.50
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://platform.claude.com/docs/en/about-claude/pricing
+    provider_page_checked: 2026-11-03   # matched (both tiers)
+    note: "Anthropic's OpenAI-compatible endpoint does not support prompt caching, so cached tokens are 0 there."
+
+  claude-sonnet-5-5:
+    provider: anthropic
+    input_usd_per_million_tokens: 2.00
+    cached_input_usd_per_million_tokens: 0.10
+    output_usd_per_million_tokens: 10.00
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://platform.claude.com/docs/en/about-claude/pricing
+    provider_page_checked: 2026-11-03   # matched
+    note: "Anthropic's OpenAI-compatible endpoint does not support prompt caching, so cached tokens are 0 there."
+
+  gemini-3.1-flash-lite:
+    provider: gemini
+    input_usd_per_million_tokens: 0.25
+    cached_input_usd_per_million_tokens: 0.025
+    output_usd_per_million_tokens: 1.50
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://aistudio.google.com/docs/pricing
+    provider_page_checked: 2026-11-03   # matched (paid tier, text input; output includes thinking)
+
+  gemini-3.5-flash-lite:
+    provider: gemini
+    input_usd_per_million_tokens: 0.30
+    cached_input_usd_per_million_tokens: 0.03
+    output_usd_per_million_tokens: 2.50
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://aistudio.google.com/docs/pricing
+    provider_page_checked: 2026-11-03   # matched
+
+  gemini-3-flash-preview:
+    provider: gemini
+    input_usd_per_million_tokens: 0.50
+    cached_input_usd_per_million_tokens: 0.05
+    output_usd_per_million_tokens: 3.00
+    source: "third-party summary, verify on the provider's pricing page"
+    source_date: 2026-10
+    provider_page: https://aistudio.google.com/docs/pricing
+    provider_page_checked: 2026-11-03   # matched
+
+  # OpenRouter (keyed "openrouter:<model id>", because the same model id is also on Groq). Read 2026-12-14 from
+  # GET https://openrouter.ai/api/v1/models (pricing.prompt / pricing.completion, USD per token, x 1e6).
+  "openrouter:meta-llama/llama-3.3-70b-instruct":
+    provider: openrouter
+    free_tier: false
+    input_usd_per_million_tokens: 0.59
+    output_usd_per_million_tokens: 0.79
+    source: "https://openrouter.ai/api/v1/models"
+    checked_on: 2026-12-14
+  "openrouter:openai/gpt-oss-120b":
+    provider: openrouter
+    free_tier: false
+    input_usd_per_million_tokens: 0.09
+    output_usd_per_million_tokens: 0.36
+    source: "https://openrouter.ai/api/v1/models"
+    checked_on: 2026-12-14
+  "openrouter:qwen/qwen3.8-27b":
+    provider: openrouter
+    free_tier: false
+    input_usd_per_million_tokens: 0.45
+    output_usd_per_million_tokens: 3.00
+    source: "https://openrouter.ai/api/v1/models"
+    checked_on: 2026-12-14
+
+  # Free benchmark models (2026-12-21): price 0 on the providers' own pages; never charged (models.yaml free: true).
+  "requesty:nvidia/nemotron-3-ultra-550b-a55b":
+    provider: requesty
+    free_tier: true
+    input_usd_per_million_tokens: 0
+    output_usd_per_million_tokens: 0
+    source: "https://router.requesty.ai/v1/models (input_price 0, output_price 0)"
+    checked_on: 2026-12-21
+  "requesty:google/gemma-4-31b-it":
+    provider: requesty
+    free_tier: true
+    input_usd_per_million_tokens: 0
+    output_usd_per_million_tokens: 0
+    source: "https://router.requesty.ai/v1/models (input_price 0, output_price 0)"
+    checked_on: 2026-12-21
+  gemini-3.8-flash:
+    provider: gemini
+    free_tier: true
+    input_usd_per_million_tokens: 0
+    output_usd_per_million_tokens: 0
+    note: "Gemini API free tier (Free of charge). Free-tier prompts are used to improve Google products."
+    source: "https://aistudio.google.com/docs/pricing"
+    checked_on: 2026-12-21
+  "openrouter:z-ai/glm-5.3:free":
+    provider: openrouter
+    free_tier: true
+    input_usd_per_million_tokens: 0
+    output_usd_per_million_tokens: 0
+    source: "https://openrouter.ai/api/v1/models"
+    checked_on: 2026-12-21
+  "openrouter:prime-intellect/intellect-4:free":
+    provider: openrouter
+    free_tier: true
+    input_usd_per_million_tokens: 0
+    output_usd_per_million_tokens: 0
+    source: "https://openrouter.ai/api/v1/models"
+    checked_on: 2026-12-21
+
+usd_to_pkr:
+  rate: 276.9          # PKR per 1 USD
+  rate_date: 2026-11-03  # the converter page showed no date; this is the day it was read
+  source: "Wise currency converter (page showed no date; recheck and update)"
+

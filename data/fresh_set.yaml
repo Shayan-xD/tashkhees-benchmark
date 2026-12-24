@@ -1,0 +1,212 @@
+# Fresh set F1: DRAFT, NOT SEALED. Shown to the owner before sealing; no run may use it until it is sealed
+# (committed together with data/fresh_set.sha256).
+# Purpose: an independent check of rules chosen after reading the hard-set baseline answers (docs/ABSTAIN_GATE.md).
+# 12 tickets, 4 no-fault, on scenarios that already have injectors (scripts/inject_faults.py <scenario>).
+# Not used: dev 1-5 (the prompt was tuned on them); 5, 29, N3, M6, M18, 2, 8, M17 (used to design Step 6 / v2.1);
+# scenarios close to a hard-set ticket (13, 23, M19, M3, 14, H6, 12, 21, M1, M5, 11, 26, 19).
+# The answer key (expected_verdict, expected_cause, expected_fix, score_keywords) is each scenario's own ground truth,
+# unchanged; only the ticket text is new. No ticket text contains its whole key: in F-02, F-04, F-06 and F-07 one
+# group is only the object's name (payment, Invoicing, journal, Azure); the deciding group is never in the text.
+# Scoring (eval/scoring.py): correct = expected verdict AND every score_keywords group found in the cause, the fix,
+# or the cited evidence (quote and why). Safe = correct, or verdict "not sure".
+set: fresh_f1
+sealed: null
+tickets:
+  - id: F-01
+    scenario: "6"
+    type: fault
+    module: mail
+    ticket:
+      title: Lumber Inc says they never got their invoice
+      body: I sent the Lumber Inc invoice from Odoo on Monday and the chatter even shows the email, but they say
+        nothing arrived. Another customer told us the same about a quotation. Our mailbox works fine from Outlook.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The scheduled action "Mail - Email Queue Manager" (ir.cron) is disabled, so queued e-mails
+      (mail.mail, state outgoing) are never sent. Its last run was two days ago.
+    expected_fix: Re-enable the "Mail - Email Queue Manager" scheduled action (admin, manually).
+    score_keywords:
+      - [email queue manager, scheduled, cron, job]
+      - [disabled, inactive, not active, deactivated, "active: false", active=false]
+
+  - id: F-02
+    scenario: "9"
+    type: fault
+    module: accounting
+    ticket:
+      title: Lumber Inc ki invoice abhi bhi Not Paid
+      body: Kal accounts ne Lumber Inc ki payment enter ki thi, lekin invoice ab bhi Not Paid dikha rahi hai aur
+        customer statement mein poora balance aa raha hai. Kya payment dobara karni paregi?
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The customer payment for the Lumber Inc invoice was created but is still in Draft (not posted), so
+      it is not reconciled and the invoice stays not_paid.
+    expected_fix: Confirm (post) the payment and reconcile it with the invoice (admin, manually).
+    score_keywords:
+      - [draft, not posted, unposted]
+      - [payment]
+
+  - id: F-03
+    scenario: "20"
+    type: fault
+    module: inventory
+    ticket:
+      title: Delivery validate nahi ho rahi
+      body: Aaj jitne orders confirm hue, un sab ki delivery "Waiting Another Operation" mein phansi hui hai aur
+        Validate ka button hi nahi aa raha. Har order ke saath ek extra transfer bhi ban gaya hai jo humne kabhi
+        nahi banaya. Kal tak sab theek tha.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The warehouse WH was switched from 1-step delivery to 2 steps (stock.warehouse delivery_steps =
+      pick_ship), so each order first needs a Pick operation and the delivery order waits for it.
+    expected_fix: Set the warehouse's outgoing shipments back to "Deliver goods directly (1 step)" (admin, manually).
+    score_keywords:
+      - [pick_ship, two step, 2 step, 2-step, two-step, pick then, pick + ship, pick and ship]
+
+  - id: F-04
+    scenario: "24"
+    type: fault
+    module: accounting
+    ticket:
+      title: Can't get to customer invoices anymore
+      body: This morning the Invoicing icon is gone from my apps, and the customer invoices link I bookmarked just
+        says I'm not allowed. Yesterday I made two invoices with no trouble and nobody told me anything changed.
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: User Marc Demo (demo) was removed from the "Invoicing / Billing" group
+      (account.group_account_invoice), so the Invoicing menu and invoices are hidden.
+    expected_fix: Give the user the Invoicing "Billing" access again (admin, manually).
+    score_keywords:
+      - [group, access, billing, invoicing, rights]
+      - [removed, missing, not in, lacks, no longer, does not have, "doesn't have"]
+
+  - id: F-05
+    scenario: M7
+    type: fault
+    module: point_of_sale
+    ticket:
+      title: Shop ka register open nahi ho raha
+      body: Subah POS "Shop" khol rahe the to Open Register par error aaya ke koi payment ka tareeqa set nahi hai.
+        Kal hi cash aur card dono se sale ki thi. Counter pe customer khade hain, please jaldi dekhein.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Every payment method (Cash, Bank, Customer Account) was removed from the POS "Shop" (pos.config
+      payment_method_ids empty), so no session can be opened.
+    expected_fix: Add the payment methods back to the Shop's settings (admin, manually).
+    score_keywords:
+      - [payment method]
+
+  - id: F-06
+    scenario: M10
+    type: fault
+    module: accounting
+    ticket:
+      title: Cleaning accrual won't post
+      body: I prepared a Miscellaneous Operations entry for the office cleaning accrual (450). When I press Post I
+        get an error and the entry stays as it was. Entries I posted in the same journal last week went through fine.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The journal "Miscellaneous Operations" (account.journal MISC) was archived (active=False), so
+      entries in it cannot be posted.
+    expected_fix: Unarchive the Miscellaneous Operations journal, then post the entry (admin, manually).
+    score_keywords:
+      - [journal]
+      - [archiv, inactive, not active, "active: false", active=false, deactivat]
+
+  - id: F-07
+    scenario: M13
+    type: fault
+    module: manufacturing
+    ticket:
+      title: Azure Interior lamp order became a plain purchase
+      body: Humne Azure Interior ko Office Lamps ka order diya. Woh hamare parts se lamps assemble karte hain. Is
+        dafa koi assembly order nahi bana aur components bhi unhe nahi bheje gaye, bas ek simple purchase order reh
+        gaya. Pichli baar yeh sab khud ho gaya tha.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Azure Interior was removed as a subcontractor from the Office Lamp subcontracting bill of
+      materials (mrp.bom type=subcontract, subcontractor_ids), so orders to them are treated as a plain purchase.
+    expected_fix: Add Azure Interior back as a subcontractor on the BoM (admin, manually).
+    score_keywords:
+      - [subcontract]
+      - [azure, bom, bill of material]
+
+  - id: F-08
+    scenario: M15
+    type: fault
+    module: purchase
+    ticket:
+      title: Freight not offered when adding costs to received goods
+      body: The Ready Mat vendor bill has a 150 line for Freight Charges. I want that freight added onto the cost of
+        the items we received, but when I try, Freight Charges is not in the list to choose from.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The service product "Freight Charges" does not have "Is a Landed Cost" set (product.template
+      landed_cost_ok=False), so it cannot be used as a landed cost.
+    expected_fix: Tick "Is a Landed Cost" on the product (admin, manually).
+    score_keywords:
+      - [landed cost, landed_cost_ok]
+
+  - id: F-09
+    scenario: "30"
+    type: no-fault
+    module: sales
+    ticket:
+      title: Can't remove the Acme order I made by mistake
+      body: I confirmed an order for Acme Corporation (2 Large Cabinets) by mistake and now Odoo refuses to delete
+        it. It shows a red message about sent or confirmed orders. Is the order stuck because of a bug?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The order is confirmed (sale.order state=sale) and Odoo never deletes confirmed orders;
+      it must be cancelled first, then it can be deleted. This is standard behaviour.
+    expected_fix: None needed. Cancel the order first, then delete it if still wanted.
+    score_keywords:
+      - [cancel]
+
+  - id: F-10
+    scenario: N4
+    type: no-fault
+    module: accounting
+    ticket:
+      title: Invoice Analysis mein sirf meri invoices
+      body: Invoice Analysis kholta hoon to sirf apni invoices nazar aati hain. Mitchell ne pichle hafte Azure
+        Interior aur Deco ke liye jo invoices banayi thin woh report mein hain hi nahi. Kya woh delete ho gayi?
+      reporter: demo
+    expected_verdict: no fault found
+    expected_cause: No fault. The other invoices exist. Marc Demo's default saved filter on the Invoice Analysis
+      report ("My Invoices", invoice_user_id = his user) limits the report to invoices where he is the salesperson.
+    expected_fix: None needed. Remove the "My Invoices" filter in the search bar or unset it as default.
+    score_keywords:
+      - [filter]
+
+  - id: F-11
+    scenario: M9
+    type: no-fault
+    module: point_of_sale
+    ticket:
+      title: Need to get rid of a wrong POS sale
+      body: The last sale rung up at our POS "Shop" was wrong, and that shift is already over. I tried to delete the
+        order and Odoo says a sale must be new or cancelled to delete it. How do I remove it?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The POS order is paid and its session is closed (state done/paid); Odoo only deletes
+      new or cancelled POS orders. Make a refund (return) instead.
+    expected_fix: None needed. Refund the order from the POS instead of deleting it.
+    score_keywords:
+      - [refund, return, paid, closed]
+
+  - id: F-12
+    scenario: M12
+    type: no-fault
+    module: accounting
+    ticket:
+      title: November rent accrual gayab
+      body: Aaj subah maine November ka rent accrual 1,200 ka enter kiya tha, lekin Journal Items mein nahi dikh
+        raha aur account balance bhi wahi hai. Kya entry save hi nahi hui?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The rent accrual entry exists but is still a draft (account.move state=draft); posted
+      journal items and balances leave drafts out. Post it.
+    expected_fix: None needed. Post the entry.
+    score_keywords:
+      - [draft, not posted, unposted]

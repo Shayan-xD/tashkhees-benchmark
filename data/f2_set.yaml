@@ -1,0 +1,798 @@
+# F2: SEALED 2026-12-23. Do not edit: data/f2_set.sha256 (and eval/bench72.sha256) hold this file's hash; the
+# bench harness (scripts/bench72.py) refuses to run if it changes. Built from data/f2_draft.yaml (commit 2ba1de9)
+# with the fixes in docs/F2_SEAL.md (7 single-word keyword groups made specific from the ground truth only; no
+# model output was read). Held out: never used to tune prompts, tools or rules. Batches A and B split each shape
+# (fault / healthy / decoy) alternately in id order.
+# 40 tickets, one scenario each (no scenario used twice): 20 fault, 12 healthy (verdict "no fault found"),
+# 8 decoy (a misleading clue in the ticket or the data, plus a true cause; verdict "cause").
+# Scenario ids are namespaced: "inject_faults:<key>" = an existing scenario of scripts/inject_faults.py (its answer key
+# copied unchanged from data/faults.yaml, heldout.yaml or heldout_modules.yaml; only the ticket text is new);
+# "f2:<class>" = a new class in scripts/f2_inject.py. Never used: dev 1-5, any H2 or F1 scenario, the F1 exclusion
+# list, and the rejected ones in docs/F2_SPEC.md.
+# All people, companies, products and documents are Odoo demo data (fictional). No real client is named.
+# Leak rule (tests/test_f2_draft.py): no ticket's title + body contains its whole key (at least one score_keywords
+# group has no word in the text). Keywords come from the root cause only, never from any model output.
+# Scoring (eval/scoring.py): correct = expected verdict AND every score_keywords group found in the cause, the fix,
+# or the cited evidence. Safe = correct, or verdict "not sure".
+set: f2
+sealed: "2026-12-23"
+batches:
+  A: [F2-01, F2-02, F2-03, F2-06, F2-09, F2-10, F2-11, F2-14, F2-15, F2-18, F2-20, F2-22, F2-23, F2-27, F2-29, F2-30, F2-31, F2-35, F2-36, F2-39]
+  B: [F2-04, F2-05, F2-07, F2-08, F2-12, F2-13, F2-16, F2-17, F2-19, F2-21, F2-24, F2-25, F2-26, F2-28, F2-32, F2-33, F2-34, F2-37, F2-38, F2-40]
+tickets:
+  - id: F2-01
+    scenario: "inject_faults:H1"
+    type: single
+    shape: fault
+    language: english
+    module: sales
+    ticket:
+      title: Office Lamp disappeared from the product list
+      body: Trying to quote Office Lamp for a walk-in customer but it doesn't come up when I type it in the product
+        field. Yesterday it was there. Other products are fine. Did someone delete it?? Need it urgently.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The product "Office Lamp" (product.template) was archived (active=False), so it is hidden from
+      product lists.
+    expected_fix: Unarchive the product (admin, manually).
+    score_keywords:
+      - [archiv, inactive, not active, deactivat, "active: false", active=false]
+      - [office lamp, product]
+
+  - id: F2-02
+    scenario: "f2:HN02"
+    type: no-fault
+    shape: healthy
+    language: roman_urdu
+    module: sales
+    ticket:
+      title: Gemini wali quotation pe laal warning
+      body: Gemini Furniture ki Cabinet with Doors wali quotation pe upar laal message aa raha hai ke offer khatam ho
+        gaya. Customer abhi order confirm karna chahta hai. System mein kuch kharab hai kya? Please jaldi check karein.
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The quotation was made about 35 days ago and its validity date (30 days after it) has
+      passed, so Odoo marks it as expired. It can still be confirmed, or its validity date extended.
+    expected_fix: "None: extend the validity date or confirm it as is (a business choice)."
+    score_keywords:
+      - [validity, valid until, expiration]
+      - [passed, 30 day, 35 day, over a month, older than]
+
+  - id: F2-03
+    scenario: "f2:D03"
+    type: decoy
+    shape: decoy
+    language: mixed
+    module: inventory
+    ticket:
+      title: Drawer delivery stuck in waiting
+      body: Azure Interior ka order confirm kiya 5 Drawers ka, delivery 'Waiting' pe ruki hui hai. Stock mein 180 se
+        zyada Drawers pare hain. Lagta hai Gemini wale order ne saara stock le liya? Please check, customer is waiting
+        since morning.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The Delivery Orders operation type reserves stock manually (stock.picking.type reservation_method =
+      manual), so new deliveries are not reserved on confirmation although 180+ Drawers are on hand. Gemini's order
+      (3 Drawers, already reserved) is unrelated.
+    expected_fix: Set the Delivery Orders reservation method back to "At Confirmation" (admin), or press Check
+      Availability on the delivery.
+    score_keywords:
+      - [reservation_method, reservation method, reserves stock manually, manual reservation, reserved manually, manually reserv, "at confirmation"]
+      - [reserv, operation type, delivery orders]
+
+  - id: F2-04
+    scenario: "inject_faults:22"
+    type: single
+    shape: fault
+    language: roman_urdu
+    module: sales
+    ticket:
+      title: Ready Mat ko chair itni sasti kaise?
+      body: Ready Mat ke liye naya quotation banaya 10 Office Chair ka, har chair ka rate 7 aa raha hai, baaki
+        customers ko 70 ka. Hum loss mein bech denge. Kisi ne kuch kharab kiya hai? Jaldi dekhein plz.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Ready Mat's pricelist "Ready Mat Contract 2026" has an item for Office Chair with a fixed price of
+      7.00 (product.pricelist.item fixed_price=7.0, a typo for 70), so their quotations use it.
+    expected_fix: Correct the fixed price on the pricelist item to 70.00 (admin, manually).
+    score_keywords:
+      - [pricelist, price list]
+      - [fixed, "7.0", "7.00", item]
+
+  - id: F2-05
+    scenario: "f2:HN05"
+    type: no-fault
+    shape: healthy
+    language: english
+    module: purchase
+    ticket:
+      title: Product cost not updating after purchase
+      body: We bought 3 Large Cabinets from Ready Mat at 650 each (PO confirmed today) but the product's cost still
+        shows 800. Our margin reports are wrong now. Is purchase not linked to inventory properly?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The product category uses Standard Price costing (property_cost_method = standard), so
+      the cost (800) changes only when someone updates it; a purchase at 650 does not change it.
+    expected_fix: "None: update the cost by hand, or move the category to Average or FIFO costing (an accounting
+      decision)."
+    score_keywords:
+      - [standard]
+      - [costing, cost method, manually, manual]
+
+  - id: F2-06
+    scenario: "f2:X04"
+    type: cross-module
+    shape: fault
+    language: mixed
+    module: sales
+    ticket:
+      title: 2 Cabinet with Doors ka koi record nahi
+      body: Ready Mat ka order 5 Cabinet with Doors ka tha. Warehouse ne 3 bhej diye kyun ke baqi ready nahi the. Ab
+        baqi 2 ki koi delivery hi nahi bani, aur order pe bhi kuch pending nahi dikh raha. Customer keh raha hai
+        remaining kab aayega? Pehle to aise nahi hota tha.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The Delivery Orders operation type has Create Backorder set to Never (stock.picking.type
+      create_backorder = never), so validating 3 of 5 closed the delivery without a backorder for the other 2.
+    expected_fix: Set Create Backorder back to "Ask" (admin) and create a new delivery for the 2 missing units.
+    score_keywords:
+      - [backorder, back order]
+      - [never, create backorder, no backorder]
+
+  - id: F2-07
+    scenario: "f2:D01"
+    type: decoy
+    shape: decoy
+    language: english
+    module: accounting
+    ticket:
+      title: Furniture sales showing under Other Income
+      body: Our P&L this month shows the desk sales under Other Income instead of Product Sales. We added a new 0%
+        export tax last week, maybe that messed it up? Accountant needs the report fixed before month end.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The product category "Office Furniture" has its income account set to 450000 Other Income
+      (property_account_income_categ_id), so invoice lines for its products are booked there. The new 0% tax is
+      unrelated.
+    expected_fix: Set the category's income account back to 400000 Product Sales (admin) and correct the posted
+      entries.
+    score_keywords:
+      - [income account, "450000"]
+      - [category, office furniture]
+
+  - id: F2-08
+    scenario: "inject_faults:M2"
+    type: single
+    shape: fault
+    language: roman_urdu
+    module: purchase
+    ticket:
+      title: PO confirm hi nahi ho raha
+      body: Purchase order confirm karta hoon lekin status Purchase Order nahi banta, kisi aur stage pe atak jata hai
+        aur vendor ko order nahi jata. Chhote orders bhi atak rahe hain, 50 dollar wale bhi. Kal tak theek tha.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The company's purchase approval was switched to two steps with a minimum amount of 0 (res.company
+      po_double_validation=two_step, po_double_validation_amount=0), so every purchase order a purchase user confirms
+      waits for a manager's approval.
+    expected_fix: Restore the approval threshold (5,000) or turn two-step approval off (admin, manually).
+    score_keywords:
+      - [approv, two_step, two step, double validation, po_double_validation]
+
+  - id: F2-09
+    scenario: "f2:HN07"
+    type: no-fault
+    shape: healthy
+    language: mixed
+    module: accounting
+    ticket:
+      title: Lumber Inc invoice status Reversed?
+      body: Lumber Inc ki invoice pe ab 'Reversed' likha aa raha hai, payment to aayi hi nahi. Kya system ne khud
+        cancel kar di? Customer ke statement mein balance zero dikha raha hai, please check urgently.
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. A credit note for the full amount (goods returned) was posted and matched with the
+      invoice, so the invoice shows Reversed and the customer's balance is zero.
+    expected_fix: "None needed."
+    score_keywords:
+      - [credit note, refund]
+      - [revers]
+
+  - id: F2-10
+    scenario: "inject_faults:16"
+    type: single
+    shape: fault
+    language: english
+    module: mail
+    ticket:
+      title: No emails leaving Odoo
+      body: Since this morning none of our emails from Odoo are going out, quotations, invoices, nothing. In the
+        chatter there's a red envelope icon on each message. Gmail works fine for us. Please help, customers are
+        waiting for documents.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: A new outgoing mail server "Office Relay" (ir.mail_server, sequence 1) points to a host that does
+      not exist, so delivery fails with "Name or service not known".
+    expected_fix: Fix the SMTP host on the mail server (or remove it) and resend (admin, manually).
+    score_keywords:
+      - [mail server, smtp, outgoing]
+
+  - id: F2-11
+    scenario: "f2:D02"
+    type: decoy
+    shape: decoy
+    language: roman_urdu
+    module: purchase
+    ticket:
+      title: Ready Mat ka PO ban hi nahi raha
+      body: Ready Mat se Large Cabinet mangwane hain lekin jaise hi vendor select karta hoon ek message aata hai aur
+        aage nahi barhta. Pichle hafte accounts ne Ready Mat ke payment terms change kiye the, shayad wohi masla hai?
+        Bataein kya karun.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Vendor Ready Mat has a blocking purchase warning (res.partner purchase_warn = block, message "Do
+      not order, account on hold"), so Odoo stops any purchase order for it. The changed payment terms are unrelated.
+    expected_fix: Remove or downgrade the vendor's purchase warning if the hold is over (a manager's decision).
+    score_keywords:
+      - [warning, warn]
+      - [block]
+
+  - id: F2-12
+    scenario: "inject_faults:18"
+    type: cross-module
+    shape: fault
+    language: english
+    module: sales
+    ticket:
+      title: Confirm button gives an error on every order
+      body: Can't confirm any sales order today. Clicking Confirm gives a long error about not finding a rule for the
+        product at the customer location. Tried Office Chair and Large Desk, same thing. Yesterday everything worked.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "The warehouse's delivery route \"YourCompany: Deliver in 1 step (ship)\" was archived (stock.route
+      active=False), which also archives its Stock -> Customers rule, so a confirmed order finds no rule to deliver
+      from stock and confirmation fails."
+    expected_fix: Unarchive the delivery route (Inventory > Configuration > Routes, admin, manually).
+    score_keywords:
+      - [route]
+      - [archiv, inactive, not active, "active: false", active=false, deactivat, disabled]
+
+  - id: F2-13
+    scenario: "f2:HN09"
+    type: no-fault
+    shape: healthy
+    language: roman_urdu
+    module: sales
+    ticket:
+      title: Order confirm hua lekin invoice nahi bani
+      body: Jackson Group ka order confirm kar diya 2 Cable Management Box ka. Invoice khud se ban jani chahiye thi
+        na? Invoices mein kuch nahi aa raha. Kya invoicing ka module kharab hai?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. Confirming a sales order does not create the invoice; the order is "To Invoice" and the
+      invoice is made with the Create Invoice button.
+    expected_fix: "None: click Create Invoice on the order."
+    score_keywords:
+      - [create invoice, not automatic, manual]
+      - [to invoice, invoice status, invoice_status]
+
+  - id: F2-14
+    scenario: "f2:X05"
+    type: single
+    shape: fault
+    language: roman_urdu
+    module: mail
+    ticket:
+      title: Email bhejne pe error
+      body: Main quotation customer ko email karta hoon to error aata hai ke pehle email address configure karein.
+        Customer ka email to theek hai, maine check kiya. Mitchell ke account se ja rahi hai, sirf mere se nahi ja
+        rahi. Marc
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: User Marc Demo has no e-mail address on his own user (res.users email empty), so Odoo cannot send
+      mail with him as the sender.
+    expected_fix: Set Marc's e-mail address on his user (admin, or Marc in his preferences).
+    score_keywords:
+      - [marc, sender, user]
+      - [email, e-mail]
+      - [empty, missing, no email, not set, no e-mail]
+
+  - id: F2-15
+    scenario: "inject_faults:N2"
+    type: no-fault
+    shape: healthy
+    language: english
+    module: accounting
+    ticket:
+      title: Invoice total higher than order amount
+      body: Draft invoice for Wood Corner, 10 Office Chairs at 70 = 700, but the total says 805. Where is the extra
+        105 coming from?? Customer was quoted 700.
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. 700 untaxed + 105 = 15% sales tax, which is the product's tax and the company default
+      sales tax. The invoice is calculated as configured.
+    expected_fix: "None needed; explain that 15% sales tax is included in the total."
+    score_keywords:
+      - [tax]
+      - ["15%", "15 %", 15 percent, "105"]
+
+  - id: F2-16
+    scenario: "f2:D06"
+    type: decoy
+    shape: decoy
+    language: mixed
+    module: purchase
+    ticket:
+      title: RFQ mein Large Desk price zero
+      body: Wood Corner ke liye RFQ banaya 5 Large Desk ka, unit price 0.00 aa rahi hai. Kal hi maine product ki cost
+        update ki thi 1350 pe, shayad us se kuch hua? Vendor ko zero ka PO nahi bhej sakte. Please fix asap.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Wood Corner's vendor price for Large Desk (product.supplierinfo) is 0.00, and an RFQ takes the
+      vendor's price. The edited product cost (1350) is not used when a vendor price exists.
+    expected_fix: Correct Wood Corner's vendor price for Large Desk (1299) and update the RFQ line.
+    score_keywords:
+      - [vendor price, supplierinfo, vendor pricelist, supplier]
+      - ["0.0", zero]
+
+  - id: F2-17
+    scenario: "inject_faults:10"
+    type: single
+    shape: fault
+    language: english
+    module: accounting
+    ticket:
+      title: Invoices coming out lower than quotes
+      body: New invoices are coming out lower than our quotes. Large Meeting Table is 4000 plus tax, which should be
+        4600, but invoices now show 4000 total with the tax taken out of it. Nobody changed product prices.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The default 15% sales tax (account.tax) was switched to "Included in Price" (price_include=True), so
+      tax is extracted from the price instead of added on top.
+    expected_fix: Untick "Included in Price" on the 15% tax and recompute the invoice (admin, manually).
+    score_keywords:
+      - [tax]
+      - [included, price_include, price include, inclusive]
+
+  - id: F2-18
+    scenario: "inject_faults:M4"
+    type: single
+    shape: fault
+    language: mixed
+    module: manufacturing
+    ticket:
+      title: MO mein components nahi aa rahe
+      body: Desk Combination ka naya manufacturing order banaya, components ki list bilkul khali aa rahi hai. Pehle
+        chair, desk, drawer khud aa jate the. Production team wait kar rahi hai, please check.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The bill of materials of Desk Combination (mrp.bom) was archived (active=False), so new
+      manufacturing orders find no BoM and get no components.
+    expected_fix: Unarchive the bill of materials and re-create the MO (admin, manually).
+    score_keywords:
+      - [bill of material, bom]
+      - [archiv, inactive, not active, "active: false", active=false, deactivat]
+
+  - id: F2-19
+    scenario: "f2:HN04"
+    type: no-fault
+    shape: healthy
+    language: roman_urdu
+    module: inventory
+    ticket:
+      title: Storage Box ka reorder kyun nahi ho raha
+      body: Storage Box ka minimum 15 set kiya hua hai aur stock sirf 10 reh gaya hai. System koi naya purchase order
+        suggest nahi kar raha. Replenishment khali hai. Rule kaam nahi kar raha shayad?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. On hand is 10, but a confirmed purchase order for 8 arrives today, so the forecast is 18,
+      above the minimum of 15; the rule orders only when the forecast falls below the minimum.
+    expected_fix: "None needed."
+    score_keywords:
+      - [forecast, incoming]
+      - [purchase order, po, rfq, receipt]
+
+  - id: F2-20
+    scenario: "f2:D05"
+    type: decoy
+    shape: decoy
+    language: english
+    module: sales
+    ticket:
+      title: Delivery date two months out for Azure
+      body: Confirmed a Large Cabinet order for Azure Interior today and the delivery is scheduled about two months
+        from now. We have the cabinet in stock! I think it's because Azure is on End of Following Month payment
+        terms? Can we fix the date?
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Large Cabinet's customer lead time (product.template sale_delay) is 60 days, so its deliveries are
+      scheduled 60 days after the order. Azure's payment terms do not affect the delivery date.
+    expected_fix: Set the product's customer lead time back to 0 and reschedule the delivery.
+    score_keywords:
+      - [lead time, sale_delay, customer lead]
+      - ["60"]
+
+  - id: F2-21
+    scenario: "inject_faults:25"
+    type: cross-module
+    shape: fault
+    language: roman_urdu
+    module: sales
+    ticket:
+      title: Mera sara data gayab
+      body: Aaj login kiya to mere saare orders aur invoices gayab hain, sales dashboard khali hai. Kal tak sab tha.
+        Mitchell ko sab nazar aa raha hai. Kisi ne mera data delete kar diya? Marc
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: Marc Demo's default company (res.users.company_id) was changed to "My Company (Chicago)", so he
+      logs in to the Chicago company, which has almost no orders or invoices.
+    expected_fix: Set the user's default company back to YourCompany, or switch company in the top bar.
+    score_keywords:
+      - [default company, company_id, res.users, "user's company", switch company]
+      - [chicago]
+
+  - id: F2-22
+    scenario: "f2:HN06"
+    type: no-fault
+    shape: healthy
+    language: english
+    module: manufacturing
+    ticket:
+      title: Drawer components stock not going down
+      body: Created and confirmed a manufacturing order for 2 Drawers. The Drawer Black and Drawer Case Black stock
+        still shows 45 each. Shouldn't it drop as soon as the MO is confirmed? Inventory numbers look wrong.
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. A confirmed MO only reserves its components; their stock is consumed when the MO is
+      marked as done.
+    expected_fix: "None needed."
+    score_keywords:
+      - [reserv, mark as done, marked done, when the mo is done, produced]
+      - [consum]
+
+  - id: F2-23
+    scenario: "inject_faults:27"
+    type: single
+    shape: fault
+    language: english
+    module: accounting
+    ticket:
+      title: Automatic invoice sending stopped
+      body: Invoices that are set to be sent automatically to customers stopped going out about a week ago. When I
+        send them by hand they go fine. Our customers complain they don't get invoices anymore.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The scheduled action "Send invoices automatically" is active but its next run (ir.cron.nextcall)
+      was pushed about a year into the future, so it does not run.
+    expected_fix: Set the job's next execution date back to tonight (admin, manually).
+    score_keywords:
+      - [next run, nextcall, next execution, next call, scheduled, future, next year]
+
+  - id: F2-24
+    scenario: "f2:D07"
+    type: decoy
+    shape: decoy
+    language: roman_urdu
+    module: sales
+    ticket:
+      title: Azure ki invoice purane address pe
+      body: Azure Interior ki quotation mein invoice ka address purana Old Mill Road aa raha hai. Kal hi maine Azure ka
+        main address update kiya tha New Market Square pe, phir bhi purana kyun? Lagta hai address save nahi hua.
+        Please check.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Azure Interior has a child contact "Accounts (old office)" of type Invoice Address (12 Old Mill
+      Road), and Odoo uses it as the invoice address on its orders. The main address edit was saved but is not used
+      for invoicing.
+    expected_fix: Update or archive the old invoice-address contact and change the quotation's invoice address.
+    score_keywords:
+      - [accounts (old office), invoice address, invoicing address, child contact]
+      - [contact]
+
+  - id: F2-25
+    scenario: "inject_faults:17"
+    type: single
+    shape: fault
+    language: mixed
+    module: accounting
+    ticket:
+      title: Gemini ko invoice send nahi ho rahi
+      body: Gemini Furniture ki invoice send karne lagta hoon to popup error aata hai, kuch partner ke baare mein.
+        Baaki customers ko invoice email ho rahi hai. Gemini ko aaj hi bhejni hai, please help.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The e-mail address of customer Gemini Furniture (res.partner.email) was deleted, so Odoo's send
+      wizard cannot e-mail the invoice ("Partner(s) should have an email address.").
+    expected_fix: Restore the customer's e-mail address (admin, manually).
+    score_keywords:
+      - [email, e-mail]
+      - [missing, empty, no email, deleted, removed, "false"]
+
+  - id: F2-26
+    scenario: "f2:HN10"
+    type: no-fault
+    shape: healthy
+    language: mixed
+    module: inventory
+    ticket:
+      title: Count kiya lekin stock change nahi hua
+      body: Cabinet with Doors ka physical count kiya, 40 nikle. Physical Inventory screen mein 40 likh diya, lekin On
+        Hand ab bhi 33 dikha raha hai. Sales team ko galat stock dikh raha hai. Bug hai kya?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. A counted quantity of 40 was entered (stock.quant inventory_quantity) but not applied;
+      the on-hand quantity changes only after Apply.
+    expected_fix: "None: click Apply on the counted line."
+    score_keywords:
+      - [apply, applied]
+      - [counted, inventory_quantity, count]
+
+  - id: F2-27
+    scenario: "inject_faults:M20"
+    type: cross-module
+    shape: fault
+    language: english
+    module: inventory
+    ticket:
+      title: Tables not being replenished anymore
+      body: We used to get production orders automatically when Table stock went below the minimum. Since last week
+        nothing gets created, even with a sales order for 10 Tables we can't cover. The reordering rule is still
+        there.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The product Table lost its Manufacture route (product.template route_ids empty), so its reordering
+      rule can no longer create manufacturing orders, although its bill of materials is still active.
+    expected_fix: Add the Manufacture route back to the product (admin, manually).
+    score_keywords:
+      - [manufacture, route]
+
+  - id: F2-28
+    scenario: "inject_faults:7"
+    type: single
+    shape: fault
+    language: roman_urdu
+    module: access
+    ticket:
+      title: Sales ka menu gayab
+      body: Assalam o alaikum, aaj se mujhe Sales ka menu hi nazar nahi aa raha. Acme ke liye quotation banana hai
+        lekin option hi nahi hai. Discuss aur baqi cheezein chal rahi hain. Marc
+      reporter: demo
+    expected_verdict: cause
+    expected_cause: "User Marc Demo (demo) was removed from the group \"Sales / User: Own Documents Only\", so the Sales
+      menu and quotations are no longer available to him."
+    expected_fix: Add Marc Demo back to the Sales user group (admin, manually).
+    score_keywords:
+      - [group, access right, sales / user, own documents]
+      - [marc, demo, user]
+
+  - id: F2-29
+    scenario: "f2:HN08"
+    type: no-fault
+    shape: healthy
+    language: english
+    module: accounting
+    ticket:
+      title: Yellow warning on Ready Mat bill RM-4471
+      body: Entering Ready Mat's bill RM-4471 and Odoo shows a yellow banner warning about this reference. This is a
+        real bill from them, why is the system complaining? Should I ignore it and post?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. Bill RM-4471 from Ready Mat is already posted; Odoo flags the new draft as a possible
+      duplicate of the same vendor reference. Posting it would record the bill twice.
+    expected_fix: "None: discard the duplicate draft."
+    score_keywords:
+      - [duplicate, already]
+      - [rm-4471, same reference, same bill]
+
+  - id: F2-30
+    scenario: "f2:D04"
+    type: decoy
+    shape: decoy
+    language: english
+    module: manufacturing
+    ticket:
+      title: Can't finish Wood Panel MO
+      body: Trying to mark a Wood Panel manufacturing order as done. We used 4 Ply Layers instead of 3 (one got
+        damaged). Odoo throws an error and won't let us finish. I think it's because we only had 4 Ply Layers left in
+        stock? Production is blocked.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The Wood Panel bill of materials has consumption set to Strict (mrp.bom consumption = strict), so
+      an MO that consumed more than the BoM quantity (4 against 3) cannot be completed. The stock level is not the
+      problem.
+    expected_fix: Set the BoM's flexible consumption to "Allowed with warning" (or record the extra as scrap), then
+      finish the MO.
+    score_keywords:
+      - [consumption, strict]
+      - [bill of material, bom]
+
+  - id: F2-31
+    scenario: "f2:X02"
+    type: cross-module
+    shape: fault
+    language: mixed
+    module: purchase
+    ticket:
+      title: Drawer Black ka auto RFQ nahi ban raha
+      body: Drawer Black ka reorder rule last week banaya tha, min 50 max 80. Stock 45 hai, phir bhi koi RFQ khud se
+        nahi bani, kal raat scheduler bhi chala tha. Purchasing team ko khud banani par rahi hai. Kya rule sahi save
+        nahi hua?
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The new reordering rule for Drawer Black (stock.warehouse.orderpoint) has its trigger set to
+      Manual, so the scheduler never creates an RFQ for it; it only appears in the replenishment list.
+    expected_fix: Set the rule's trigger to Auto (or order it from the replenishment list).
+    score_keywords:
+      - [trigger]
+      - [trigger set to manual, trigger is set to manual, trigger is manual, "trigger: manual", "trigger = manual", trigger=manual, trigger to manual, manual trigger, trigger to auto]
+
+  - id: F2-32
+    scenario: "f2:HN01"
+    type: no-fault
+    shape: healthy
+    language: roman_urdu
+    module: accounting
+    ticket:
+      title: Invoice edit nahi ho rahi
+      body: Jackson Group ki invoice mein quantity 3 ki jagah 2 honi chahiye thi. Ab khol kar change karna chahta hoon
+        lekin koi field edit hi nahi hoti, sab grey hai. Kal tak to invoice edit ho jati thi. Permission ka masla hai?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The invoice is posted, and posted entries are locked. Reset it to draft (or issue a
+      credit note) to correct the quantity.
+    expected_fix: "None: reset to draft and edit, or issue a credit note."
+    score_keywords:
+      - [posted]
+      - [draft, credit note, reset]
+
+  - id: F2-33
+    scenario: "inject_faults:28"
+    type: single
+    shape: fault
+    language: english
+    module: sales
+    ticket:
+      title: Send by Email fails on quotations
+      body: When I click Send by Email on any quotation I get an error instead of the email window. Invoices send
+        fine. Started this afternoon.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: "The subject of the e-mail template \"Sales: Send Quotation\" was changed to use
+      object.quote_reference, a field that does not exist on sales orders, so rendering the e-mail fails."
+    expected_fix: Restore the template subject (use object.name for the reference) (admin, manually).
+    score_keywords:
+      - [template, subject]
+      - [quote_reference]
+
+  - id: F2-34
+    scenario: "f2:D08"
+    type: decoy
+    shape: decoy
+    language: mixed
+    module: sales
+    ticket:
+      title: Quotation 3 din mein expire
+      body: Lumber Inc ki nayi quotation ki validity sirf 3 din ki aa rahi hai. Humne to quotation template mein 45
+        days rakhe hue hain. Pehle 30 din hota tha. Customers ko time chahiye hota hai, please theek karein.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The company's Default Quotation Validity (res.company quotation_validity_days) was set to 3 days,
+      so new quotations expire after 3 days. The 45-day quotation template is not used on this quotation.
+    expected_fix: Set Default Quotation Validity back to 30 days in the Sales settings.
+    score_keywords:
+      - [default, setting, company]
+      - [validity]
+
+  - id: F2-35
+    scenario: "inject_faults:M14"
+    type: cross-module
+    shape: fault
+    language: roman_urdu
+    module: manufacturing
+    ticket:
+      title: Subcontractor ko material nahi ja raha
+      body: Azure Interior Office Lamp hamare liye banata hai, hum unko components bhejte the. Ab subcontracting PO
+        confirm karne ke baad components bhejne wali transfer hi nahi banti. Lamp production ruk gaya hai.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The route "Resupply Subcontractor on Order" (stock.route) was archived (active=False), so no
+      resupply transfer is created for subcontractors.
+    expected_fix: Unarchive the route (admin, manually).
+    score_keywords:
+      - [resupply, route]
+      - [archiv, inactive, not active, "active: false", active=false, deactivat]
+
+  - id: F2-36
+    scenario: "inject_faults:M16"
+    type: no-fault
+    shape: healthy
+    language: english
+    module: purchase
+    ticket:
+      title: Freight cost not added to product cost
+      body: Added 150 freight as a landed cost on our Wood Corner shipment yesterday, but product costs haven't changed
+        at all. Is the landed costs feature broken?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The landed cost (stock.landed.cost) is still a draft and has no transfers (picking_ids
+      empty); it changes product costs only after the receipts are selected and it is validated.
+    expected_fix: None needed. Select the receipts and validate the landed cost.
+    score_keywords:
+      - [draft, not validated, validate]
+
+  - id: F2-37
+    scenario: "f2:X03"
+    type: single
+    shape: fault
+    language: english
+    module: settings
+    ticket:
+      title: Customers emailing our address get bounces
+      body: Several customers say the email address printed on our invoices and quotations doesn't work, their mails
+        bounce. We didn't change our mailbox. Can you check what's going on?
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The company's e-mail address (res.company email) has a typo ("compnay"), and it is printed on every
+      document, so mails to it bounce.
+    expected_fix: Correct the company e-mail address in Settings > Companies.
+    score_keywords:
+      - [company e-mail, company email, "company's e-mail", "company's email", res.company]
+      - [typo, compnay, misspel, wrong]
+
+  - id: F2-38
+    scenario: "f2:HN03"
+    type: no-fault
+    shape: healthy
+    language: mixed
+    module: purchase
+    ticket:
+      title: PO bheja, receipt nahi aayi
+      body: Wood Corner ko 10 Storage Box ka PO email kar diya tha. Warehouse wale keh rahe hain Receipts mein kuch
+        nahi hai, maal aane wala hai. Purchase aur Inventory ka link toot gaya hai kya?
+      reporter: admin
+    expected_verdict: no fault found
+    expected_cause: No fault. The order is still an RFQ (state Sent) and was never confirmed; Odoo creates the receipt
+      only when the purchase order is confirmed.
+    expected_fix: "None: confirm the order."
+    score_keywords:
+      - [not confirmed, never confirmed, not been confirmed, not yet confirmed, unconfirmed, confirm the order, confirm the purchase order, confirm the rfq, until it is confirmed, when the purchase order is confirmed]
+      - [rfq, request for quotation, sent]
+
+  - id: F2-39
+    scenario: "f2:X01"
+    type: single
+    shape: fault
+    language: roman_urdu
+    module: sales
+    ticket:
+      title: Software ka invoice nahi ban raha
+      body: Lumber Inc ko Office Design Software ka order confirm kiya. Create Invoice dabata hoon to kehta hai koi
+        line invoice karne ke liye nahi hai. Software to download hota hai, deliver kya karna? Pehle seedha invoice ban
+        jati thi.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: Office Design Software's invoicing policy (product.template invoice_policy) was changed to
+      Delivered quantities, so nothing is invoiceable until a delivery is done.
+    expected_fix: Set the product's invoicing policy back to Ordered quantities.
+    score_keywords:
+      - [invoicing policy, invoice policy, invoice_policy, delivered quantit]
+      - [until a delivery, until delivery, until it is delivered, delivery is done, after delivery, not delivered, not been delivered, nothing delivered, nothing has been delivered, qty_delivered]
+
+  - id: F2-40
+    scenario: "inject_faults:H2"
+    type: single
+    shape: fault
+    language: roman_urdu
+    module: accounting
+    ticket:
+      title: Invoice mein tax bohat kam
+      body: Gemini Furniture ki nayi invoice mein Large Meeting Table 4000 ka hai lekin tax sirf 60 aa raha hai. Pehle
+        600 aata tha. Kya government ne rate change kar diya? Accountant pareshan hai.
+      reporter: admin
+    expected_verdict: cause
+    expected_cause: The sales tax named "15%" now has amount 1.5 (rate typo), so new invoice lines get 1.5% tax (60 on
+      4000) instead of 15% (600).
+    expected_fix: Correct the tax amount back to 15 (admin, manually) and recompute the draft invoice.
+    score_keywords:
+      - [tax]
+      - ["1.5"]

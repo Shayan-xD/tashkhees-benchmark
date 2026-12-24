@@ -1,0 +1,229 @@
+id,text,label,language,style,source,scenario_id,author
+tk0021,The Daily Sales Summary job seems to run every morning but the summary never updates. One of our admins saw an error about it in the technical logs. Can you look?,scheduled_job,en,detailed,synthetic,1b,claude-code
+tk0061,"Azure Interior paid invoice INV/2026/00003 in full by bank transfer. The payment is posted in Odoo, but the invoice is still marked Not Paid and shows in overdue reminders.",payment_reconciliation,en,detailed,synthetic,3,claude-code
+tk0064,Some payment didn't go against the invoice I think.,payment_reconciliation,en,vague,synthetic,3,claude-code
+tk0069,Azure Interior ki payment bank transfer se aayi aur payments mein posted hai. Invoice par 'Not Paid' likha hai aur outstanding credit ka message aata hai.,payment_reconciliation,roman_urdu,detailed,synthetic,3,claude-code
+tk0100,Customer noticed our invoice has no VAT and is lower than the quote. Embarrassing. Fix the product please.,tax_config,en,angry,synthetic,4,claude-code
+tk0121,"Since Thursday none of our customers receive the emails we send from Odoo: invoices, quotations, nothing. The chatter shows the messages as sent but they never arrive.",scheduled_job,en,detailed,synthetic,6,claude-code
+tk0122,Customer emails not going out since Thursday.,scheduled_job,en,short,synthetic,6,claude-code
+tk0123,Not a single email has left Odoo for two days. Customers think we never sent their invoices!,scheduled_job,en,angry,synthetic,6,claude-code
+tk0124,Emails seem stuck somewhere.,scheduled_job,en,vague,synthetic,6,claude-code
+tk0125,"emails from odoo not recieved by any customer, stuck in queue?",scheduled_job,en,typos,synthetic,6,claude-code
+tk0126,"Our admin checked Technical > Emails and there are many messages in Outgoing status, the oldest from two days ago. None of them are failing, they just sit there.",scheduled_job,en,detailed,synthetic,6,claude-code
+tk0127,Customers ko emails nahi ja rahin.,scheduled_job,roman_urdu,short,synthetic,6,claude-code
+tk0128,Do din se ek bhi email customer tak nahi pohanchi! Invoice bhejo to kuch nahi hota.,scheduled_job,roman_urdu,angry,synthetic,6,claude-code
+tk0129,"Invoice aur quotation 'Send' karte hain, chatter mein message aa jata hai lekin customer ko email nahi milti. Emails 'Outgoing' mein ruki hui hain.",scheduled_job,roman_urdu,detailed,synthetic,6,claude-code
+tk0130,"Email ka kuch masla hai, jati hi nahi.",scheduled_job,roman_urdu,vague,synthetic,6,claude-code
+tk0131,emals outgoin mein phansi hui hain do din se,scheduled_job,roman_urdu,typos,synthetic,6,claude-code
+tk0132,"Emails queue mein stuck hain since Thursday, status Outgoing hai, sent nahi ho rahi.",scheduled_job,mixed,short,synthetic,6,claude-code
+tk0133,Outgoing emails pending since 2 days.,scheduled_job,mixed,short,synthetic,6,claude-code
+tk0134,"Customers keh rahe hain invoice nahi mili. Emails are not being sent at all, fix karo!",scheduled_job,mixed,angry,synthetic,6,claude-code
+tk0135,"Email queue manager ka last run do din pehle ka lagta hai. Tab se emails Outgoing mein jama ho rahi hain, error koi nahi.",scheduled_job,mixed,detailed,synthetic,6,claude-code
+tk0136,"all our mails are pending, nothing is sending, no eror shown",scheduled_job,en,typos,synthetic,6,claude-code
+tk0137,Email queue not processing.,scheduled_job,en,short,synthetic,6,claude-code
+tk0138,Mail wala system so gaya hai shayad.,scheduled_job,mixed,vague,synthetic,6,claude-code
+tk0139,"Emails are not failing, they are just never sent. Is the scheduled job that sends the email queue still running?",scheduled_job,en,detailed,synthetic,6,claude-code
+tk0140,Our invoice emails are piling up and nobody gets them. This is costing us payments.,scheduled_job,en,angry,synthetic,6,claude-code
+tk0159,"When Marc logs in he only sees Discuss, Invoicing and Contacts. The Sales icon is not there. Is his user still in the sales group?",access_rights,en,detailed,synthetic,7,claude-code
+tk0161,When I try to save a new quotation I get: You are not allowed to create 'Sales Order' (sale.order) records. I can still edit existing quotations.,access_rights,en,detailed,synthetic,8,claude-code
+tk0162,"Can't create new quotations, access error.",access_rights,en,short,synthetic,8,claude-code
+tk0163,Every time I click Save on a new quote Odoo tells me I'm not allowed. I've been creating quotes for years!,access_rights,en,angry,synthetic,8,claude-code
+tk0164,I get an error when I make a new quote.,access_rights,en,vague,synthetic,8,claude-code
+tk0165,not alowed to create sales order error when saving quoation,access_rights,en,typos,synthetic,8,claude-code
+tk0166,All salespeople get an access error when creating quotations since yesterday. Editing and confirming existing ones still works. Admins can create them fine.,access_rights,en,detailed,synthetic,8,claude-code
+tk0167,"Nayi quotation nahi ban rahi, error aata hai.",access_rights,roman_urdu,short,synthetic,8,claude-code
+tk0168,Quotation save karo to 'not allowed' ka error! Ye kya mazaak hai?,access_rights,roman_urdu,angry,synthetic,8,claude-code
+tk0169,Nayi quotation banake Save dabata hoon to error aata hai ke Sales Order create karne ki ijazat nahi. Purani quotations edit ho jati hain.,access_rights,roman_urdu,detailed,synthetic,8,claude-code
+tk0170,Quotation banane mein masla hai.,access_rights,roman_urdu,vague,synthetic,8,claude-code
+tk0171,quotaton create krne pe not alowed eror,access_rights,roman_urdu,typos,synthetic,8,claude-code
+tk0172,"Quotation create karte waqt access error aata hai, but edit kar sakte hain existing ones.",access_rights,mixed,short,synthetic,8,claude-code
+tk0173,New quote pe permission error.,access_rights,mixed,short,synthetic,8,claude-code
+tk0174,Saari sales team new quotations nahi bana pa rahi! Fix this now.,access_rights,mixed,angry,synthetic,8,claude-code
+tk0175,"Error message: You are not allowed to create Sales Order records. Contact your administrator. Ye sirf create pe aata hai, read aur write theek hain.",access_rights,mixed,detailed,synthetic,8,claude-code
+tk0176,"accces error creating quotes, editing is ok",access_rights,en,typos,synthetic,8,claude-code
+tk0177,Salespeople can't create sales orders.,access_rights,en,short,synthetic,8,claude-code
+tk0178,Sales mein naya kuch add nahi hota.,access_rights,mixed,vague,synthetic,8,claude-code
+tk0179,The error only appears for users in the 'Own Documents Only' sales group. Managers can create quotations. Did someone change the access rights?,access_rights,en,detailed,synthetic,8,claude-code
+tk0180,Our whole team is blocked from creating quotes. Permission error on every save.,access_rights,en,angry,synthetic,8,claude-code
+tk0181,"Accounts registered the Lumber Inc payment yesterday, but the invoice still says Not Paid. In the payments list the payment shows as Draft.",payment_reconciliation,en,detailed,synthetic,9,claude-code
+tk0182,Payment registered but invoice not paid.,payment_reconciliation,en,short,synthetic,9,claude-code
+tk0183,We entered the customer's payment yesterday and the invoice is STILL unpaid. Our statement is wrong now.,payment_reconciliation,en,angry,synthetic,9,claude-code
+tk0184,A payment I entered doesn't seem to count.,payment_reconciliation,en,vague,synthetic,9,claude-code
+tk0185,"registerd payment but invoce still not paid, paymnt says draft",payment_reconciliation,en,typos,synthetic,9,claude-code
+tk0186,"I created the customer payment from the Payments menu instead of the invoice button. It saved, but the invoice balance did not change and the payment has no journal entry number yet.",payment_reconciliation,en,detailed,synthetic,9,claude-code
+tk0187,"Payment daali thi, invoice unpaid hai.",payment_reconciliation,roman_urdu,short,synthetic,9,claude-code
+tk0188,"Kal payment enter ki thi, aaj bhi invoice unpaid! System kaam kyun nahi kar raha?",payment_reconciliation,roman_urdu,angry,synthetic,9,claude-code
+tk0189,Lumber Inc ki payment Payments menu se banayi thi. Payment list mein uska status Draft hai aur invoice abhi tak Not Paid hai.,payment_reconciliation,roman_urdu,detailed,synthetic,9,claude-code
+tk0190,Payment ka asar invoice pe nahi aaya.,payment_reconciliation,roman_urdu,vague,synthetic,9,claude-code
+tk0191,"paymnt draft mein para hai, invoce unpaid",payment_reconciliation,roman_urdu,typos,synthetic,9,claude-code
+tk0192,"Payment enter kar di thi but it's still in Draft, invoice open hai.",payment_reconciliation,mixed,short,synthetic,9,claude-code
+tk0193,"Payment draft mein, invoice unpaid.",payment_reconciliation,mixed,short,synthetic,9,claude-code
+tk0194,"Customer ka balance galat dikh raha hai, payment to hum ne enter ki thi!",payment_reconciliation,mixed,angry,synthetic,9,claude-code
+tk0195,"Payment ka memo invoice number ke saath hai, amount bhi same. Lekin payment Confirm nahi hui shayad, status Draft hai.",payment_reconciliation,mixed,detailed,synthetic,9,claude-code
+tk0196,"payment shows draft not posted, so invoice unpaid?",payment_reconciliation,en,typos,synthetic,9,claude-code
+tk0197,Customer payment stuck in Draft.,payment_reconciliation,en,short,synthetic,9,claude-code
+tk0198,Kuch entry adhuri reh gayi hai shayad.,payment_reconciliation,mixed,vague,synthetic,9,claude-code
+tk0199,Customer statement still shows the full balance for Lumber Inc although their payment was entered. Did we forget to confirm the payment?,payment_reconciliation,en,detailed,synthetic,9,claude-code
+tk0200,Why do payments stay in draft? The invoice should be paid by now!,payment_reconciliation,en,angry,synthetic,9,claude-code
+tk0207,Tax price ke andar se kat raha hai.,tax_config,roman_urdu,short,synthetic,10,claude-code
+tk0221,The new invoice for The Jackson Group has no tax at all. They are a local customer and every other local customer gets 15%. The invoice shows a fiscal position I don't recognise.,tax_config,en,detailed,synthetic,11,claude-code
+tk0222,No tax for one customer only.,tax_config,en,short,synthetic,11,claude-code
+tk0223,Why is one of our biggest local customers getting tax-free invoices?? That's a compliance problem.,tax_config,en,angry,synthetic,11,claude-code
+tk0224,One customer's invoices look different.,tax_config,en,vague,synthetic,11,claude-code
+tk0225,"jackson group invocie has 0 tax, other cutomers fine",tax_config,en,typos,synthetic,11,claude-code
+tk0226,Invoices for The Jackson Group show 'Export Customers' in the fiscal position field and the 15% tax is removed. They are not an export customer.,tax_config,en,detailed,synthetic,11,claude-code
+tk0227,Ek customer ki invoice pe tax zero hai.,tax_config,roman_urdu,short,synthetic,11,claude-code
+tk0228,Jackson Group ki invoice bina tax ke ban rahi hai! Audit mein masla hoga.,tax_config,roman_urdu,angry,synthetic,11,claude-code
+tk0229,Jackson Group local customer hai lekin unki nayi invoice mein tax nahi lag raha. Invoice ke Other Info mein 'Export Customers' fiscal position likha hai.,tax_config,roman_urdu,detailed,synthetic,11,claude-code
+tk0230,Ek client ka tax ajeeb aa raha hai.,tax_config,roman_urdu,vague,synthetic,11,claude-code
+tk0231,jacksn grop ki invoic mein tx nahi,tax_config,roman_urdu,typos,synthetic,11,claude-code
+tk0232,"Sirf The Jackson Group ki invoices pe tax zero hai, baaki customers ok hain.",tax_config,mixed,short,synthetic,11,claude-code
+tk0233,Customer pe export wali setting lagi hai shayad.,tax_config,mixed,short,synthetic,11,claude-code
+tk0234,Local customer ko export treat kar rahe hain! Who changed their profile?,tax_config,mixed,angry,synthetic,11,claude-code
+tk0235,Customer form ke Sales & Purchase tab mein fiscal position 'Export Customers' set hai. Isliye tax map ho ke zero ho raha hai I guess.,tax_config,mixed,detailed,synthetic,11,claude-code
+tk0236,"fiscal positon on customer is export, tax gets removed",tax_config,en,typos,synthetic,11,claude-code
+tk0237,Customer has wrong fiscal position.,tax_config,en,short,synthetic,11,claude-code
+tk0238,Is customer ki billing mein kuch alag hai.,tax_config,mixed,vague,synthetic,11,claude-code
+tk0239,Creating an invoice for The Jackson Group: product has 15% tax but the line ends up with no tax after selecting the customer. Other customers keep the tax.,tax_config,en,detailed,synthetic,11,claude-code
+tk0240,Tax disappears the moment I pick this customer on the invoice. Fix their settings!,tax_config,en,angry,synthetic,11,claude-code
+tk0241,"I can't select Corner Desk Right Sit on quotation lines anymore. It is still in the product list, not archived, but the quotation product search doesn't find it.",product_config,en,detailed,synthetic,12,claude-code
+tk0242,Product missing from quotation search.,product_config,en,short,synthetic,12,claude-code
+tk0243,A product we sell every week suddenly can't be added to quotes! What's going on?,product_config,en,angry,synthetic,12,claude-code
+tk0244,Can't find an item when quoting.,product_config,en,vague,synthetic,12,claude-code
+tk0245,corner desk right sit not showing in quotaton product dropdown,product_config,en,typos,synthetic,12,claude-code
+tk0246,"The product page for Corner Desk Right Sit opens fine and it's active. But when typing its name on a sales order line, nothing comes up. Other desks show.",product_config,en,detailed,synthetic,12,claude-code
+tk0247,Ek product quotation mein select nahi hota.,product_config,roman_urdu,short,synthetic,12,claude-code
+tk0248,Corner Desk quotation mein aa hi nahi raha! Customer wait kar raha hai.,product_config,roman_urdu,angry,synthetic,12,claude-code
+tk0249,Corner Desk Right Sit product list mein hai aur archive bhi nahi hua. Lekin quotation line mein search karo to nahi milta.,product_config,roman_urdu,detailed,synthetic,12,claude-code
+tk0250,Ek item list se gayab hai quote banate waqt.,product_config,roman_urdu,vague,synthetic,12,claude-code
+tk0251,cornr desk quotaton me nai aa rha,product_config,roman_urdu,typos,synthetic,12,claude-code
+tk0252,"Product exists hai but quotation pe add nahi hota, search mein nahi aata.",product_config,mixed,short,synthetic,12,claude-code
+tk0253,Product sale mein nahi aa raha.,product_config,mixed,short,synthetic,12,claude-code
+tk0254,Hamara best selling desk quote mein select hi nahi ho raha! Fix please.,product_config,mixed,angry,synthetic,12,claude-code
+tk0255,Product form pe 'Can be Sold' ka tick shayad hat gaya hai? Purchase side pe product dikh raha hai but sales pe nahi.,product_config,mixed,detailed,synthetic,12,claude-code
+tk0256,product not in sales order lines search but exists in inventry,product_config,en,typos,synthetic,12,claude-code
+tk0257,Can't sell one product anymore.,product_config,en,short,synthetic,12,claude-code
+tk0258,Ek cheez sales mein dikh nahi rahi.,product_config,mixed,vague,synthetic,12,claude-code
+tk0259,Corner Desk Right Sit can still be bought from vendors but can't be added to a quotation. Was the 'Can be Sold' option changed?,product_config,en,detailed,synthetic,12,claude-code
+tk0260,Our product vanished from quotations but nobody archived it. Annoying!,product_config,en,angry,synthetic,12,claude-code
+tk0269,20 October wali invoice post ki to accounting date 1 November ho gayi. Invoice date abhi bhi 20 October hai. Accountant kehta hai period lock hai.,settings,roman_urdu,detailed,synthetic,13,claude-code
+tk0286,New invoices for Acme Corporation get 'Immediate Payment' terms automatically. Their contract says 30 days and older invoices had 30 Days.,settings,en,detailed,synthetic,14,claude-code
+tk0296,payment terms on cusomer changed to immediate??,settings,en,typos,synthetic,14,claude-code
+tk0301,"Our invoice PDFs suddenly have the wrong page size. When we print on A4, the footer is cut off and the margins are odd. Nothing changed in the template as far as I know.",settings,en,detailed,synthetic,15,claude-code
+tk0302,Invoice PDF wrong page size.,settings,en,short,synthetic,15,claude-code
+tk0303,Every printed invoice has the footer chopped off! We can't send these to customers.,settings,en,angry,synthetic,15,claude-code
+tk0304,PDFs print weird now.,settings,en,vague,synthetic,15,claude-code
+tk0305,pdf invocies footer cut of when printing on a4,settings,en,typos,synthetic,15,claude-code
+tk0306,The PDF properties show the page as 8.5 x 11 inches instead of A4. This affects quotations and invoices. It started this week.,settings,en,detailed,synthetic,15,claude-code
+tk0307,Invoice PDF ka page size galat hai.,settings,roman_urdu,short,synthetic,15,claude-code
+tk0308,Har invoice print mein neeche ka hissa kat jata hai! Customer ko kaise bhejein?,settings,roman_urdu,angry,synthetic,15,claude-code
+tk0309,"Invoice ka PDF A4 page pe print karo to footer aur bank details kat jati hain. PDF ka size Letter dikha raha hai, A4 nahi.",settings,roman_urdu,detailed,synthetic,15,claude-code
+tk0310,Print mein kuch gadbad hai.,settings,roman_urdu,vague,synthetic,15,claude-code
+tk0311,pdf print me footr kat jata hai a4 pe,settings,roman_urdu,typos,synthetic,15,claude-code
+tk0312,"PDF ka page size US Letter aa raha hai, hum A4 use karte hain. Footer cut ho jata hai.",settings,mixed,short,synthetic,15,claude-code
+tk0313,Reports ka paper size change ho gaya.,settings,mixed,short,synthetic,15,claude-code
+tk0314,"Saari quotations aur invoices ka layout kharab ho gaya, page size galat!",settings,mixed,angry,synthetic,15,claude-code
+tk0315,Document layout settings mein paper format check kiya to shayad Letter set hai. Pehle A4 tha aur sab theek print hota tha.,settings,mixed,detailed,synthetic,15,claude-code
+tk0316,page formt on reports changed to letter i think,settings,en,typos,synthetic,15,claude-code
+tk0317,Printed reports cut off at bottom.,settings,en,short,synthetic,15,claude-code
+tk0318,Printing ka masla hai documents mein.,settings,mixed,vague,synthetic,15,claude-code
+tk0319,"Both quotations and invoices render on Letter-size pages since Monday. Our printers use A4, so the last lines and the footer don't fit.",settings,en,detailed,synthetic,15,claude-code
+tk0320,Who changed our paper format? All PDFs look broken on A4.,settings,en,angry,synthetic,15,claude-code
+tk0326,In Technical > Emails the failed messages say 'Name or service not known'. Our IT configured an outgoing server called Office Relay yesterday.,email,en,detailed,synthetic,16,claude-code
+tk0330,Email mein error aa raha hai.,email,roman_urdu,vague,synthetic,16,claude-code
+tk0332,"Emails fail ho rahi hain since new SMTP server was added, red envelope dikhta hai.",email,mixed,short,synthetic,16,claude-code
+tk0341,"When I click Send & Print on a Gemini Furniture invoice, Odoo says 'Partner(s) should have an email address.' They definitely had an email before.",email,en,detailed,synthetic,17,claude-code
+tk0342,"Can't email invoice, customer has no email.",email,en,short,synthetic,17,claude-code
+tk0343,"I can't send an invoice to one of our customers, Odoo says they have no email. They did last week!",email,en,angry,synthetic,17,claude-code
+tk0344,Sending to one customer doesn't work.,email,en,vague,synthetic,17,claude-code
+tk0345,send & print says partner shud have email adress,email,en,typos,synthetic,17,claude-code
+tk0346,"The Send wizard shows a warning about a missing email address and the recipient list is empty. On the customer form, the email field is blank.",email,en,detailed,synthetic,17,claude-code
+tk0347,"Customer ka email nahi hai, invoice nahi ja rahi.",email,roman_urdu,short,synthetic,17,claude-code
+tk0348,Gemini Furniture ko invoice bhejo to email address ka error! Kisne delete kiya?,email,roman_urdu,angry,synthetic,17,claude-code
+tk0349,"Invoice Send karte waqt warning aati hai ke partner ka email hona chahiye. Customer form pe email khali hai, pehle tha.",email,roman_urdu,detailed,synthetic,17,claude-code
+tk0350,Ek client ko bhejne mein masla hai.,email,roman_urdu,vague,synthetic,17,claude-code
+tk0351,"custmer ka emal khali hai, invoic send nai hoti",email,roman_urdu,typos,synthetic,17,claude-code
+tk0352,"Send & Print pe 'should have an email address' aata hai, customer ka email field empty hai.",email,mixed,detailed,synthetic,17,claude-code
+tk0353,Customer email missing ho gaya.,email,mixed,short,synthetic,17,claude-code
+tk0354,Customer ka email kisne mitaya? Ab invoice nahi bhej sakte!,email,mixed,angry,synthetic,17,claude-code
+tk0355,Gemini Furniture ke contact pe email blank hai. Is wajah se send wizard recipient nahi le raha.,email,mixed,detailed,synthetic,17,claude-code
+tk0356,"email feild empty on customer contact, cant send invoice",email,en,typos,synthetic,17,claude-code
+tk0357,Send wizard: partner needs an email.,email,en,short,synthetic,17,claude-code
+tk0358,Ek contact ki details adhuri lag rahi hain.,email,mixed,vague,synthetic,17,claude-code
+tk0359,Only Gemini Furniture is affected: other customers' invoices send fine. Their contact card has no email address anymore.,email,en,detailed,synthetic,17,claude-code
+tk0360,Odoo refuses to email this customer's invoice. Missing email again??,email,en,angry,synthetic,17,claude-code
+tk0369,Products list mein Office Lamp nahi hai aur quotation mein bhi nahi aata. Archived filter lagao to dikh jata hai.,product_config,roman_urdu,detailed,synthetic,H1,claude-code
+tk0377,Office Lamp missing everywhere.,product_config,en,short,synthetic,H1,claude-code
+tk0383,Our invoices are charging 1.5% tax instead of 15%! We'll owe the difference ourselves.,tax_config,en,angry,synthetic,H2,claude-code
+tk0414,Kisne Marc ka user archive kiya? He can't log in!,access_rights,mixed,angry,synthetic,H3,claude-code
+tk0435,Meeting se pehle confirm karna hai ke summary today's data dikha rahi hai aur job ka last run aaj ka hai.,no_fault,mixed,detailed,synthetic,N1,claude-code
+tk0441,"Wood Corner's invoice for 10 Office Chairs is 805, but the chairs are 70 each. Why is the invoice higher than the price?",no_fault,en,detailed,synthetic,N2,claude-code
+tk0442,Invoice higher than product price.,no_fault,en,short,synthetic,N2,claude-code
+tk0443,Customer says we overcharged them! The invoice is more than the price list.,no_fault,en,angry,synthetic,N2,claude-code
+tk0444,Invoice total seems too high.,no_fault,en,vague,synthetic,N2,claude-code
+tk0445,"invoce total more then price x qty, why?",no_fault,en,typos,synthetic,N2,claude-code
+tk0446,"Price 70 x 10 = 700, but the draft invoice total is 805. Is there some extra charge added? The customer wants an explanation.",no_fault,en,detailed,synthetic,N2,claude-code
+tk0447,Invoice price se zyada hai.,no_fault,roman_urdu,short,synthetic,N2,claude-code
+tk0448,Customer keh raha hai zyada paise lagaye! 700 ka maal aur invoice 805 ki?,no_fault,roman_urdu,angry,synthetic,N2,claude-code
+tk0449,"Wood Corner ki invoice mein 10 chairs 70 ke hain, total 805 aa raha hai. 105 extra kahan se aaya?",no_fault,roman_urdu,detailed,synthetic,N2,claude-code
+tk0450,Bill zyada aa gaya hai.,no_fault,roman_urdu,vague,synthetic,N2,claude-code
+tk0451,invoic 805 ki hai jabke 700 bnta hai,no_fault,roman_urdu,typos,synthetic,N2,claude-code
+tk0452,Invoice 805 hai but price x quantity 700 hai. Kya extra charge lag raha hai?,no_fault,mixed,short,synthetic,N2,claude-code
+tk0453,Total zyada kyun hai invoice ka?,no_fault,mixed,short,synthetic,N2,claude-code
+tk0454,Why are we charging more than the price list? Customer bohot naraz hai.,no_fault,mixed,angry,synthetic,N2,claude-code
+tk0455,"Draft invoice mein untaxed 700, tax 105, total 805. Customer ko lagta hai overcharge hua. Kya ye sahi hai?",no_fault,mixed,detailed,synthetic,N2,claude-code
+tk0456,"extra 105 on invoice, is that tax or a mistake?",no_fault,en,typos,synthetic,N2,claude-code
+tk0457,Why does invoice exceed price list?,no_fault,en,short,synthetic,N2,claude-code
+tk0458,Invoice ka total samajh nahi aa raha.,no_fault,mixed,vague,synthetic,N2,claude-code
+tk0459,"Customer questions an invoice: 10 chairs at 70 each, total 805. Please confirm whether the amount is correct before we send it.",no_fault,en,detailed,synthetic,N2,claude-code
+tk0460,Our invoice charges more than the agreed price. Explain or fix!,no_fault,en,angry,synthetic,N2,claude-code
+tk0463,"This system is garbage, nothing works today!!",too_vague,en,angry,synthetic,vague,claude-code
+tk0464,Something is wrong with the numbers.,too_vague,en,vague,synthetic,vague,claude-code
+tk0470,Can someone look at my account? Things look different.,too_vague,en,vague,synthetic,vague,claude-code
+tk0474,odo me eror aa rha hai jaldi theek kro,too_vague,roman_urdu,typos,synthetic,vague,claude-code
+tk0478,"Kitni dafa bataun, theek karo!",too_vague,roman_urdu,angry,synthetic,vague,claude-code
+tk0481,"Kuch bhi kaam nahi kar raha, this is unacceptable!",too_vague,mixed,angry,synthetic,vague,claude-code
+tk0483,"Same issue as last time, jaldi dekh lo.",too_vague,mixed,vague,synthetic,vague,claude-code
+tk0486,Is the system down?,too_vague,en,vague,synthetic,vague,claude-code
+tk0492,Confirm button gives a routes configuration error on every order.,stock_config,en,short,synthetic,18,claude-code-for-review
+tk0495,"Quotation confirm karte hi error aata hai 'Verify the routes configuration on the product'. Kal tak sab orders confirm ho rahe the, product mein kuch change nahi kiya.",stock_config,mixed,detailed,synthetic,18,claude-code-for-review
+tk0497,"Every order I confirm since today shows the delivery as not available, even for Large Cabinet where we have plenty in stock. Orders my colleagues confirm are reserved immediately.",stock_config,en,detailed,synthetic,19,claude-code-for-review
+tk0514,"The truck for Azure Interior comes at 3, they also asked about the invoice from last month. When I try to validate the two Large Cabinets Odoo asks for a serial number per cabinet, which we never record.",product_config,en,noisy,synthetic,21,claude-code-for-review
+tk0518,We almost sent Ready Mat a quote with chairs at 7 dollars! Ten times too cheap. Fix their prices now.,pricing,en,angry,synthetic,22,claude-code-for-review
+tk0521,"Wood Corner has a 10% discount on everything until the end of the year, but today's quotation shows the full list price, 320 per Large Cabinet.",pricing,en,detailed,synthetic,23,claude-code-for-review
+tk0525,Wood Corner ka 10% discount saal ke end tak hai lekin aaj ke quotation mein poori list price lag rahi hai. Lagta hai discount ki date khatam ho gayi.,pricing,mixed,detailed,synthetic,23,claude-code-for-review
+tk0533,When I log in I see almost no quotations or invoices and the top bar says My Company (Chicago). All our San Francisco orders seem to be gone.,access_rights,en,detailed,synthetic,25,claude-code-for-review
+tk0545,"Invoices we mark for background sending used to go out overnight. Since yesterday none are sent automatically, although the automatic sending job is still active.",scheduled_job,en,detailed,synthetic,27,claude-code-for-review
+tk0548,Customers are NOT getting their invoices! The automatic send never ran last night. Fix the scheduler.,scheduled_job,en,angry,synthetic,27,claude-code-for-review
+tk0562,"Lumber Inc also asked for a sample of the new fabric. Anyway, their order for 10 Office Chairs that I created today does not show up in Sales Analysis, the quotation is still open on my screen.",no_fault,en,noisy,synthetic,29,claude-code-for-review
+tk0566,Why won't Odoo let me delete my own order?! It keeps telling me to cancel first.,no_fault,en,angry,synthetic,30,claude-code-for-review
+tk0569,We are out of Office Chairs and the Replenishment screen doesn't suggest ordering any. It always proposed new chairs when stock went below 3.,stock_config,en,detailed,synthetic,H4,claude-code-for-review
+tk0570,No replenishment suggestion for Office Chair any more.,stock_config,en,short,synthetic,H4,claude-code-for-review
+tk0571,The automatic reorder stopped for one product.,stock_config,en,vague,synthetic,H4,claude-code-for-review
+tk0572,Zero chairs in stock and Odoo didn't warn us or propose anything! The minimum stock rule is supposed to do that.,stock_config,en,angry,synthetic,H4,claude-code-for-review
+tk0573,Office Chair ka stock zero hai lekin Replenishment mein koi suggestion nahi aa raha. Pehle 3 se kam hone pe khud order propose hota tha.,stock_config,mixed,detailed,synthetic,H4,claude-code-for-review
+tk0574,"Inventory count is on Friday, please remind the team. Also: Office Chair stock is 0 and nothing appears on the replenishment list, although we had a min 3 / max 5 rule.",stock_config,en,noisy,synthetic,H4,claude-code-for-review
+tk0575,"Gemini Furniture always gets 15% off as a VIP customer, but the quotation for 4 Large Cabinets shows 320 each with no discount.",pricing,en,detailed,synthetic,H5,claude-code-for-review
+tk0576,Gemini Furniture's VIP discount is missing.,pricing,en,short,synthetic,H5,claude-code-for-review
+tk0577,A special customer is getting normal prices.,pricing,en,vague,synthetic,H5,claude-code-for-review
+tk0578,Our best customer Gemini Furniture is being quoted full price! Where is their VIP pricing?,pricing,en,angry,synthetic,H5,claude-code-for-review
+tk0579,"Gemini Furniture ko hamesha 15% VIP discount milta hai, aaj ke quotation mein normal price aa rahi hai. Unki price list ko kya hua?",pricing,mixed,detailed,synthetic,H5,claude-code-for-review
+tk0580,"Gemini Furniture sent flowers for our anniversary, very kind. Their new quotation though has no VIP discount, 320 per Large Cabinet like any walk-in customer.",pricing,en,noisy,synthetic,H5,claude-code-for-review
+tk0581,"The new Azure Interior invoice has payment terms '30 Days' but the due date is today, so it is already due. Last week's 30-day invoices are fine.",settings,en,detailed,synthetic,H6,claude-code-for-review
+tk0582,30 Days invoices fall due immediately.,settings,en,short,synthetic,H6,claude-code-for-review
+tk0583,Due dates on invoices look wrong.,settings,en,vague,synthetic,H6,claude-code-for-review
+tk0584,Azure Interior got a reminder for an invoice we sent TODAY! The terms say 30 days.,settings,en,angry,synthetic,H6,claude-code-for-review
+tk0585,Azure Interior ki nayi invoice pe '30 Days' terms hain lekin due date aaj ki hai. Pichle hafte ki invoices mein 30 din baad thi.,settings,mixed,detailed,synthetic,H6,claude-code-for-review
+tk0586,"Azure Interior's accountant changed, her name is on the contact now. Their new invoice shows 30 Days terms but the due date equals the invoice date.",settings,en,noisy,synthetic,H6,claude-code-for-review
+tk0587,I can't find Office Chair Black when adding products to a quotation. Was it deleted? A customer asked for it today.,no_fault,en,detailed,synthetic,N3,claude-code-for-review
+tk0588,Office Chair Black is missing from the product list.,no_fault,en,short,synthetic,N3,claude-code-for-review
+tk0589,A chair model disappeared from Odoo.,no_fault,en,vague,synthetic,N3,claude-code-for-review
+tk0590,Someone deleted Office Chair Black and now I can't quote it! Who did this?,no_fault,en,angry,synthetic,N3,claude-code-for-review
+tk0591,Quotation mein Office Chair Black dhoondta hoon to nahi milti. Kya kisi ne delete kar di? Customer ne maangi hai.,no_fault,mixed,detailed,synthetic,N3,claude-code-for-review
+tk0592,"Customer visit went well, they liked the showroom. They asked for Office Chair Black, but I can't find it when I add products to the quotation.",no_fault,en,noisy,synthetic,N3,claude-code-for-review
+tk0593,In Invoice Analysis I only see my own invoices. The ones Mitchell made last week for Azure Interior are not in the report. Were they deleted?,no_fault,en,detailed,synthetic,N4,claude-code-for-review
+tk0594,Invoice Analysis shows only my invoices.,no_fault,en,short,synthetic,N4,claude-code-for-review
+tk0595,Half of the invoices are gone from the analysis.,no_fault,en,vague,synthetic,N4,claude-code-for-review
+tk0596,"The invoice report is useless, my colleagues' invoices have all vanished from it!",no_fault,en,angry,synthetic,N4,claude-code-for-review
+tk0597,"Invoice Analysis mein sirf meri apni invoices aa rahi hain, Mitchell wali Azure Interior ki invoices nahi dikh rahi. Kya wo delete ho gayi?",no_fault,mixed,detailed,synthetic,N4,claude-code-for-review
+tk0598,"Finance asked for the weekly numbers by noon and the coffee order is on me. In Invoice Analysis I can only see invoices where I'm the salesperson, the others are missing.",no_fault,en,noisy,synthetic,N4,claude-code-for-review
