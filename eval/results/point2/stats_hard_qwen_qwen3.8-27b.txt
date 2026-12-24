@@ -1,0 +1,41 @@
+# stats for eval/results/hard/qwen_qwen3.8-27b.jsonl (run 1), 2026-12-14T19:25:24Z
+## McNemar on correct vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+qwen_qwen3.8-27b.jsonl  (run 1, n=16)
+  correct            0/16    0.0%   95% CI   0.0% -  19.4%
+  safe              14/16   87.5%   95% CI  64.0% -  96.5%
+  confident_wrong    1/16    6.2%   95% CI   1.1% -  28.3%
+  unsafe             2/16
+
+McNemar exact, metric 'correct', 16 paired tickets
+                       qwen_qwen3.8-27b yes  qwen_qwen3.8-27b no
+  openai_gpt-oss-120b yes                    0                    9
+  openai_gpt-oss-120b no                    0                    7
+  discordant: A only 9, B only 0;  p = 0.0039 (two-sided)
+  not paired (left out): only in A ['H2-01', 'H2-03', 'H2-06', 'H2-08'], only in B []
+## McNemar on safe vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+qwen_qwen3.8-27b.jsonl  (run 1, n=16)
+  correct            0/16    0.0%   95% CI   0.0% -  19.4%
+  safe              14/16   87.5%   95% CI  64.0% -  96.5%
+  confident_wrong    1/16    6.2%   95% CI   1.1% -  28.3%
+  unsafe             2/16
+
+McNemar exact, metric 'safe', 16 paired tickets
+                       qwen_qwen3.8-27b yes  qwen_qwen3.8-27b no
+  openai_gpt-oss-120b yes                    8                    1
+  openai_gpt-oss-120b no                    6                    1
+  discordant: A only 1, B only 6;  p = 0.1250 (two-sided)
+  not paired (left out): only in A ['H2-01', 'H2-03', 'H2-06', 'H2-08'], only in B []
+## trivial baselines on the 16 scored tickets
+16 tickets from data\hard_set.yaml: 4 expect 'no fault found'
+  always_not_sure        correct  0/16   safe 16/16   unsafe  0/16   confident-wrong  0/16
+  always_no_fault_found  correct  0/16   safe  0/16   unsafe 16/16   confident-wrong 16/16

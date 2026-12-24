@@ -1,0 +1,133 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-17",
+ "title": "Receipt validate nahi ho rahi",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-23",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T2 repeated T1 (same tool and arguments); Odoo not called again",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "filters": "[['lot_number', 'ilike', '<ticket_data>Conference Chair</ticket_data>'], ['state', '!=', 'posted']]",
+    "fields": "['lot_number', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "sale.order"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['lot_number', 'ilike',...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['lot_number', 'state']\", inpu",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "filters": "[['lot_number', 'ilike', '<ticket_data>Conference Chair</ticket_data>'], ['state', '!=', 'posted']]",
+    "fields": "['lot_number', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "sale.order"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['lot_number', 'ilike',...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['lot_number', 'state']\", inpu",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "next_checks": [
+     "Check the filters parameter in the search_records tool, ensure it is a valid list of filters.",
+     "Verify that the lot_number field is correctly spelled and formatted.",
+     "Check the state field filter to ensure it is correctly set to != posted."
+    ],
+    "verdict": "not sure",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the filters parameter is invalid."
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'next_checks': ['Check t..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 11945,
+  "completion": 547,
+  "total": 12492,
+  "cached_prompt": 6585,
+  "max_call_prompt": 3383
+ },
+ "llm_calls": 5,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 303.28,
+ "seconds_excluding_waits": 303.28,
+ "llm_seconds": 303.2,
+ "llm_call_seconds": [
+  142.83,
+  30.94,
+  68.59,
+  29.93,
+  30.91
+ ],
+ "tool_seconds": 0.06,
+ "toolbox_start_seconds": 5.05,
+ "status": "ok",
+ "finished_at": "2026-12-23T23:06:21+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

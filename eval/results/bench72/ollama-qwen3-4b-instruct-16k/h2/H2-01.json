@@ -1,0 +1,87 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-01",
+ "title": "Bill nahi ban raha",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "evidence failed verification (T1: unknown ref 'T1'; T2: unknown ref 'T2'); asked model to correct it"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check the purchase order lines for product IDs and their associated product templates.",
+  "Verify the invoiceable setting of each product template in the product list.",
+  "Confirm if any product has the 'Invoiceable' field set to 'Yes' in its template.",
+  "Search for purchase order lines with no product or invalid product configuration.",
+  "Review the access rules for the user 'admin' to ensure they can see all product and order data."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check the purchase order lines for product IDs and their associated product templates.",
+   "Verify the invoiceable setting of each product template in the product list.",
+   "Confirm if any product has the 'Invoiceable' field set to 'Yes' in its template.",
+   "Search for purchase order lines with no product or invalid product configuration.",
+   "Review the access rules for the user 'admin' to ensure they can see all product and order data."
+  ]
+ },
+ "tokens": {
+  "prompt": 7019,
+  "completion": 417,
+  "total": 7436,
+  "cached_prompt": 3586,
+  "max_call_prompt": 3714
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 367.9,
+ "seconds_excluding_waits": 367.9,
+ "llm_seconds": 367.88,
+ "llm_call_seconds": [
+  301.42,
+  66.46
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 2.29,
+ "status": "ok",
+ "finished_at": "2026-12-24T03:56:37+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

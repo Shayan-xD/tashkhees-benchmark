@@ -1,0 +1,7 @@
+{
+ "time": "2026-12-24T12:33:09+00:00",
+ "set": "f1",
+ "ticket": "F-03",
+ "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-24 12:56 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+ "resets_at": "2026-12-25T00:00:00+00:00"
+}

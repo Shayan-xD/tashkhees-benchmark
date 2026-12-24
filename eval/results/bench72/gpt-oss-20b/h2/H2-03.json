@@ -1,0 +1,298 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-03",
+ "title": "Payment ki thi, invoice abhi bhi open",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  0,
+  3
+ ],
+ "verdict": "cause",
+ "cause": "The payment was entered as a manual bank journal entry (move_type \"entry\") instead of a customer payment, so it was never reconciled with the invoice.",
+ "confidence": "high",
+ "suggested_fix": "Create a proper customer payment or reconcile the bank entry with the invoice.",
+ "evidence": [
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "move_type",
+     "journal_id",
+     "amount_total",
+     "amount_residual",
+     "amount_paid"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Gemini Furniture"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "quote": "{\"id\": 632, \"name\": \"PBNK1/2026/00003\", \"state\": \"posted\", \"move_type\": \"entry\", \"journal_id\": \"Bank [6]\", \"amount_total\": 500.0, \"amount_residual\": 0.0, \"amount_paid\": 0.0}",
+   "why": "Shows a bank entry with move_type \"entry\", not a payment",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "move_type",
+     "journal_id",
+     "amount_total",
+     "amount_residual",
+     "amount_paid"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Gemini Furniture"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "quote": "{\"id\": 631, \"name\": \"INV/2026/00007\", \"state\": \"posted\", \"move_type\": \"out_invoice\", \"journal_id\": \"Customer Invoices [1]\", \"amount_total\": 2068.85, \"amount_residual\": 1568.85, \"amount_paid\": 0.0}",
+   "why": "Invoice still has residual 1568.85 and amount_paid 0.0",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: Open the invoice \"INV/2026/00007\" and click the \"Register Payment\" button.",
+  "fix step not verified: it names something no tool result showed: Alternatively, open the bank entry \"PBNK1/2026/00003\", click \"Reconcile\", and match it to the invoice to clear the residual."
+ ],
+ "fix_steps": [
+  "Open the invoice \"INV/2026/00007\" and click the \"Register Payment\" button.",
+  "Enter the payment amount (500.00) and select the appropriate bank journal, then confirm the payment.",
+  "Verify that the invoice status changes to \"Paid\" and the residual amount becomes 0.00.",
+  "Alternatively, open the bank entry \"PBNK1/2026/00003\", click \"Reconcile\", and match it to the invoice to clear the residual."
+ ],
+ "confirm_fixed": "After reconciling, the invoice should show state \"Paid\" and amount_residual 0.0.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "amount_paid"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Gemini Furniture"
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 632, \"name\": \"PBNK1/2026/00003\", \"state\": \"posted\", \"amount_total\": 500.0, \"amount_residual\": 0.0, \"amount_paid\": 0.0}, {\"id\": 631, \"name\": \"INV/2026/00007\", \"state\": \"posted\", \"amount_total\": 2068.85, \"amount_residual\": 1568.85, \"amount_paid\": 0.0}]}",
+   "secs": 0.2,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_residual",
+     "amount_total",
+     "partner_id",
+     "journal_id",
+     "payment_type"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Gemini Furniture"
+     ],
+     [
+      "payment_type",
+      "=",
+      "inbound"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'payment_type' on account.move; closest valid fields: payment_state, payment_id, payment_ids, move_type, payment_reference",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "amount_paid",
+     "partner_id",
+     "journal_id",
+     "move_type"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Gemini Furniture"
+     ],
+     [
+      "move_type",
+      "=",
+      "inbound"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.18,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "move_type",
+     "journal_id",
+     "amount_total",
+     "amount_residual",
+     "amount_paid"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Gemini Furniture"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 632, \"name\": \"PBNK1/2026/00003\", \"state\": \"posted\", \"move_type\": \"entry\", \"journal_id\": \"Bank [6]\", \"amount_total\": 500.0, \"amount_residual\": 0.0, \"amount_paid\": 0.0}, {\"id\": 631, \"name\": \"INV/2026/00007\", \"state\": \"posted\", \"move_type\": \"out_invoice\", \"journal_id\": \"Customer Invoices [1]\", \"amount_total\": 2068.85, \"amount_res",
+   "secs": 0.14,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The payment was entered as a manual bank journal entry (move_type \"entry\") instead of a customer payment, so it was never reconciled with the invoice.",
+  "evidence": [
+   {
+    "ref": "T4",
+    "quote": "{\"id\": 632, \"name\": \"PBNK1/2026/00003\", \"state\": \"posted\", \"move_type\": \"entry\", \"journal_id\": \"Bank [6]\", \"amount_total\": 500.0, \"amount_residual\": 0.0, \"amount_paid\": 0.0}",
+    "why": "Shows a bank entry with move_type \"entry\", not a payment"
+   },
+   {
+    "ref": "T4",
+    "quote": "{\"id\": 631, \"name\": \"INV/2026/00007\", \"state\": \"posted\", \"move_type\": \"out_invoice\", \"journal_id\": \"Customer Invoices [1]\", \"amount_total\": 2068.85, \"amount_residual\": 1568.85, \"amount_paid\": 0.0}",
+    "why": "Invoice still has residual 1568.85 and amount_paid 0.0"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Create a proper customer payment or reconcile the bank entry with the invoice.",
+  "fix_steps": [
+   "Open the invoice \"INV/2026/00007\" and click the \"Register Payment\" button.",
+   "Enter the payment amount (500.00) and select the appropriate bank journal, then confirm the payment.",
+   "Verify that the invoice status changes to \"Paid\" and the residual amount becomes 0.00.",
+   "Alternatively, open the bank entry \"PBNK1/2026/00003\", click \"Reconcile\", and match it to the invoice to clear the residual."
+  ],
+  "confirm_fixed": "After reconciling, the invoice should show state \"Paid\" and amount_residual 0.0.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 15193,
+  "completion": 2020,
+  "total": 17213,
+  "cached_prompt": 0,
+  "max_call_prompt": 3382
+ },
+ "llm_calls": 5,
+ "rate_limit_waits": 4,
+ "rate_limit_wait_secs": 86.0,
+ "seconds": 94.47,
+ "seconds_excluding_waits": 8.47,
+ "llm_seconds": 7.87,
+ "llm_call_seconds": [
+  1.26,
+  0.34,
+  0.91,
+  0.34,
+  1.29,
+  0.41,
+  1.48,
+  0.38,
+  1.46
+ ],
+ "tool_seconds": 0.59,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T12:13:08+00:00",
+ "attempts": 2,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.001745475
+}

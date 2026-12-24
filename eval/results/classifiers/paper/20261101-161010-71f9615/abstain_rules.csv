@@ -1,0 +1,23 @@
+Classifier,Abstain rule,Threshold,5% reached on CV,Coverage,Acc (answered),CW/answered,CW/all
+Majority class,CW/answered <= 5% (round 2),0.0,no,1.0,0.11979166666666667,0.8802083333333334,0.8802083333333334
+Majority class,max utility +1/0/-2 (round 1),0.25,-,0.0,,,0.0
+Keyword rules (author-informed),CW/answered <= 5% (round 2),0.67,no,0.8229166666666666,0.7911392405063291,0.2088607594936709,0.171875
+Keyword rules (author-informed),max utility +1/0/-2 (round 1),0.65,-,0.890625,0.7777777777777778,0.2222222222222222,0.19791666666666666
+Naive Bayes,CW/answered <= 5% (round 2),0.99,no,0.4375,0.6190476190476191,0.38095238095238093,0.16666666666666666
+Naive Bayes,max utility +1/0/-2 (round 1),0.95,-,0.546875,0.5714285714285714,0.42857142857142855,0.234375
+LogReg (TF-IDF word+char),CW/answered <= 5% (round 2),0.19,no,0.06770833333333333,1.0,0.0,0.0
+LogReg (TF-IDF word+char),max utility +1/0/-2 (round 1),0.25,-,0.0,,,0.0
+Linear SVM (cal.),CW/answered <= 5% (round 2),0.9,yes,0.020833333333333332,1.0,0.0,0.0
+Linear SVM (cal.),max utility +1/0/-2 (round 1),0.8,-,0.15104166666666666,0.6896551724137931,0.3103448275862069,0.046875
+LogReg (TF-IDF char only),CW/answered <= 5% (round 2),0.0,no,1.0,0.5104166666666666,0.4895833333333333,0.4895833333333333
+LogReg (TF-IDF char only),max utility +1/0/-2 (round 1),0.15,-,0.0,,,0.0
+e5-small + LogReg,CW/answered <= 5% (round 2),0.18,yes,0.0,,,0.0
+e5-small + LogReg,max utility +1/0/-2 (round 1),0.2,-,0.0,,,0.0
+e5-base + LogReg,CW/answered <= 5% (round 2),0.62,yes,0.010416666666666666,1.0,0.0,0.0
+e5-base + LogReg,max utility +1/0/-2 (round 1),0.35,-,0.24479166666666666,0.7872340425531915,0.2127659574468085,0.052083333333333336
+e5-small + kNN,CW/answered <= 5% (round 2),0.0,no,1.0,0.4635416666666667,0.5364583333333334,0.5364583333333334
+e5-small + kNN,max utility +1/0/-2 (round 1),0.0,-,1.0,0.4635416666666667,0.5364583333333334,0.5364583333333334
+e5-base + kNN,CW/answered <= 5% (round 2),0.0,no,1.0,0.5,0.5,0.5
+e5-base + kNN,max utility +1/0/-2 (round 1),0.0,-,1.0,0.5,0.5,0.5
+Agreement vote (2 of 3),CW/answered <= 5% (round 2),0.667,-,0.9635416666666666,0.5513513513513514,0.4486486486486487,0.4322916666666667
+Agreement vote (2 of 3),max utility +1/0/-2 (round 1),0.667,-,0.9635416666666666,0.5513513513513514,0.4486486486486487,0.4322916666666667

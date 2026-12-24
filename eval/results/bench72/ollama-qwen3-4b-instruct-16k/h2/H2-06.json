@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-06",
+ "title": "Baqi maal ka record ghayab",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the two cabinets are still present in the product template list under Products > Product Templates.",
+  "Verify the sales order lines for the delivery with order ID or date matching the delivery date.",
+  "Check the user's saved filters in the Sales Orders view to see if they are hiding the records.",
+  "Search for orders with delivery status 'Delivered' and check if the cabinets are listed in the order lines.",
+  "Confirm with the customer if the cabinets were actually delivered or if there was a partial delivery that was not recorded."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the two cabinets are still present in the product template list under Products > Product Templates.",
+   "Verify the sales order lines for the delivery with order ID or date matching the delivery date.",
+   "Check the user's saved filters in the Sales Orders view to see if they are hiding the records.",
+   "Search for orders with delivery status 'Delivered' and check if the cabinets are listed in the order lines.",
+   "Confirm with the customer if the cabinets were actually delivered or if there was a partial delivery that was not recorded."
+  ]
+ },
+ "tokens": {
+  "prompt": 3304,
+  "completion": 154,
+  "total": 3458,
+  "cached_prompt": 0,
+  "max_call_prompt": 3304
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 180.38,
+ "seconds_excluding_waits": 180.38,
+ "llm_seconds": 180.38,
+ "llm_call_seconds": [
+  180.38
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.35,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:14:54+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

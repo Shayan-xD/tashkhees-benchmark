@@ -1,0 +1,408 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-35",
+ "title": "Subcontractor ko material nahi ja raha",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  0,
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Office Lamp\" does not have the subcontracting route assigned, so confirming a subcontracting purchase order does not generate the component transfer picking.",
+ "confidence": "high",
+ "suggested_fix": "Assign the subcontracting route to the Office Lamp product.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "type",
+     "route_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Lamp"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "quote": "\"route_ids\": [\"Buy\"]",
+   "why": "Shows the Office Lamp product only has the Buy route, missing the subcontract route.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_tmpl_id",
+     "id",
+     "type"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id.name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "limit": 5,
+    "model": "mrp.bom"
+   },
+   "quote": "\"type\": \"subcontract\"",
+   "why": "Confirms a subcontract BOM exists for Office Lamp, which requires a subcontract route to trigger component transfers.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Subcontract"
+     ],
+     [
+      "active",
+      "=",
+      true
+     ]
+    ],
+    "limit": 10,
+    "model": "stock.route"
+   },
+   "quote": "\"name\": \"YourCompany: Resupply Subcontractor\"",
+   "why": "Indicates the required subcontract route exists in the system but is not assigned to the product.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "fix step not verified: it names something no tool result showed: Navigate to \"Inventory\" → \"Products\" and open the product \"Office Lamp\".",
+  "fix step not verified: it names something no tool result showed: Click \"Edit\", go to the \"Inventory\" tab, and in the \"Routes\" field add \"YourCompany: Resupply Subcontractor\"."
+ ],
+ "fix_steps": [
+  "Navigate to \"Inventory\" → \"Products\" and open the product \"Office Lamp\".",
+  "Click \"Edit\", go to the \"Inventory\" tab, and in the \"Routes\" field add \"YourCompany: Resupply Subcontractor\".",
+  "Save the product, then confirm (or recreate) the subcontracting purchase order for Office Lamp."
+ ],
+ "confirm_fixed": "After confirming the PO, a new stock picking for the components (type \"Transfer\") should be created.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "type",
+     "route_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Lamp"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 54, \"name\": \"LED Lamp\", \"type\": \"product\", \"route_ids\": [\"Buy\"]}, {\"id\": 6, \"name\": \"Office Lamp\", \"type\": \"product\", \"route_ids\": [\"Buy\"]}]}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Subcontract"
+     ],
+     ""
+    ],
+    "limit": 10,
+    "model": "stock.location.route"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: model 'stock.location.route' is not allowed; allowed: account.account, account.fiscal.position, account.fiscal.position.tax, account.full.reconcile, account.invoice.report, account.journal, account.move, account.move.line, account.partial.reconcile, account.payment, account.payment.term, account.payment.term.line, account.tax, ir.actions.server, ir.cron, ir.fil",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_tmpl_id",
+     "id",
+     "type"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id.name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "limit": 5,
+    "model": "mrp.bom"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.bom\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 9, \"product_tmpl_id\": \"[FURN_8888] Office Lamp [6]\", \"type\": \"subcontract\"}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Subcontract"
+     ],
+     "",
+     ""
+    ],
+    "limit": 10,
+    "model": "stock.route"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: filter must be [field, operator, value], got ''",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Subcontract"
+     ],
+     [
+      "type",
+      "=",
+      "pull"
+     ]
+    ],
+    "limit": 10,
+    "model": "stock.route"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'type' on stock.route",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Subcontract"
+     ],
+     [
+      "active",
+      "=",
+      true
+     ]
+    ],
+    "limit": 10,
+    "model": "stock.route"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.route\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 13, \"name\": \"YourCompany: Resupply Subcontractor\"}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "origin",
+      "ilike",
+      "Subcontract"
+     ],
+     [
+      "state",
+      "!=",
+      "cancel"
+     ]
+    ],
+    "limit": 5,
+    "model": "purchase.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "state",
+      "!=",
+      "cancel"
+     ]
+    ],
+    "limit": 20,
+    "model": "purchase.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order\", \"total\": 16, \"returned\": 16, \"records\": [{\"id\": 16, \"name\": \"P00016\", \"state\": \"draft\", \"order_line\": [\"[FURN_1118] Corner Desk Left Sit\"]}, {\"id\": 15, \"name\": \"P00015\", \"state\": \"draft\", \"order_line\": [\"[FURN_1118] Corner Desk Left Sit\"]}, {\"id\": 14, \"name\": \"P00014\", \"state\": \"draft\", \"order_line\": [\"[FURN_1118] Corner Desk Left Sit\"]}, {\"id\": 13, \"name\": \"P00013\", \"s",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Office Lamp\" does not have the subcontracting route assigned, so confirming a subcontracting purchase order does not generate the component transfer picking.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"route_ids\": [\"Buy\"]",
+    "why": "Shows the Office Lamp product only has the Buy route, missing the subcontract route."
+   },
+   {
+    "ref": "T3",
+    "quote": "\"type\": \"subcontract\"",
+    "why": "Confirms a subcontract BOM exists for Office Lamp, which requires a subcontract route to trigger component transfers."
+   },
+   {
+    "ref": "T6",
+    "quote": "\"name\": \"YourCompany: Resupply Subcontractor\"",
+    "why": "Indicates the required subcontract route exists in the system but is not assigned to the product."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Assign the subcontracting route to the Office Lamp product.",
+  "fix_steps": [
+   "Navigate to \"Inventory\" → \"Products\" and open the product \"Office Lamp\".",
+   "Click \"Edit\", go to the \"Inventory\" tab, and in the \"Routes\" field add \"YourCompany: Resupply Subcontractor\".",
+   "Save the product, then confirm (or recreate) the subcontracting purchase order for Office Lamp."
+  ],
+  "confirm_fixed": "After confirming the PO, a new stock picking for the components (type \"Transfer\") should be created.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 26345,
+  "completion": 2130,
+  "total": 28475,
+  "cached_prompt": 23296,
+  "max_call_prompt": 3926
+ },
+ "llm_calls": 8,
+ "rate_limit_waits": 2,
+ "rate_limit_wait_secs": 10.0,
+ "seconds": 19.52,
+ "seconds_excluding_waits": 9.52,
+ "llm_seconds": 8.97,
+ "llm_call_seconds": [
+  0.95,
+  0.68,
+  0.84,
+  0.77,
+  0.8,
+  0.91,
+  0.58,
+  1.0,
+  0.19,
+  0.32,
+  1.93
+ ],
+ "tool_seconds": 0.56,
+ "toolbox_start_seconds": 1.36,
+ "status": "ok",
+ "finished_at": "2026-12-24T13:18:15+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "verdict ok but cause misses keywords [['archiv', 'inactive', 'not active', 'active: false', 'active=false', 'deactivat']]"
+ },
+ "cost_usd": 0.005229749999999999
+}

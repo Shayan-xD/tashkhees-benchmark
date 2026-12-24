@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-13",
+ "title": "Har order pe khud PO ban jata hai",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if there is a scheduled job that triggers a purchase order on sales order creation.",
+  "Verify the user's access rules and filters for sale and purchase modules.",
+  "Search for any records related to 'Large Cabinet' and sales orders to confirm if a purchase order is being created automatically.",
+  "Review the server logs for any events around sales order creation and purchase order generation.",
+  "Check if any custom Python code or automation is linked to the sale order workflow."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if there is a scheduled job that triggers a purchase order on sales order creation.",
+   "Verify the user's access rules and filters for sale and purchase modules.",
+   "Search for any records related to 'Large Cabinet' and sales orders to confirm if a purchase order is being created automatically.",
+   "Review the server logs for any events around sales order creation and purchase order generation.",
+   "Check if any custom Python code or automation is linked to the sale order workflow."
+  ]
+ },
+ "tokens": {
+  "prompt": 3295,
+  "completion": 140,
+  "total": 3435,
+  "cached_prompt": 0,
+  "max_call_prompt": 3295
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 172.44,
+ "seconds_excluding_waits": 172.44,
+ "llm_seconds": 172.44,
+ "llm_call_seconds": [
+  172.44
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.19,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:37:01+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

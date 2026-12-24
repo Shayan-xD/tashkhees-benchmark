@@ -1,0 +1,26 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-03",
+ "title": "Payment ki thi, invoice abhi bhi open",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "z-ai/glm-5.3:free",
+ "model_name": "or-glm-5.3-free",
+ "provider": "openrouter",
+ "run": 1,
+ "today": "2026-12-24",
+ "status": "infra_error",
+ "infra_error": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
+ "attempts": 3,
+ "tokens": {
+  "prompt": 0,
+  "completion": 0,
+  "total": 0,
+  "cached_prompt": 0,
+  "max_call_prompt": 0
+ },
+ "seconds": 30.27,
+ "finished_at": "2026-12-24T11:58:06+00:00"
+}

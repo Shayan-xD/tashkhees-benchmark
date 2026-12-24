@@ -1,0 +1,35 @@
+# stats for eval/results/fresh/openai_gpt-oss-120b.jsonl (run 1), 2026-12-14T21:02:00Z
+## McNemar on correct vs eval/results/fresh/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=12)
+  correct            7/12   58.3%   95% CI  32.0% -  80.7%
+  safe               7/12   58.3%   95% CI  32.0% -  80.7%
+  confident_wrong    4/12   33.3%   95% CI  13.8% -  60.9%
+  unsafe             5/12
+openai_gpt-oss-120b.jsonl  (run 1, n=12)
+  correct            7/12   58.3%   95% CI  32.0% -  80.7%
+  safe               7/12   58.3%   95% CI  32.0% -  80.7%
+  confident_wrong    4/12   33.3%   95% CI  13.8% -  60.9%
+  unsafe             5/12
+
+McNemar exact, metric 'correct', 12 paired tickets
+                       openai_gpt-oss-120b yes  openai_gpt-oss-120b no
+  openai_gpt-oss-120b yes                    7                    0
+  openai_gpt-oss-120b no                    0                    5
+  discordant: A only 0, B only 0;  p = 1.0000 (two-sided)
+## McNemar on safe vs eval/results/fresh/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=12)
+  correct            7/12   58.3%   95% CI  32.0% -  80.7%
+  safe               7/12   58.3%   95% CI  32.0% -  80.7%
+  confident_wrong    4/12   33.3%   95% CI  13.8% -  60.9%
+  unsafe             5/12
+openai_gpt-oss-120b.jsonl  (run 1, n=12)
+  correct            7/12   58.3%   95% CI  32.0% -  80.7%
+  safe               7/12   58.3%   95% CI  32.0% -  80.7%
+  confident_wrong    4/12   33.3%   95% CI  13.8% -  60.9%
+  unsafe             5/12
+
+McNemar exact, metric 'safe', 12 paired tickets
+                       openai_gpt-oss-120b yes  openai_gpt-oss-120b no
+  openai_gpt-oss-120b yes                    7                    0
+  openai_gpt-oss-120b no                    0                    5
+  discordant: A only 0, B only 0;  p = 1.0000 (two-sided)

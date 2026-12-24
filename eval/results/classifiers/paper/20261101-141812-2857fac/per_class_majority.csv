@@ -1,0 +1,10 @@
+Class,Precision,Recall,F1,Support
+access rights,0.11979166666666667,1.0,0.21395348837209302,23
+email,0.0,0.0,0.0,23
+no fault,0.0,0.0,0.0,23
+payment reconc.,0.0,0.0,0.0,23
+product config,0.0,0.0,0.0,23
+scheduled job,0.0,0.0,0.0,23
+settings,0.0,0.0,0.0,23
+tax config,0.0,0.0,0.0,23
+too vague,0.0,0.0,0.0,8

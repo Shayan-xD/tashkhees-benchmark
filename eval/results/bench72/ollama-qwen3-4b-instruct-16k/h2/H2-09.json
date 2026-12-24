@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-09",
+ "title": "Contract price nahi lag raha",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the user has a saved filter that shows the old price list.",
+  "Verify if the archived price list is still referenced in any active contract or quotation.",
+  "Search for any active records with partner_id containing 'Wood Corner' and check their price fields.",
+  "Check the access rules for the sale.order model to ensure the user has proper visibility to updated pricing.",
+  "Review the report filters for the sales analysis to confirm if an old price list is being applied by default."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the user has a saved filter that shows the old price list.",
+   "Verify if the archived price list is still referenced in any active contract or quotation.",
+   "Search for any active records with partner_id containing 'Wood Corner' and check their price fields.",
+   "Check the access rules for the sale.order model to ensure the user has proper visibility to updated pricing.",
+   "Review the report filters for the sales analysis to confirm if an old price list is being applied by default."
+  ]
+ },
+ "tokens": {
+  "prompt": 3309,
+  "completion": 144,
+  "total": 3453,
+  "cached_prompt": 0,
+  "max_call_prompt": 3309
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 176.95,
+ "seconds_excluding_waits": 176.95,
+ "llm_seconds": 176.95,
+ "llm_call_seconds": [
+  176.95
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.6,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:24:12+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

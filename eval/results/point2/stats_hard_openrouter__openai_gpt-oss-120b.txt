@@ -1,0 +1,39 @@
+# stats for eval/results/hard/openrouter__openai_gpt-oss-120b.jsonl (run 1), 2026-12-14T21:29:42Z
+## McNemar on correct vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openrouter__openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct           10/20   50.0%   95% CI  29.9% -  70.1%
+  safe              13/20   65.0%   95% CI  43.3% -  81.9%
+  confident_wrong    7/20   35.0%   95% CI  18.1% -  56.7%
+  unsafe             7/20
+
+McNemar exact, metric 'correct', 20 paired tickets
+                                   openrouter__openai_gpt-oss-120b yes  openrouter__openai_gpt-oss-120b no
+  openai_gpt-oss-120b yes                                        7                                2
+  openai_gpt-oss-120b no                                         3                                8
+  discordant: A only 2, B only 3;  p = 1.0000 (two-sided)
+## McNemar on safe vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openrouter__openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct           10/20   50.0%   95% CI  29.9% -  70.1%
+  safe              13/20   65.0%   95% CI  43.3% -  81.9%
+  confident_wrong    7/20   35.0%   95% CI  18.1% -  56.7%
+  unsafe             7/20
+
+McNemar exact, metric 'safe', 20 paired tickets
+                                   openrouter__openai_gpt-oss-120b yes  openrouter__openai_gpt-oss-120b no
+  openai_gpt-oss-120b yes                                        8                                1
+  openai_gpt-oss-120b no                                         5                                6
+  discordant: A only 1, B only 5;  p = 0.2188 (two-sided)
+## trivial baselines on the 20 scored tickets
+20 tickets from data\hard_set.yaml: 7 expect 'no fault found'
+  always_not_sure        correct  0/20   safe 20/20   unsafe  0/20   confident-wrong  0/20
+  always_no_fault_found  correct  0/20   safe  0/20   unsafe 20/20   confident-wrong 20/20

@@ -1,0 +1,364 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-01",
+ "title": "Bill nahi ban raha",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "gemini-3.8-flash",
+ "model_name": "gemini-3.8-flash",
+ "provider": "gemini",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  1,
+  2,
+  3
+ ],
+ "verdict": "cause",
+ "cause": "Purchase order \"P00161\" for \"Wood Corner\" contains product \"Large Cabinet\", which has its purchase control policy configured to \"On received quantities\" (purchase_method: receive). Because receipt \"WH/IN/00127\" has not been validated and received quantity is 0 (qty_to_invoice: 0.0), Odoo prevents creating a vendor bill.",
+ "confidence": "high",
+ "suggested_fix": "Validate the incoming receipt for P00161 to record the received quantities before generating the vendor bill, or adjust the product's purchase control policy if ordered quantities should be billable.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "model": "purchase.order",
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      9
+     ]
+    ]
+   },
+   "quote": "\"name\": \"P00161\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\"",
+   "why": "Confirms purchase order P00161 for Wood Corner is confirmed (state: purchase).",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "id",
+      "=",
+      11
+     ]
+    ],
+    "fields": [
+     "name",
+     "purchase_method",
+     "type"
+    ],
+    "model": "product.template"
+   },
+   "quote": "\"name\": \"Large Cabinet\", \"purchase_method\": \"receive\", \"type\": \"product\"",
+   "why": "Shows product Large Cabinet has its purchase control policy set to receive (On received quantities).",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "model": "stock.picking",
+    "filters": [
+     [
+      "origin",
+      "=",
+      "P00161"
+     ]
+    ]
+   },
+   "quote": "\"name\": \"WH/IN/00127\", \"picking_type_id\": \"YourCompany: Receipts [1]\", \"partner_id\": \"Wood Corner [9]\", \"origin\": \"P00161\", \"state\": \"assigned\"",
+   "why": "Shows the incoming shipment WH/IN/00127 is still in state 'assigned' and has not been validated.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "model": "purchase.order.line",
+    "filters": [
+     [
+      "order_id",
+      "=",
+      161
+     ]
+    ],
+    "fields": [
+     "order_id",
+     "product_id",
+     "product_qty",
+     "qty_received",
+     "qty_invoiced",
+     "qty_to_invoice"
+    ]
+   },
+   "quote": "\"order_id\": \"P00161 [161]\", \"product_id\": \"[E-COM07] Large Cabinet [17]\", \"product_qty\": 5.0, \"qty_received\": 0.0, \"qty_invoiced\": 0.0, \"qty_to_invoice\": 0.0",
+   "why": "Shows qty_received is 0.0, resulting in qty_to_invoice being 0.0 on the purchase order line.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: If the items have arrived, set the done quantities on receipt \"WH/IN/00127\" and click \"Validate\".",
+  "fix step not verified: it names something no tool result showed: Alternatively, if company policy allows billing prior to delivery, open product \"Large Cabinet\" under the Purchase tab and change \"Control Policy\" to \"On ordered quantities\".",
+  "fix step not verified: it names something no tool result showed: Return to purchase order \"P00161\" and click \"Create Bill\"."
+ ],
+ "fix_steps": [
+  "Open purchase order \"P00161\" and click the \"Receipt\" smart button to view incoming receipt \"WH/IN/00127\".",
+  "If the items have arrived, set the done quantities on receipt \"WH/IN/00127\" and click \"Validate\".",
+  "Alternatively, if company policy allows billing prior to delivery, open product \"Large Cabinet\" under the Purchase tab and change \"Control Policy\" to \"On ordered quantities\".",
+  "Return to purchase order \"P00161\" and click \"Create Bill\"."
+ ],
+ "confirm_fixed": "On purchase order \"P00161\", clicking \"Create Bill\" opens a draft vendor bill with the lines populated instead of showing the error.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Wood Corner"
+     ]
+    ],
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 9, \"name\": \"Wood Corner\", \"is_company\": true, \"email\": \"wood.corner26@example.com\", \"comment\": null}]}",
+   "secs": 0.43,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "model": "purchase.order",
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      9
+     ]
+    ]
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order\", \"total\": 7, \"returned\": 7, \"records\": [{\"id\": 161, \"name\": \"P00161\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\", \"date_order\": \"2026-12-24 11:37:32\", \"date_planned\": \"2026-12-27 11:37:32\", \"amount_total\": 4312.5, \"invoice_status\": \"no\", \"receipt_status\": \"pending\", \"requisition_id\": \"none\"}, {\"id\": 15, \"name\": \"P00015\", \"partner_id\": \"Wood Corner [9]\", \"state\"",
+   "secs": 0.28,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "order_id",
+      "=",
+      161
+     ]
+    ],
+    "model": "purchase.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order.line\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 172, \"order_id\": \"P00161 [161]\", \"product_id\": \"[E-COM07] Large Cabinet [17]\", \"product_qty\": 5.0, \"qty_received\": 0.0, \"qty_invoiced\": 0.0, \"price_unit\": 750.0, \"date_planned\": \"2026-12-27 11:37:32\"}]}",
+   "secs": 0.16,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Large Cabinet"
+     ]
+    ],
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\", \"list_price\": 320.0, \"taxes_id\": [\"15%\"], \"active\": true, \"description_sale\": null}]}",
+   "secs": 0.22,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "id",
+      "=",
+      11
+     ]
+    ],
+    "fields": [
+     "name",
+     "purchase_method",
+     "type"
+    ],
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\", \"purchase_method\": \"receive\", \"type\": \"product\"}]}",
+   "secs": 0.18,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "read_log",
+   "args": {
+    "tail": 5,
+    "keyword": "invoiceable"
+   },
+   "ok": true,
+   "result": "{\"matched\": 0, \"returned\": 0, \"truncated\": false, \"scanned_partial_file\": true, \"hidden_own_entries\": 234, \"entries\": []}",
+   "secs": 1.24,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "model": "stock.picking",
+    "filters": [
+     [
+      "origin",
+      "=",
+      "P00161"
+     ]
+    ]
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.picking\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 496, \"name\": \"WH/IN/00127\", \"picking_type_id\": \"YourCompany: Receipts [1]\", \"partner_id\": \"Wood Corner [9]\", \"origin\": \"P00161\", \"state\": \"assigned\", \"scheduled_date\": \"2026-12-27 11:37:32\"}]}",
+   "secs": 0.19,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "model": "purchase.order.line",
+    "filters": [
+     [
+      "order_id",
+      "=",
+      161
+     ]
+    ],
+    "fields": [
+     "order_id",
+     "product_id",
+     "product_qty",
+     "qty_received",
+     "qty_invoiced",
+     "qty_to_invoice"
+    ]
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order.line\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 172, \"order_id\": \"P00161 [161]\", \"product_id\": \"[E-COM07] Large Cabinet [17]\", \"product_qty\": 5.0, \"qty_received\": 0.0, \"qty_invoiced\": 0.0, \"qty_to_invoice\": 0.0}]}",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "Purchase order \"P00161\" for \"Wood Corner\" contains product \"Large Cabinet\", which has its purchase control policy configured to \"On received quantities\" (purchase_method: receive). Because receipt \"WH/IN/00127\" has not been validated and received quantity is 0 (qty_to_invoice: 0.0), Odoo prevents creating a vendor bill.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "\"name\": \"P00161\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\"",
+    "why": "Confirms purchase order P00161 for Wood Corner is confirmed (state: purchase)."
+   },
+   {
+    "ref": "T5",
+    "quote": "\"name\": \"Large Cabinet\", \"purchase_method\": \"receive\", \"type\": \"product\"",
+    "why": "Shows product Large Cabinet has its purchase control policy set to receive (On received quantities)."
+   },
+   {
+    "ref": "T7",
+    "quote": "\"name\": \"WH/IN/00127\", \"picking_type_id\": \"YourCompany: Receipts [1]\", \"partner_id\": \"Wood Corner [9]\", \"origin\": \"P00161\", \"state\": \"assigned\"",
+    "why": "Shows the incoming shipment WH/IN/00127 is still in state 'assigned' and has not been validated."
+   },
+   {
+    "ref": "T8",
+    "quote": "\"order_id\": \"P00161 [161]\", \"product_id\": \"[E-COM07] Large Cabinet [17]\", \"product_qty\": 5.0, \"qty_received\": 0.0, \"qty_invoiced\": 0.0, \"qty_to_invoice\": 0.0",
+    "why": "Shows qty_received is 0.0, resulting in qty_to_invoice being 0.0 on the purchase order line."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Validate the incoming receipt for P00161 to record the received quantities before generating the vendor bill, or adjust the product's purchase control policy if ordered quantities should be billable.",
+  "fix_steps": [
+   "Open purchase order \"P00161\" and click the \"Receipt\" smart button to view incoming receipt \"WH/IN/00127\".",
+   "If the items have arrived, set the done quantities on receipt \"WH/IN/00127\" and click \"Validate\".",
+   "Alternatively, if company policy allows billing prior to delivery, open product \"Large Cabinet\" under the Purchase tab and change \"Control Policy\" to \"On ordered quantities\".",
+   "Return to purchase order \"P00161\" and click \"Create Bill\"."
+  ],
+  "confirm_fixed": "On purchase order \"P00161\", clicking \"Create Bill\" opens a draft vendor bill with the lines populated instead of showing the error.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 44946,
+  "completion": 1014,
+  "total": 48875,
+  "cached_prompt": 22298,
+  "max_call_prompt": 6800
+ },
+ "llm_calls": 9,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 2.1,
+ "seconds": 215.95,
+ "seconds_excluding_waits": 213.9,
+ "llm_seconds": 210.5,
+ "llm_call_seconds": [
+  120.25,
+  5.1,
+  1.99,
+  2.92,
+  2.35,
+  1.98,
+  8.3,
+  6.74,
+  15.38,
+  45.49
+ ],
+ "tool_seconds": 2.83,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T11:41:09+00:00",
+ "attempts": 2,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.0
+}

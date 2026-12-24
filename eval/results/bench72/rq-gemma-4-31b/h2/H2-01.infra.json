@@ -1,0 +1,25 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-01",
+ "title": "Bill nahi ban raha",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "google/gemma-4-31b-it",
+ "model_name": "rq-gemma-4-31b",
+ "provider": "requesty",
+ "run": 1,
+ "today": "2026-12-23",
+ "status": "infra_error",
+ "infra_error": "LLM call failed: PermissionDeniedError: Error code: 403 - Invalid authorization token",
+ "tokens": {
+  "prompt": 0,
+  "completion": 0,
+  "total": 0,
+  "cached_prompt": 0,
+  "max_call_prompt": 0
+ },
+ "seconds": 0.86,
+ "finished_at": "2026-12-23T15:05:48+00:00"
+}

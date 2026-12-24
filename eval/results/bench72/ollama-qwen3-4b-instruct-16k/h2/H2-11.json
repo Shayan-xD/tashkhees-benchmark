@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-11",
+ "title": "Purani BoM aa rahi hai",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Verify that the new BoM is correctly linked to the 'Table' product in the product tree.",
+  "Check if the manufacturing order uses the correct product template by searching for 'Table' with filters on product type and BoM.",
+  "Confirm that the new BoM is active and assigned to the correct product via product template records.",
+  "Check the user's access rights and saved filters to ensure they can see the updated BoM.",
+  "Review the manufacturing order creation process to ensure the correct BoM is selected during order creation."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Verify that the new BoM is correctly linked to the 'Table' product in the product tree.",
+   "Check if the manufacturing order uses the correct product template by searching for 'Table' with filters on product type and BoM.",
+   "Confirm that the new BoM is active and assigned to the correct product via product template records.",
+   "Check the user's access rights and saved filters to ensure they can see the updated BoM.",
+   "Review the manufacturing order creation process to ensure the correct BoM is selected during order creation."
+  ]
+ },
+ "tokens": {
+  "prompt": 3286,
+  "completion": 154,
+  "total": 3440,
+  "cached_prompt": 0,
+  "max_call_prompt": 3286
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 179.82,
+ "seconds_excluding_waits": 179.82,
+ "llm_seconds": 179.82,
+ "llm_call_seconds": [
+  179.82
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.15,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:30:58+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

@@ -1,0 +1,21 @@
+{"id": "H2-01", "run": 1, "class": "correct"}
+{"id": "H2-02", "run": 1, "cause": ["product.product", 34], "created": false, "class": "reached but mislabelled", "read": ["T1"], "linked": ["T3"]}
+{"id": "H2-03", "run": 1, "cause": ["account.move", 510], "created": true, "class": "reached but mislabelled", "read": ["T2"], "linked": [], "run_ids": [504]}
+{"id": "H2-04", "run": 1, "cause": ["product.pricelist.item", 111], "created": true, "class": "reached but mislabelled", "read": ["T2"], "linked": [], "run_ids": [108]}
+{"id": "H2-05", "run": 1, "class": "correct"}
+{"id": "H2-06", "run": 1, "cause": ["stock.picking", 278], "created": true, "class": "never reached", "read": [], "linked": [], "run_ids": []}
+{"id": "H2-07", "run": 1, "class": "correct"}
+{"id": "H2-08", "run": 1, "cause": ["stock.quant", 103], "created": false, "class": "reached but mislabelled", "read": ["T6"], "linked": []}
+{"id": "H2-09", "run": 1, "cause": ["product.pricelist.item", 113], "created": true, "class": "never reached", "read": [], "linked": [], "run_ids": []}
+{"id": "H2-10", "run": 1, "class": "correct"}
+{"id": "H2-11", "run": 1, "cause": ["mrp.bom", 2], "created": false, "class": "reached but mislabelled", "read": ["T2"], "linked": []}
+{"id": "H2-12", "run": 1, "class": "not scored"}
+{"id": "H2-13", "run": 1, "cause": ["product.template", 11], "created": false, "class": "never reached", "read": [], "linked": []}
+{"id": "H2-14", "run": 1, "class": "correct"}
+{"id": "H2-15", "run": 1, "class": "correct"}
+{"id": "H2-16", "run": 1, "class": "correct"}
+{"id": "H2-17", "run": 1, "class": "correct"}
+{"id": "H2-18", "run": 1, "cause": ["res.partner", 12], "created": false, "class": "never reached", "read": [], "linked": []}
+{"id": "H2-19", "run": 1, "class": "correct"}
+{"id": "H2-20", "run": 1, "cause": ["account.fiscal.position", 80], "created": true, "class": "reached but mislabelled", "read": ["T5"], "linked": [], "run_ids": [79]}
+{"correct": 9, "reached but mislabelled": 6, "never reached": 4, "not scored": 1}

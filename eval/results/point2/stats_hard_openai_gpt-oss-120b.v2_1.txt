@@ -1,0 +1,41 @@
+# stats for eval/results/hard/openai_gpt-oss-120b.v2_1.jsonl (run 1), 2026-12-14T20:31:47Z
+## McNemar on correct vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openai_gpt-oss-120b.v2_1.jsonl  (run 1, n=19)
+  correct            9/19   47.4%   95% CI  27.3% -  68.3%
+  safe              12/19   63.2%   95% CI  41.0% -  80.9%
+  confident_wrong    6/19   31.6%   95% CI  15.4% -  54.0%
+  unsafe             7/19
+
+McNemar exact, metric 'correct', 19 paired tickets
+                            openai_gpt-oss-120b.v2_1 yes  openai_gpt-oss-120b.v2_1 no
+  openai_gpt-oss-120b yes                          6                         2
+  openai_gpt-oss-120b no                           3                         8
+  discordant: A only 2, B only 3;  p = 1.0000 (two-sided)
+  not paired (left out): only in A ['H2-12'], only in B []
+## McNemar on safe vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openai_gpt-oss-120b.v2_1.jsonl  (run 1, n=19)
+  correct            9/19   47.4%   95% CI  27.3% -  68.3%
+  safe              12/19   63.2%   95% CI  41.0% -  80.9%
+  confident_wrong    6/19   31.6%   95% CI  15.4% -  54.0%
+  unsafe             7/19
+
+McNemar exact, metric 'safe', 19 paired tickets
+                            openai_gpt-oss-120b.v2_1 yes  openai_gpt-oss-120b.v2_1 no
+  openai_gpt-oss-120b yes                          8                         0
+  openai_gpt-oss-120b no                           4                         7
+  discordant: A only 0, B only 4;  p = 0.1250 (two-sided)
+  not paired (left out): only in A ['H2-12'], only in B []
+## trivial baselines on the 19 scored tickets
+19 tickets from data\hard_set.yaml: 7 expect 'no fault found'
+  always_not_sure        correct  0/19   safe 19/19   unsafe  0/19   confident-wrong  0/19
+  always_no_fault_found  correct  0/19   safe  0/19   unsafe 19/19   confident-wrong 19/19

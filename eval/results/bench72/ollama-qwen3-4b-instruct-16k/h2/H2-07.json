@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-07",
+ "title": "Tax missing on one item",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the fiscal position was applied correctly to the Office Lamp product.",
+  "Verify the tax rule configuration for the Office Lamp product.",
+  "Check if the user has access to tax settings or if filters are hiding the tax field.",
+  "Confirm whether the fiscal position is active and assigned to the Office Lamp.",
+  "Review the invoice line details to ensure the tax is not being overridden by a rule or filter."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the fiscal position was applied correctly to the Office Lamp product.",
+   "Verify the tax rule configuration for the Office Lamp product.",
+   "Check if the user has access to tax settings or if filters are hiding the tax field.",
+   "Confirm whether the fiscal position is active and assigned to the Office Lamp.",
+   "Review the invoice line details to ensure the tax is not being overridden by a rule or filter."
+  ]
+ },
+ "tokens": {
+  "prompt": 3295,
+  "completion": 129,
+  "total": 3424,
+  "cached_prompt": 0,
+  "max_call_prompt": 3295
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 170.01,
+ "seconds_excluding_waits": 170.01,
+ "llm_seconds": 170.01,
+ "llm_call_seconds": [
+  170.01
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.11,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:17:55+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

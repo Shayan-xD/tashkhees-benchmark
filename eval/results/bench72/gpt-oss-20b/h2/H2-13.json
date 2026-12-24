@@ -1,0 +1,313 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-13",
+ "title": "Har order pe khud PO ban jata hai",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  1,
+  2
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Large Cabinet\" is configured with purchase_method \"receive\", which automatically creates a purchase order (RFQ) whenever stock is needed, such as on a sale.",
+ "confidence": "high",
+ "suggested_fix": "Change the product’s purchase_method to a non‑auto value (e.g., make_to_stock).",
+ "evidence": [
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "purchase_method"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      11
+     ]
+    ],
+    "limit": 1,
+    "model": "product.template"
+   },
+   "quote": "\"purchase_method\": \"receive\"",
+   "why": "Shows the product is set to auto‑create purchase orders",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "T7 repeated T6 (same tool and arguments); Odoo not called again",
+  "fix step not verified: it names something no tool result showed: In the Procurement tab, locate the field \"Purchase Method\".",
+  "fix step not verified: it names something no tool result showed: Set it to \"Make to Stock\" (or the desired method that does not trigger automatic PO)."
+ ],
+ "fix_steps": [
+  "Open the product form for \"Large Cabinet\" (product.template id 11).",
+  "In the Procurement tab, locate the field \"Purchase Method\".",
+  "Set it to \"Make to Stock\" (or the desired method that does not trigger automatic PO).",
+  "Save the product."
+ ],
+ "confirm_fixed": "After a sale, verify that no new RFQ or PO is created for the product.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Large Cabinet"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\"}]}",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "get_scheduled_jobs",
+   "args": {
+    "limit": 20,
+    "name_contains": "purchase"
+   },
+   "ok": true,
+   "result": "{\"count\": 1, \"truncated\": false, \"jobs\": [{\"id\": 22, \"name\": \"Purchase reminder\", \"active\": true, \"last_run\": \"2026-12-23 16:37\", \"next_run\": \"2026-12-24 16:37\", \"every\": \"1 days\", \"overdue\": false}]}",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "min_qty",
+     "max_qty",
+     "warehouse_id"
+    ],
+    "filters": [
+     [
+      "product_id",
+      "=",
+      11
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.rule"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'product_id' on stock.rule; closest valid fields: route_id, id, group_id",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_tmpl_id",
+     "min_qty",
+     "max_qty",
+     "warehouse_id",
+     "route_id"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id",
+      "=",
+      11
+     ]
+    ],
+    "limit": 10,
+    "model": "stock.rule"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'product_tmpl_id' on stock.rule; closest valid fields: route_company_id, id, route_id, group_id",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "limit": 5,
+    "model": "stock.rule"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.rule\", \"total\": 10, \"returned\": 5, \"records\": [{\"id\": 25, \"name\": \"WH: Subcontracting Location → Production\", \"action\": \"pull\", \"route_id\": \"Resupply Subcontractor on Order [12]\", \"location_src_id\": \"Physical Locations/Subcontracting Location [39]\", \"location_dest_id\": \"Virtual Locations/Production [15]\", \"active\": true}, {\"id\": 24, \"name\": \"WH: Stock → Subcontracting Location (MT",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "procure_method"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      11
+     ]
+    ],
+    "limit": 1,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\"}], \"ignored_fields\": [\"procure_method\"], \"did_you_mean\": {\"procure_method\": [\"purchase_method\", \"cost_method\"]}}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "procure_method"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      11
+     ]
+    ],
+    "limit": 1,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\"}], \"ignored_fields\": [\"procure_method\"], \"did_you_mean\": {\"procure_method\": [\"purchase_method\", \"cost_method\"]}}",
+   "secs": 0.0,
+   "repeat_of": "T6",
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "purchase_method"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      11
+     ]
+    ],
+    "limit": 1,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\", \"purchase_method\": \"receive\"}]}",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Large Cabinet\" is configured with purchase_method \"receive\", which automatically creates a purchase order (RFQ) whenever stock is needed, such as on a sale.",
+  "evidence": [
+   {
+    "ref": "T8",
+    "quote": "\"purchase_method\": \"receive\"",
+    "why": "Shows the product is set to auto‑create purchase orders"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Change the product’s purchase_method to a non‑auto value (e.g., make_to_stock).",
+  "fix_steps": [
+   "Open the product form for \"Large Cabinet\" (product.template id 11).",
+   "In the Procurement tab, locate the field \"Purchase Method\".",
+   "Set it to \"Make to Stock\" (or the desired method that does not trigger automatic PO).",
+   "Save the product."
+  ],
+  "confirm_fixed": "After a sale, verify that no new RFQ or PO is created for the product.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 29218,
+  "completion": 3279,
+  "total": 32497,
+  "cached_prompt": 26624,
+  "max_call_prompt": 3824
+ },
+ "llm_calls": 9,
+ "rate_limit_waits": 2,
+ "rate_limit_wait_secs": 3.0,
+ "seconds": 11.17,
+ "seconds_excluding_waits": 8.17,
+ "llm_seconds": 7.62,
+ "llm_call_seconds": [
+  0.85,
+  0.88,
+  0.81,
+  0.64,
+  0.98,
+  0.62,
+  0.75,
+  0.21,
+  0.6,
+  0.19,
+  1.09
+ ],
+ "tool_seconds": 0.53,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T12:20:49+00:00",
+ "attempts": 3,
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "verdict ok but cause misses keywords [['mto', 'replenish on order', 'make_to_order', 'make to order']]"
+ },
+ "cost_usd": 0.0031750499999999996
+}

@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-03",
+ "title": "Payment ki thi, invoice abhi bhi open",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the payment record exists and is correctly linked to the invoice in the database.",
+  "Verify the invoice's state and payment status using the system's record view.",
+  "Confirm whether the payment was applied to the invoice by checking the invoice's payment lines.",
+  "Review the user's access rules to ensure they can see the correct payment status.",
+  "Check if any filters or views are hiding the payment status from the user's perspective."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the payment record exists and is correctly linked to the invoice in the database.",
+   "Verify the invoice's state and payment status using the system's record view.",
+   "Confirm whether the payment was applied to the invoice by checking the invoice's payment lines.",
+   "Review the user's access rules to ensure they can see the correct payment status.",
+   "Check if any filters or views are hiding the payment status from the user's perspective."
+  ]
+ },
+ "tokens": {
+  "prompt": 3302,
+  "completion": 135,
+  "total": 3437,
+  "cached_prompt": 0,
+  "max_call_prompt": 3302
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 175.41,
+ "seconds_excluding_waits": 175.41,
+ "llm_seconds": 175.41,
+ "llm_call_seconds": [
+  175.41
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.22,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:05:10+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

@@ -1,0 +1,466 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-06",
+ "title": "2 Cabinet with Doors ka koi record nahi",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-23",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The delivery order for sale S00676 was validated for the full quantity (5) even though only 3 cabinets were actually delivered, so the system shows no pending delivery.",
+ "confidence": "medium",
+ "suggested_fix": "Cancel or reverse the completed delivery and create a backorder for the remaining 2 cabinets.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "order_id",
+     "product_id",
+     "product_uom_qty",
+     "qty_delivered",
+     "qty_to_invoice"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order.line"
+   },
+   "quote": "\"product_uom_qty\": 5.0, \"qty_delivered\": 3.0",
+   "why": "The sale order line expects 5 units but only 3 are recorded as delivered.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "origin",
+     "state",
+     "picking_type_id",
+     "move_lines"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "stock.picking"
+   },
+   "quote": "\"origin\": \"S00676\", \"state\": \"done\"",
+   "why": "The related delivery (stock.picking) is marked as done, indicating Odoo thinks the whole order is delivered.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "quote": "\"product_uom_qty\": 5.0",
+   "why": "The stock move for this order has a quantity of 5, matching the ordered amount, not the actually delivered 3.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "T7 repeated T4 (same tool and arguments); Odoo not called again",
+  "T8 repeated T5 (same tool and arguments); Odoo not called again",
+  "repeat guard: 2 repeated calls; asked the model to conclude",
+  "recovered tool call search_records from tool_use_failed",
+  "T9 repeated T5 (same tool and arguments); Odoo not called again",
+  "recovered tool call search_records from tool_use_failed",
+  "T10 repeated T4 (same tool and arguments); Odoo not called again",
+  "evidence failed verification (T3: quote joins fields from different objects in T3; each field exists, but not together in one record); asked model to correct it",
+  "fix step not verified: it names something no tool result showed: Click \"Cancel\" (or \"Reverse Transfer\") to revert the validation of the completed picking."
+ ],
+ "fix_steps": [
+  "In Inventory, open the Delivery Order with origin \"S00676\" (Delivery Orders).",
+  "Click \"Cancel\" (or \"Reverse Transfer\") to revert the validation of the completed picking.",
+  "Edit the move line to set the done quantity to 3, then validate to generate a backorder for the remaining 2 units.",
+  "When the remaining cabinets are ready, process the backorder delivery."
+ ],
+ "confirm_fixed": "Verify that the sale order line still shows qty_delivered 3 and that a new backorder picking exists with state \"waiting\" for the remaining 2 cabinets.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "order_id",
+     "product_id",
+     "product_uom_qty",
+     "qty_delivered",
+     "qty_to_invoice"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order.line\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 659, \"order_id\": \"S00676 [618]\", \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0, \"qty_delivered\": 3.0, \"qty_to_invoice\": 3.0}, {\"id\": 88, \"order_id\": \"S00085 [62]\", \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 10.0, \"qty_delivered\": 0.0, \"qty_to_invoice\": 0.0}, {\"id\": 85, ",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "sale.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 618, \"name\": \"S00676\", \"state\": \"sale\", \"order_line\": [\"S00676 - [E-COM11] Cabinet with Doors (Ready Mat)\"]}]}",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "origin",
+     "state",
+     "picking_type_id",
+     "move_lines"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "stock.picking"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.picking\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 455, \"origin\": \"S00676\", \"state\": \"done\", \"picking_type_id\": \"YourCompany: Delivery Orders [2]\"}], \"ignored_fields\": [\"move_lines\"], \"did_you_mean\": {\"move_lines\": [\"move_line_ids\", \"move_line_exist\", \"move_ids\", \"move_type\"]}}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1078, \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0}], \"ignored_fields\": [\"quantity_done\"], \"did_you_mean\": {\"quantity_done\": [\"quantity\", \"is_quantity_done_editable\", \"is_done\"]}}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ],
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1078, \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0}], \"ignored_fields\": [\"quantity_done\"], \"did_you_mean\": {\"quantity_done\": [\"quantity\", \"is_quantity_done_editable\", \"is_done\"]}}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "origin"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ],
+     [
+      "state",
+      "!=",
+      "done"
+     ]
+    ],
+    "model": "stock.picking"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.picking\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.42,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1078, \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0}], \"ignored_fields\": [\"quantity_done\"], \"did_you_mean\": {\"quantity_done\": [\"quantity\", \"is_quantity_done_editable\", \"is_done\"]}}",
+   "secs": 0.0,
+   "repeat_of": "T4",
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ],
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1078, \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0}], \"ignored_fields\": [\"quantity_done\"], \"did_you_mean\": {\"quantity_done\": [\"quantity\", \"is_quantity_done_editable\", \"is_done\"]}}",
+   "secs": 0.0,
+   "repeat_of": "T5",
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ],
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1078, \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0}], \"ignored_fields\": [\"quantity_done\"], \"did_you_mean\": {\"quantity_done\": [\"quantity\", \"is_quantity_done_editable\", \"is_done\"]}}",
+   "secs": 0.0,
+   "repeat_of": "T5",
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_uom_qty",
+     "quantity_done"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00676"
+     ]
+    ],
+    "model": "stock.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1078, \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0}], \"ignored_fields\": [\"quantity_done\"], \"did_you_mean\": {\"quantity_done\": [\"quantity\", \"is_quantity_done_editable\", \"is_done\"]}}",
+   "secs": 0.0,
+   "repeat_of": "T4",
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The delivery order for sale S00676 was validated for the full quantity (5) even though only 3 cabinets were actually delivered, so the system shows no pending delivery.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"product_uom_qty\": 5.0, \"qty_delivered\": 3.0",
+    "why": "The sale order line expects 5 units but only 3 are recorded as delivered."
+   },
+   {
+    "ref": "T3",
+    "quote": "\"origin\": \"S00676\", \"state\": \"done\"",
+    "why": "The related delivery (stock.picking) is marked as done, indicating Odoo thinks the whole order is delivered."
+   },
+   {
+    "ref": "T4",
+    "quote": "\"product_uom_qty\": 5.0",
+    "why": "The stock move for this order has a quantity of 5, matching the ordered amount, not the actually delivered 3."
+   }
+  ],
+  "confidence": "medium",
+  "suggested_fix": "Cancel or reverse the completed delivery and create a backorder for the remaining 2 cabinets.",
+  "fix_steps": [
+   "In Inventory, open the Delivery Order with origin \"S00676\" (Delivery Orders).",
+   "Click \"Cancel\" (or \"Reverse Transfer\") to revert the validation of the completed picking.",
+   "Edit the move line to set the done quantity to 3, then validate to generate a backorder for the remaining 2 units.",
+   "When the remaining cabinets are ready, process the backorder delivery."
+  ],
+  "confirm_fixed": "Verify that the sale order line still shows qty_delivered 3 and that a new backorder picking exists with state \"waiting\" for the remaining 2 cabinets.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 35983,
+  "completion": 4514,
+  "total": 40497,
+  "cached_prompt": 25600,
+  "max_call_prompt": 4641
+ },
+ "llm_calls": 10,
+ "rate_limit_waits": 8,
+ "rate_limit_wait_secs": 134.0,
+ "seconds": 149.09,
+ "seconds_excluding_waits": 15.09,
+ "llm_seconds": 13.7,
+ "llm_call_seconds": [
+  0.88,
+  0.65,
+  0.63,
+  0.55,
+  0.19,
+  1.3,
+  0.2,
+  0.87,
+  0.2,
+  0.68,
+  0.19,
+  1.17,
+  0.25,
+  0.93,
+  0.19,
+  0.91,
+  0.22,
+  2.38,
+  0.2,
+  1.11
+ ],
+ "tool_seconds": 0.84,
+ "toolbox_start_seconds": 1.26,
+ "status": "ok",
+ "finished_at": "2026-12-23T14:49:47+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict ok but cause misses keywords [['never', 'create backorder', 'no backorder']]"
+ },
+ "cost_usd": 0.00810585
+}

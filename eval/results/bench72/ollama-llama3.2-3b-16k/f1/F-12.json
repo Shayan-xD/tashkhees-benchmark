@@ -1,0 +1,141 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-12",
+ "title": "November rent accrual gayab",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T2 repeated T1 (same tool and arguments); Odoo not called again",
+  "evidence failed verification (T1: T1 was a failed tool call); asked model to correct it",
+  "T3 repeated T1 (same tool and arguments); Odoo not called again",
+  "repeat guard: 2 repeated calls; asked the model to conclude",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "model": "account.move",
+    "filters": "[['state', '=', 'posted'], ['amount', '!=', '0']]",
+    "fields": "['name', 'amount', 'date']",
+    "limit": "10",
+    "order": "date desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['state', '=', 'posted'... ['amount', '!=', '0']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'amount', 'date']\", i",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "model": "account.move",
+    "filters": "[['state', '=', 'posted'], ['amount', '!=', '0']]",
+    "fields": "['name', 'amount', 'date']",
+    "limit": "10",
+    "order": "date desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['state', '=', 'posted'... ['amount', '!=', '0']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'amount', 'date']\", i",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "order": "date desc",
+    "fields": "['name', 'amount', 'date']",
+    "filters": "[['state', '=', 'posted'], ['amount', '!=', '0']]",
+    "limit": "10",
+    "model": "account.move"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['state', '=', 'posted'... ['amount', '!=', '0']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'amount', 'date']\", i",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "limit": "10",
+    "order": "date desc",
+    "model": "account.move",
+    "filters": "[['state', '=', 'posted'], ['amount', '!=', '0']]",
+    "fields": "['name', 'amount']"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['state', '=', 'posted'... ['amount', '!=', '0']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'amount']\", input_typ",
+   "secs": 0.0,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 19630,
+  "completion": 582,
+  "total": 20212,
+  "cached_prompt": 13635,
+  "max_call_prompt": 3814
+ },
+ "llm_calls": 7,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 308.82,
+ "seconds_excluding_waits": 308.82,
+ "llm_seconds": 308.8,
+ "llm_call_seconds": [
+  18.88,
+  26.99,
+  67.06,
+  17.77,
+  71.09,
+  75.39,
+  31.62
+ ],
+ "tool_seconds": 0.01,
+ "toolbox_start_seconds": 1.17,
+ "status": "ok",
+ "finished_at": "2026-12-24T01:15:40+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

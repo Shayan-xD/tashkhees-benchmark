@@ -1,0 +1,408 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-02",
+ "title": "Lumber Inc ki invoice abhi bhi Not Paid",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "cause",
+ "cause": "No payment record exists for the invoice, so it remains not paid.",
+ "confidence": "high",
+ "suggested_fix": "Create a payment for the invoice or reconcile an existing payment.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state",
+     "date"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "move_type",
+      "=",
+      "out_invoice"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "quote": "{\"id\": 59, \"name\": \"INV/2026/00006\", \"state\": \"posted\", \"amount_total\": 86.25, \"amount_residual\": 86.25, \"payment_state\": \"not_paid\", \"date\": \"2026-11-01\"}",
+   "why": "Shows the invoice is still not paid and residual amount equals total",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T3",
+   "tool": "get_unreconciled_payments",
+   "args": {
+    "limit": 10,
+    "partner": "Lumber Inc"
+   },
+   "quote": "{\"count\": 0, \"unreconciled_payments\": []}",
+   "why": "No unreconciled payments for Lumber Inc",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "move_type",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state",
+     "date"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "quote": "{\"id\": 59, \"name\": \"INV/2026/00006\", \"move_type\": \"out_invoice\", \"state\": \"posted\", \"amount_total\": 86.25, \"amount_residual\": 86.25, \"payment_state\": \"not_paid\", \"date\": \"2026-11-01\"}",
+   "why": "Confirms invoice still not paid",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "T7 repeated T6 (same tool and arguments); Odoo not called again"
+ ],
+ "fix_steps": [
+  "Go to Accounting > Customers > Customer Payments and create a new payment for Lumber Inc for amount 86.25, selecting the invoice INV/2026/00006 to reconcile.",
+  "Confirm the payment and ensure it is posted.",
+  "Verify that the invoice payment_state changes to \"paid\" and amount_residual becomes 0."
+ ],
+ "confirm_fixed": "Open the invoice INV/2026/00006 and check that payment_state is \"paid\" and amount_residual is 0.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "move_type",
+      "=",
+      "out_invoice"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move",
+    "order": "date_invoice desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'date_invoice' on account.move; closest valid fields: date",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state",
+     "date"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "move_type",
+      "=",
+      "out_invoice"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 59, \"name\": \"INV/2026/00006\", \"state\": \"posted\", \"amount_total\": 86.25, \"amount_residual\": 86.25, \"payment_state\": \"not_paid\", \"date\": \"2026-11-01\"}]}",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "get_unreconciled_payments",
+   "args": {
+    "limit": 10,
+    "partner": "Lumber Inc"
+   },
+   "ok": true,
+   "result": "{\"count\": 0, \"unreconciled_payments\": []}",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "payment_state",
+     "move_type",
+     "date"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ],
+     [
+      "payment_state",
+      "=",
+      "paid"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "move_type",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state",
+     "date"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 59, \"name\": \"INV/2026/00006\", \"move_type\": \"out_invoice\", \"state\": \"posted\", \"amount_total\": 86.25, \"amount_residual\": 86.25, \"payment_state\": \"not_paid\", \"date\": \"2026-11-01\"}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state",
+     "date",
+     "move_type"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "move_type",
+      "=",
+      "out_payment"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "amount_total",
+     "amount_residual",
+     "payment_state",
+     "date",
+     "move_type"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ],
+     [
+      "move_type",
+      "=",
+      "out_payment"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.0,
+   "repeat_of": "T6",
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "No payment record exists for the invoice, so it remains not paid.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "{\"id\": 59, \"name\": \"INV/2026/00006\", \"state\": \"posted\", \"amount_total\": 86.25, \"amount_residual\": 86.25, \"payment_state\": \"not_paid\", \"date\": \"2026-11-01\"}",
+    "why": "Shows the invoice is still not paid and residual amount equals total"
+   },
+   {
+    "ref": "T3",
+    "quote": "{\"count\": 0, \"unreconciled_payments\": []}",
+    "why": "No unreconciled payments for Lumber Inc"
+   },
+   {
+    "ref": "T5",
+    "quote": "{\"id\": 59, \"name\": \"INV/2026/00006\", \"move_type\": \"out_invoice\", \"state\": \"posted\", \"amount_total\": 86.25, \"amount_residual\": 86.25, \"payment_state\": \"not_paid\", \"date\": \"2026-11-01\"}",
+    "why": "Confirms invoice still not paid"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Create a payment for the invoice or reconcile an existing payment.",
+  "fix_steps": [
+   "1. Go to Accounting > Customers > Customer Payments and create a new payment for Lumber Inc for amount 86.25, selecting the invoice INV/2026/00006 to reconcile.",
+   "2. Confirm the payment and ensure it is posted.",
+   "3. Verify that the invoice payment_state changes to \"paid\" and amount_residual becomes 0."
+  ],
+  "confirm_fixed": "Open the invoice INV/2026/00006 and check that payment_state is \"paid\" and amount_residual is 0.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 24991,
+  "completion": 3126,
+  "total": 28117,
+  "cached_prompt": 22528,
+  "max_call_prompt": 3558
+ },
+ "llm_calls": 8,
+ "rate_limit_waits": 1,
+ "rate_limit_wait_secs": 5.0,
+ "seconds": 12.41,
+ "seconds_excluding_waits": 7.41,
+ "llm_seconds": 6.98,
+ "llm_call_seconds": [
+  0.74,
+  0.51,
+  0.5,
+  0.89,
+  1.3,
+  0.67,
+  0.19,
+  0.77,
+  1.41
+ ],
+ "tool_seconds": 0.44,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T12:28:51+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "verdict ok but cause misses keywords [['draft', 'not posted', 'unposted']]"
+ },
+ "cost_usd": 0.0028121249999999995
+}

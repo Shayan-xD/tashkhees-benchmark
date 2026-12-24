@@ -1,0 +1,293 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-20",
+ "title": "Delivery date two months out for Azure",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": "decoy",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  0,
+  1,
+  3
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Large Cabinet\" has a sale_delay of 60 days, which adds two months to the order's expected delivery date.",
+ "confidence": "high",
+ "suggested_fix": "Reduce or remove the product's sale_delay or manually adjust the order's expected date.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "date_order",
+     "expected_date",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Azure"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order"
+   },
+   "quote": "\"expected_date\": \"2027-02-22 13:01:34\"",
+   "why": "Shows the delivery date is about two months after the order date.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "date_order",
+     "expected_date",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Azure"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order"
+   },
+   "quote": "\"date_order\": \"2026-12-24 13:01:34\"",
+   "why": "The order was placed on 2026-12-24.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "sale_delay"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Large Cabinet"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "quote": "\"sale_delay\": 60",
+   "why": "Product \"Large Cabinet\" adds a 60‑day delivery lead time.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "property_payment_term_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Azure Interior"
+     ]
+    ],
+    "limit": 5,
+    "model": "res.partner"
+   },
+   "quote": "\"property_payment_term_id\": \"End of Following Month [6]\"",
+   "why": "Confirms the partner's payment terms, which do not affect delivery date.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "fix step not verified: it names something no tool result showed: Go to \"Products > Products\" and open the product \"Large Cabinet\".",
+  "fix step not verified: it names something no tool result showed: Edit the field \"Delivery Lead Time\" (sale_delay) from 60 to the desired number of days (e.g., 0).",
+  "fix step not verified: it names something no tool result showed: Open the sale order \"S00738\" and click \"Compute Expected Date\" or manually set the \"Expected Date\" to the correct delivery date."
+ ],
+ "fix_steps": [
+  "Go to \"Products > Products\" and open the product \"Large Cabinet\".",
+  "Edit the field \"Delivery Lead Time\" (sale_delay) from 60 to the desired number of days (e.g., 0).",
+  "Save the product.",
+  "Open the sale order \"S00738\" and click \"Compute Expected Date\" or manually set the \"Expected Date\" to the correct delivery date.",
+  "Save the sale order."
+ ],
+ "confirm_fixed": "Open sale order S00738 and verify that the \"Expected Date\" is now close to the order date or the desired delivery date.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "date_order",
+     "expected_date",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Azure"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 680, \"name\": \"S00738\", \"partner_id\": \"Azure Interior [14]\", \"date_order\": \"2026-12-24 13:01:34\", \"expected_date\": \"2027-02-22 13:01:34\", \"state\": \"sale\", \"order_line\": [\"S00738 - [E-COM07] Large Cabinet (Azure Interior)\"]}, {\"id\": 261, \"name\": \"S00316\", \"partner_id\": \"Azure Interior [14]\", \"date_order\": \"2026-12-10 16:32:51\", \"e",
+   "secs": 0.16,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "sale_delay"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Large Cabinet"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\", \"sale_delay\": 60}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "property_payment_term_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Azure Interior"
+     ]
+    ],
+    "limit": 5,
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 14, \"name\": \"Azure Interior\", \"property_payment_term_id\": \"End of Following Month [6]\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Large Cabinet\" has a sale_delay of 60 days, which adds two months to the order's expected delivery date.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"expected_date\": \"2027-02-22 13:01:34\"",
+    "why": "Shows the delivery date is about two months after the order date."
+   },
+   {
+    "ref": "T1",
+    "quote": "\"date_order\": \"2026-12-24 13:01:34\"",
+    "why": "The order was placed on 2026-12-24."
+   },
+   {
+    "ref": "T2",
+    "quote": "\"sale_delay\": 60",
+    "why": "Product \"Large Cabinet\" adds a 60‑day delivery lead time."
+   },
+   {
+    "ref": "T3",
+    "quote": "\"property_payment_term_id\": \"End of Following Month [6]\"",
+    "why": "Confirms the partner's payment terms, which do not affect delivery date."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Reduce or remove the product's sale_delay or manually adjust the order's expected date.",
+  "fix_steps": [
+   "Go to \"Products > Products\" and open the product \"Large Cabinet\".",
+   "Edit the field \"Delivery Lead Time\" (sale_delay) from 60 to the desired number of days (e.g., 0).",
+   "Save the product.",
+   "Open the sale order \"S00738\" and click \"Compute Expected Date\" or manually set the \"Expected Date\" to the correct delivery date.",
+   "Save the sale order."
+  ],
+  "confirm_fixed": "Open sale order S00738 and verify that the \"Expected Date\" is now close to the order date or the desired delivery date.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 8761,
+  "completion": 663,
+  "total": 9424,
+  "cached_prompt": 5376,
+  "max_call_prompt": 3073
+ },
+ "llm_calls": 3,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 4.53,
+ "seconds_excluding_waits": 4.53,
+ "llm_seconds": 4.14,
+ "llm_call_seconds": [
+  1.2,
+  0.72,
+  0.57,
+  1.65
+ ],
+ "tool_seconds": 0.32,
+ "toolbox_start_seconds": 1.5,
+ "status": "ok",
+ "finished_at": "2026-12-24T13:01:39+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.0017119499999999998
+}

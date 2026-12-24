@@ -1,0 +1,26 @@
+{
+ "model": "llama3.2-3b-16k",
+ "name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "base_url": "http://127.0.0.1:11434/v1",
+ "temperature": 0,
+ "max_output_tokens": 2048,
+ "max_tokens_param": "max_tokens",
+ "free": true,
+ "keys": "first key of OLLAMA_API_KEY only",
+ "flags": {
+  "LENS_TOOL_ENABLED": "false",
+  "LENS_FACTS_ENABLED": "false",
+  "PENDING_CHECK_ENABLED": "false",
+  "DESIGN_V2_ENABLED": "false",
+  "AS_DESIGNED_CHECK_ENABLED": "false"
+ },
+ "llm_timeout_seconds": "900",
+ "pause_seconds": 0.0,
+ "runs": 1,
+ "seed": null,
+ "num_ctx": 16384,
+ "ollama_model": "llama3.2-3b-16k (copy with num_ctx 16384: scripts/ollama/llama3.2-3b-16k.Modelfile)",
+ "api_key": "dummy value set in this process only (Ollama needs no key)",
+ "note": "settings are the registry's (data/models.yaml): the runner default is temperature 0 and 2048 output tokens; reasoning models are registered with the provider default temperature and 8192"
+}

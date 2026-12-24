@@ -1,0 +1,20 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-03",
+ "title": "Delivery validate nahi ho rahi",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "status": "infra_error",
+ "infra_error": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-24 12:56 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+ "attempts": 1,
+ "tokens": null,
+ "seconds": null,
+ "finished_at": "2026-12-24T12:33:09+00:00"
+}

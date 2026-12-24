@@ -1,0 +1,102 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-08",
+ "title": "Freight not offered when adding costs to received goods",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "order": "date_order desc",
+    "model": "sale.order.line",
+    "filters": "[['partner_id.name', 'ilike', 'Ready Mat'], ['state', '=', 'posted']]",
+    "fields": "['name', 'partner_id.name', 'product_uom_qty']",
+    "limit": "10"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['partner_id.name', 'il...state', '=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'partner_id.name', 'p",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "model": "sale.order.line",
+    "filters": "[['name', 'ilike', 'Freight Charges'], ['state', '=', 'posted']]",
+    "fields": "['name', 'partner_id.name', 'product_uom_qty']",
+    "limit": "10",
+    "order": "date_order desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['name', 'ilike', 'Frei...state', '=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'partner_id.name', 'p",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 9944,
+  "completion": 435,
+  "total": 10379,
+  "cached_prompt": 7696,
+  "max_call_prompt": 3391
+ },
+ "llm_calls": 4,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 162.17,
+ "seconds_excluding_waits": 162.17,
+ "llm_seconds": 162.14,
+ "llm_call_seconds": [
+  27.41,
+  31.49,
+  69.98,
+  33.26
+ ],
+ "tool_seconds": 0.02,
+ "toolbox_start_seconds": 2.13,
+ "status": "ok",
+ "finished_at": "2026-12-24T00:45:08+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

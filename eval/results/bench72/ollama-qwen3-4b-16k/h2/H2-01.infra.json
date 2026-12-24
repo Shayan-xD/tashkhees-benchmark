@@ -1,0 +1,25 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-01",
+ "title": "Bill nahi ban raha",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-16k",
+ "model_name": "ollama-qwen3-4b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-23",
+ "status": "infra_error",
+ "infra_error": "LLM call failed: APITimeoutError: Request timed out.",
+ "tokens": {
+  "prompt": 0,
+  "completion": 0,
+  "total": 0,
+  "cached_prompt": 0,
+  "max_call_prompt": 0
+ },
+ "seconds": 5461.14,
+ "finished_at": "2026-12-23T19:34:29+00:00"
+}

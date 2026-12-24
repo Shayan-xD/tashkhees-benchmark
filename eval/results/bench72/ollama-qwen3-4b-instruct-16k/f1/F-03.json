@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-03",
+ "title": "Delivery validate nahi ho rahi",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if any scheduled jobs are disabled or misconfigured that might affect order validation.",
+  "Verify the user's access rights and filters for sale.order to ensure they can see and validate orders.",
+  "Search for orders with state 'confirmed' and check if any have an extra transfer line attached.",
+  "Review the server logs for errors related to order validation or transfer creation.",
+  "Confirm whether the extra transfer is a known configuration or a result of a recent update or bug."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if any scheduled jobs are disabled or misconfigured that might affect order validation.",
+   "Verify the user's access rights and filters for sale.order to ensure they can see and validate orders.",
+   "Search for orders with state 'confirmed' and check if any have an extra transfer line attached.",
+   "Review the server logs for errors related to order validation or transfer creation.",
+   "Confirm whether the extra transfer is a known configuration or a result of a recent update or bug."
+  ]
+ },
+ "tokens": {
+  "prompt": 3309,
+  "completion": 141,
+  "total": 3450,
+  "cached_prompt": 0,
+  "max_call_prompt": 3309
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 173.61,
+ "seconds_excluding_waits": 173.61,
+ "llm_seconds": 173.6,
+ "llm_call_seconds": [
+  173.6
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.16,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:11:33+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

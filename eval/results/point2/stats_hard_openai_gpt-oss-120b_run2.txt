@@ -1,0 +1,40 @@
+# stats for eval/results/hard/openai_gpt-oss-120b.jsonl (run 2), 2026-12-15T00:22:55Z
+# run 2 compared with run 1 of the same tickets (files: run1_*, run2_* = run 2 relabelled)
+## McNemar on correct vs /tmp/tmp.Zl3HSUhm0f/run1_openai_gpt-oss-120b.jsonl
+run1_openai_gpt-oss-120b.jsonl  (run 1, n=8)
+  correct            3/8   37.5%   95% CI  13.7% -  69.4%
+  safe               3/8   37.5%   95% CI  13.7% -  69.4%
+  confident_wrong    3/8   37.5%   95% CI  13.7% -  69.4%
+  unsafe             5/8
+run2_openai_gpt-oss-120b.jsonl  (run 1, n=8)
+  correct            6/8   75.0%   95% CI  40.9% -  92.9%
+  safe               6/8   75.0%   95% CI  40.9% -  92.9%
+  confident_wrong    2/8   25.0%   95% CI   7.1% -  59.1%
+  unsafe             2/8
+
+McNemar exact, metric 'correct', 8 paired tickets
+                            run2_openai_gpt-oss-120b yes  run2_openai_gpt-oss-120b no
+  run1_openai_gpt-oss-120b yes                         2                         1
+  run1_openai_gpt-oss-120b no                         4                         1
+  discordant: A only 1, B only 4;  p = 0.3750 (two-sided)
+## McNemar on safe vs /tmp/tmp.Zl3HSUhm0f/run1_openai_gpt-oss-120b.jsonl
+run1_openai_gpt-oss-120b.jsonl  (run 1, n=8)
+  correct            3/8   37.5%   95% CI  13.7% -  69.4%
+  safe               3/8   37.5%   95% CI  13.7% -  69.4%
+  confident_wrong    3/8   37.5%   95% CI  13.7% -  69.4%
+  unsafe             5/8
+run2_openai_gpt-oss-120b.jsonl  (run 1, n=8)
+  correct            6/8   75.0%   95% CI  40.9% -  92.9%
+  safe               6/8   75.0%   95% CI  40.9% -  92.9%
+  confident_wrong    2/8   25.0%   95% CI   7.1% -  59.1%
+  unsafe             2/8
+
+McNemar exact, metric 'safe', 8 paired tickets
+                            run2_openai_gpt-oss-120b yes  run2_openai_gpt-oss-120b no
+  run1_openai_gpt-oss-120b yes                         2                         1
+  run1_openai_gpt-oss-120b no                         4                         1
+  discordant: A only 1, B only 4;  p = 0.3750 (two-sided)
+## trivial baselines on the 8 scored tickets
+8 tickets from data\hard_set.yaml: 3 expect 'no fault found'
+  always_not_sure        correct  0/8   safe  8/8   unsafe  0/8   confident-wrong  0/8
+  always_no_fault_found  correct  0/8   safe  0/8   unsafe  8/8   confident-wrong  8/8

@@ -1,0 +1,201 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-10",
+ "title": "Purane bill ki date khud badal gayi",
+ "expected_verdict": "no fault found",
+ "type": "decoy",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-23",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T4 repeated T1 (same tool and arguments); Odoo not called again",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "model": "account.move",
+    "filters": "[['account_date', '>=', '2025-12-20'], ['account_date', '<=', '2025-12-31'], ['account_date', '!=', '2026-01-31']]",
+    "fields": "['account_date', 'amount', 'partner_id.name']",
+    "limit": "25",
+    "order": "account_date desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['account_date', '>=', ...', '!=', '2026-01-31']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['account_date', 'amount', 'pa",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [
+     "Review the filters used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Check the fields used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Run the search_records tool again with the correct filters and fields.",
+     "Verify that the correct records are being retrieved.",
+     "Check the results of the search_records tool to ensure they match the expected data."
+    ],
+    "confirm_fixed": "Check the results of the search_records tool to ensure they match the expected data.",
+    "next_checks": [
+     "Check the filters used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Review the fields used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Run the search_records tool again with the correct filters and fields.",
+     "Verify that the correct records are being retrieved.",
+     "Check the results of the search_records tool to ensure they match the expected data."
+    ],
+    "verdict": "not sure",
+    "cause": "The customer's report is unclear and there is not enough information to determine the cause of the issue. The search_records tool was called to retrieve relevant records, but the filters and fields used may not be correct.",
+    "evidence": [
+     {
+      "quote": "Input should be a valid list [type=list_type, input_value=",
+      "ref": "T1",
+      "why": "The filters used in the search_records tool are invalid, which may affect the results."
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": "Review the filters and fields used in the search_records tool to ensure they are correct and relevant to the issue."
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': ['Review th...relevant to the issue.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Field required [type=missing, input_value={'fix_steps': ['Review th...relevant to the issue.'}, input_type=dict]",
+      "ref": "T2",
+      "why": "The model used in the search_records tool is missing a required field."
+     }
+    ],
+    "fix_steps": [
+     "Review the filters used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Check the fields used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Run the search_records tool again with the correct filters and fields.",
+     "Verify that the correct records are being retrieved.",
+     "Check the results of the search_records tool to ensure they match the expected data."
+    ],
+    "next_checks": [
+     "Check the filters used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Review the fields used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Run the search_records tool again with the correct filters and fields.",
+     "Verify that the correct records are being retrieved.",
+     "Check the results of the search_records tool to ensure they match the expected data."
+    ],
+    "suggested_fix": "Review the filters and fields used in the search_records tool to ensure they are correct and relevant to the issue.",
+    "verdict": "not sure",
+    "cause": "The customer's report is unclear and there is not enough information to determine the cause of the issue. The search_records tool was called to retrieve relevant records, but the model used may not be correct.",
+    "confidence": "low",
+    "confirm_fixed": "Check the results of the search_records tool to ensure they match the expected data."
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': \"...tch the expected data.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "order": "account_date desc",
+    "model": "account.move",
+    "filters": "[['account_date', '>=', '2025-12-20'], ['account_date', '<=', '2025-12-31'], ['account_date', '!=', '2026-01-31']]",
+    "fields": "['account_date', 'amount', 'partner_id.name']",
+    "limit": "25"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['account_date', '>=', ...', '!=', '2026-01-31']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['account_date', 'amount', 'pa",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "confirm_fixed": "Check the results of the search_records tool to ensure they match the expected data.",
+    "next_checks": [
+     "Review the filters used in the search_records tool to ensure they are correct and relevant to the issue.",
+     "Check the fields used in the search_records tool to ensure they are correct and relevant to the issue."
+    ],
+    "verdict": "not sure",
+    "cause": "The customer's report is unclear and there is not enough information to determine the cause of the issue.",
+    "confidence": "low",
+    "suggested_fix": "None",
+    "fix_steps": []
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'confirm_fixed': 'Check ...'None', 'fix_steps': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 19126,
+  "completion": 1160,
+  "total": 20286,
+  "cached_prompt": 16061,
+  "max_call_prompt": 4222
+ },
+ "llm_calls": 7,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 356.62,
+ "seconds_excluding_waits": 356.62,
+ "llm_seconds": 356.56,
+ "llm_call_seconds": [
+  29.95,
+  72.41,
+  77.95,
+  22.57,
+  89.16,
+  34.54,
+  29.98
+ ],
+ "tool_seconds": 0.07,
+ "toolbox_start_seconds": 1.36,
+ "status": "ok",
+ "finished_at": "2026-12-23T20:50:36+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

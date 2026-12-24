@@ -1,0 +1,155 @@
+{
+  "run_id": "20261102-151308-cd573f9",
+  "fixed_at_utc": "2026-11-02T15:14:01+00:00",
+  "note": "train.csv CV only; written before test.csv is read",
+  "choices": {
+    "9 classes|logreg|text": {
+      "label_set": "9 classes",
+      "classifier": "logreg",
+      "features": "text",
+      "C": 0.1,
+      "cv_macro_f1": 0.3237114072766884,
+      "threshold": 0.19,
+      "threshold_reached": false,
+      "threshold_reason": "target wrong/answered <= 5% not reached on thresholds 0.0..0.99 (100 values) (best out-of-fold 0.375); using the highest-precision threshold 0.19 (ties -> lower), answering 8/298 train tickets"
+    },
+    "9 classes|logreg|health": {
+      "label_set": "9 classes",
+      "classifier": "logreg",
+      "features": "health",
+      "C": 0.1,
+      "cv_macro_f1": 0.24140597527305138,
+      "threshold": 0.41,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.41, answering 57/298 train tickets"
+    },
+    "9 classes|logreg|text+health": {
+      "label_set": "9 classes",
+      "classifier": "logreg",
+      "features": "text+health",
+      "C": 0.03,
+      "cv_macro_f1": 0.21705758264320543,
+      "threshold": 0.29,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.013 at 0.29, answering 76/298 train tickets"
+    },
+    "9 classes|svm_calibrated|text": {
+      "label_set": "9 classes",
+      "classifier": "svm_calibrated",
+      "features": "text",
+      "C": 1,
+      "cv_macro_f1": 0.3141023257498043,
+      "threshold": 0.9,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.9, answering 1/298 train tickets"
+    },
+    "9 classes|svm_calibrated|health": {
+      "label_set": "9 classes",
+      "classifier": "svm_calibrated",
+      "features": "health",
+      "C": 0.01,
+      "cv_macro_f1": 0.2158964368871021,
+      "threshold": 0.37,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.37, answering 75/298 train tickets"
+    },
+    "9 classes|svm_calibrated|text+health": {
+      "label_set": "9 classes",
+      "classifier": "svm_calibrated",
+      "features": "text+health",
+      "C": 0.01,
+      "cv_macro_f1": 0.2090855455803764,
+      "threshold": 0.44,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.025 at 0.44, answering 79/298 train tickets"
+    },
+    "5 merged|logreg|text": {
+      "label_set": "5 merged",
+      "classifier": "logreg",
+      "features": "text",
+      "C": 0.03,
+      "cv_macro_f1": 0.4491457747261884,
+      "threshold": 0.3,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.3, answering 2/298 train tickets"
+    },
+    "5 merged|logreg|health": {
+      "label_set": "5 merged",
+      "classifier": "logreg",
+      "features": "health",
+      "C": 0.03,
+      "cv_macro_f1": 0.3327010168332906,
+      "threshold": 0.54,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.54, answering 57/298 train tickets"
+    },
+    "5 merged|logreg|text+health": {
+      "label_set": "5 merged",
+      "classifier": "logreg",
+      "features": "text+health",
+      "C": 10,
+      "cv_macro_f1": 0.3724049747376603,
+      "threshold": 0.96,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.034 at 0.96, answering 59/298 train tickets"
+    },
+    "5 merged|svm_calibrated|text": {
+      "label_set": "5 merged",
+      "classifier": "svm_calibrated",
+      "features": "text",
+      "C": 3,
+      "cv_macro_f1": 0.43168688226817464,
+      "threshold": 0.95,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.95, answering 2/298 train tickets"
+    },
+    "5 merged|svm_calibrated|health": {
+      "label_set": "5 merged",
+      "classifier": "svm_calibrated",
+      "features": "health",
+      "C": 0.01,
+      "cv_macro_f1": 0.27905255074675306,
+      "threshold": 0.83,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.83, answering 57/298 train tickets"
+    },
+    "5 merged|svm_calibrated|text+health": {
+      "label_set": "5 merged",
+      "classifier": "svm_calibrated",
+      "features": "text+health",
+      "C": 3,
+      "cv_macro_f1": 0.37697352443311394,
+      "threshold": 0.91,
+      "threshold_reached": true,
+      "threshold_reason": "lowest threshold on thresholds 0.0..0.99 (100 values) with out-of-fold wrong/answered <= 5%: 0.000 at 0.91, answering 18/298 train tickets"
+    }
+  },
+  "merge": {
+    "access_rights": "access",
+    "tax_config": "configuration",
+    "product_config": "configuration",
+    "settings": "configuration",
+    "email": "configuration",
+    "scheduled_job": "scheduled_work",
+    "payment_reconciliation": "data",
+    "no_fault": "no_fault_or_unclear",
+    "too_vague": "no_fault_or_unclear"
+  },
+  "features": [
+    "disabled_jobs",
+    "overdue_jobs",
+    "log_errors_since",
+    "rules_changed",
+    "access_rights_changed",
+    "users_changed",
+    "archived_internal_users",
+    "archived_products",
+    "unsellable_products",
+    "draft_payments",
+    "unreconciled_payments",
+    "taxes_changed",
+    "company_changed",
+    "partners_changed",
+    "default_filters"
+  ]
+}

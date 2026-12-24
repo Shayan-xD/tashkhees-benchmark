@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-08",
+ "title": "Delivery waiting jabke stock hai",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the 'Large Desk' product has any stock records with a 'Waiting' delivery state.",
+  "Verify if the reordering rule for 'Large Desk' is still active or has been archived.",
+  "Check the user 'demo' access rules to see if they can view stock records with delivery status.",
+  "Search for any scheduled jobs related to stock or delivery updates.",
+  "Review the server logs for any errors or warnings around delivery or stock updates."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the 'Large Desk' product has any stock records with a 'Waiting' delivery state.",
+   "Verify if the reordering rule for 'Large Desk' is still active or has been archived.",
+   "Check the user 'demo' access rules to see if they can view stock records with delivery status.",
+   "Search for any scheduled jobs related to stock or delivery updates.",
+   "Review the server logs for any errors or warnings around delivery or stock updates."
+  ]
+ },
+ "tokens": {
+  "prompt": 3295,
+  "completion": 139,
+  "total": 3434,
+  "cached_prompt": 0,
+  "max_call_prompt": 3295
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 173.44,
+ "seconds_excluding_waits": 173.44,
+ "llm_seconds": 173.44,
+ "llm_call_seconds": [
+  173.44
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.28,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:21:01+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

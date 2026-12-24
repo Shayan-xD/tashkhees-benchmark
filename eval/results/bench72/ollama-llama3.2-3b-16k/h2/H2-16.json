@@ -1,0 +1,133 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-16",
+ "title": "Maal galat address pe ja raha hai",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-23",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T2 repeated T1 (same tool and arguments); Odoo not called again",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "order": "name asc",
+    "model": "product.product",
+    "filters": "[['name', 'ilike', 'Jackson Group'], ['state', '!=', 'draft']]",
+    "fields": "['name', 'product_uom_id', 'uom_id']",
+    "limit": "10"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['name', 'ilike', 'Jack...state', '!=', 'draft']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'product_uom_id', 'uo",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "order": "name asc",
+    "model": "product.product",
+    "filters": "[['name', 'ilike', 'Jackson Group'], ['state', '!=', 'draft']]",
+    "fields": "['name', 'product_uom_id', 'uom_id']",
+    "limit": "10"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['name', 'ilike', 'Jack...state', '!=', 'draft']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'product_uom_id', 'uo",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters parameter in the search_records tool, and try to use a valid list of filters.",
+     "Verify that the product name 'Jackson Group' is correctly spelled and exists in the database.",
+     "Check the state filter to ensure it is set to '!= draft' as expected."
+    ],
+    "verdict": "not sure",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool search_records returned an error message indicating that the input for the filters parameter is invalid."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'confidence': 'low', 'su...arameter is invalid.'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 12000,
+  "completion": 558,
+  "total": 12558,
+  "cached_prompt": 9530,
+  "max_call_prompt": 3400
+ },
+ "llm_calls": 5,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 191.35,
+ "seconds_excluding_waits": 191.35,
+ "llm_seconds": 191.33,
+ "llm_call_seconds": [
+  22.32,
+  33.93,
+  73.45,
+  32.15,
+  29.48
+ ],
+ "tool_seconds": 0.02,
+ "toolbox_start_seconds": 1.81,
+ "status": "ok",
+ "finished_at": "2026-12-23T23:00:45+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

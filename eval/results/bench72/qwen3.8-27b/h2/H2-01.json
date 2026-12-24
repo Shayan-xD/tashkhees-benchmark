@@ -1,0 +1,701 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-01",
+ "title": "Bill nahi ban raha",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen/qwen3.8-27b",
+ "model_name": "qwen3.8-27b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "verdict": "cause",
+ "cause": "PO P00171 is in confirmed state with a valid purchaseable line ([E-COM07] Large Cabinet, purchase_ok=true, purchase_method=receive, no existing account move lines referencing it). The ticket notes that pressing 'Create Bill' immediately returns 'there is no invoiceable line' - which in Odoo 17 happens when no purchase order line has been received against a 'receive' purchase-method product (i.e. the stock is not yet 'to invoice'). However, I could not directly verify the receipt/invoiceable state from read-only data (the relevant fields are computed). Most likely the user is clicking Create Bill before the goods are recorded as received (incoming stock was never received), so no line is invoiceable yet.",
+ "confidence": "medium",
+ "suggested_fix": "Open the Purchase Orders list, click P00171, open the 'Receipt' (or 'Operations') tile and confirm the receipt for the 5x Large Cabinet, then return to the PO and press 'Create Bill'.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "state",
+     "date_order",
+     "create_date",
+     "user_id",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "wood corner"
+     ]
+    ],
+    "limit": 10,
+    "model": "purchase.order",
+    "order": "date_order desc"
+   },
+   "quote": "\"name\": \"P00171\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\"",
+   "why": "PO is confirmed (state=purchase) as the ticket claims.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "order_id",
+     "product_id",
+     "product_qty",
+     "price_subtotal",
+     "state"
+    ],
+    "filters": [
+     [
+      "order_id",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 25,
+    "model": "purchase.order.line"
+   },
+   "quote": "\"name\": \"[E-COM07] Large Cabinet\", \"order_id\": \"P00171 [171]\", \"product_qty\": 5.0, \"state\": \"purchase\"",
+   "why": "The PO has a line and is in purchase state, so the failure is not 'empty PO'.",
+   "match": "fields of one object"
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "purchase_ok",
+     "service_to_purchase",
+     "purchase_method"
+    ],
+    "filters": [
+     [
+      "name",
+      "=ilike",
+      "Large Cabinet"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 10,
+    "model": "product.template"
+   },
+   "quote": "\"name\": \"Large Cabinet\", \"type\": \"product\", \"purchase_ok\": true, \"service_to_purchase\": false, \"purchase_method\": \"receive\"",
+   "why": "Product is a storable, purchaseable product with purchase_method='receive'. In that case a PO line is only invoiceable after a Goods Operation has recorded the quantity against it - matching the 'no invoiceable line' error if nothing has been received.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "journal_id",
+     "state",
+     "partner_id",
+     "purchase_id"
+    ],
+    "filters": [
+     [
+      "ref",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "quote": "\"total\": 0, \"returned\": 0, \"records\": []",
+   "why": "No account.move exists referencing P00171, so no bill has been generated yet.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "LLM 400 (tool_use_failed), attempt 1: '<tool_call>\\n<function=search_records>\\n<parameter=fields>\\n[\"id\", \"purchase_line_id\", \"product_id\", \"ref\", \"move_type\"]\\n</parameter>\\n<parameter=filters>\\n[[\"purchase_line_id.product_id\", \"=\", 17.0]]\\n</pa'",
+  "LLM 400 (tool_use_failed), attempt 2: '<tool_call>\\n<function=search_records>\\n<parameter=fields>\\n[\"id\", \"name\", \"order_id\", \"product_id\", \"product_qty\", \"price_subtotal\", \"state\"]\\n</parameter>\\n<parameter=filters>\\n[[\"order_id.id\", \"=\", 171.0'",
+  "fix step not verified: it names something no tool result showed: Click the \"Receipt\" tile on the PO to open the incoming stock / picking screen for the 5x \"[E-COM07] Large Cabinet\".",
+  "fix step not verified: it names something no tool result showed: Press \"Validate\" (or \"Post\") on the receipt so Odoo records the received quantity against purchase.order.line id 182.",
+  "fix step not verified: it names something no tool result showed: Return to PO \"P00171\" - the \"Create Bill\" button should now be enabled (or click it if already enabled).",
+  "fix step not verified: it names something no tool result showed: On the generated vendor bill, review the line, enter a vendor bill number if needed, and click \"Confirm\" (or \"Create & Confirm\")."
+ ],
+ "fix_steps": [
+  "Navigate to Purchase Orders and open PO \"P00171\" for partner \"Wood Corner\".",
+  "Click the \"Receipt\" tile on the PO to open the incoming stock / picking screen for the 5x \"[E-COM07] Large Cabinet\".",
+  "Press \"Validate\" (or \"Post\") on the receipt so Odoo records the received quantity against purchase.order.line id 182.",
+  "Return to PO \"P00171\" - the \"Create Bill\" button should now be enabled (or click it if already enabled).",
+  "On the generated vendor bill, review the line, enter a vendor bill number if needed, and click \"Confirm\" (or \"Create & Confirm\")."
+ ],
+ "confirm_fixed": "After receiving, PO P00171 should have its 'Create Bill' button become enabled (or stop showing 'no invoiceable line'), and a new vendor bill referencing P00171 with line \"[E-COM07] Large Cabinet\" qty 5 sub-total 3750 should be created and confirmable without error.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "state",
+     "date_order",
+     "create_date",
+     "user_id",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "wood corner"
+     ]
+    ],
+    "limit": 10,
+    "model": "purchase.order",
+    "order": "date_order desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order\", \"total\": 7, \"returned\": 7, \"records\": [{\"id\": 171, \"name\": \"P00171\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\", \"date_order\": \"2026-12-24 12:33:13\", \"create_date\": \"2026-12-24 12:33:13\", \"user_id\": \"Mitchell Admin [2]\", \"company_id\": \"YourCompany [1]\"}, {\"id\": 13, \"name\": \"P00013\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\", \"date_order\": \"2026-11-0",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_id",
+     "product_qty",
+     "price_unit",
+     "state",
+     "purchase_id",
+     "invoice_lines"
+    ],
+    "filters": [
+     [
+      "purchase_id",
+      "=",
+      171
+     ]
+    ],
+    "limit": 25,
+    "model": "purchase.order.line"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'purchase_id' on purchase.order.line; closest valid fields: id",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "journal_id",
+     "state",
+     "ref",
+     "partner_id",
+     "invoice_id",
+     "purchase_id"
+    ],
+    "filters": [
+     [
+      "purchase_id",
+      "=",
+      171
+     ]
+    ],
+    "model": "account.move.line"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'purchase_id' on account.move.line; closest valid fields: purchase_line_id, id, purchase_order_id",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_id",
+     "product_qty",
+     "price_unit",
+     "state"
+    ],
+    "filters": [
+     [
+      "name",
+      "in",
+      [
+       171
+      ]
+     ]
+    ],
+    "limit": 25,
+    "model": "purchase.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order.line\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "order_id",
+     "product_id",
+     "product_qty",
+     "price_subtotal",
+     "state"
+    ],
+    "filters": [
+     [
+      "order_id",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 25,
+    "model": "purchase.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order.line\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 182, \"name\": \"[E-COM07] Large Cabinet\", \"order_id\": \"P00171 [171]\", \"product_id\": \"[E-COM07] Large Cabinet [17]\", \"product_qty\": 5.0, \"price_subtotal\": 3750.0, \"state\": \"purchase\"}]}",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "is_storable",
+     "is_purchase",
+     "type",
+     "seller_ids",
+     "categ_id",
+     "product_variant"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "[E-COM07] Large Cabinet"
+     ]
+    ],
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"is_storable\", \"is_purchase\", \"product_variant\"], \"did_you_mean\": {\"is_purchase\": [\"purchase_ok\", \"service_to_purchase\", \"list_price\", \"description_purchase\", \"purchase_method\"], \"product_variant\": [\"product_variant_id\", \"is_product_variant\", \"product_variant_ids\", \"product_variant_count\", \"product_tooltip\"]",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "purchase_ok",
+     "service_to_purchase",
+     "purchase_method"
+    ],
+    "filters": [
+     [
+      "name",
+      "=ilike",
+      "Large Cabinet"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 10,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Large Cabinet\", \"type\": \"product\", \"purchase_ok\": true, \"service_to_purchase\": false, \"purchase_method\": \"receive\"}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "journal_id",
+     "state",
+     "partner_id",
+     "purchase_id",
+     "state",
+     "move_type"
+    ],
+    "filters": [
+     [
+      "ref",
+      "=",
+      "P00171"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "journal_id",
+     "state",
+     "partner_id",
+     "purchase_id"
+    ],
+    "filters": [
+     [
+      "ref",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "journal_id",
+     "state",
+     "partner_id",
+     "purchase_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T11",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "state",
+     "partner_id",
+     "purchase_id",
+     "reference"
+    ],
+    "filters": [
+     [
+      "reference",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'reference' on account.move; closest valid fields: payment_reference, ref",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T12",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "partner_id",
+     "payment_reference",
+     "move_type",
+     "state"
+    ],
+    "filters": [
+     [
+      "payment_reference",
+      "ilike",
+      "P00171"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T13",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "invoice",
+     "purchase",
+     "product_id",
+     "ref",
+     "state"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "[E-COM07] Large Cabinet"
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "limit": 25,
+    "model": "account.move.line"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'state' on account.move.line; closest valid fields: date, parent_state, statement_id, statement_line_id",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T14",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "invoice",
+     "purchase",
+     "product_id",
+     "ref",
+     "parent_state",
+     "move_type"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "[E-COM07] Large Cabinet"
+     ]
+    ],
+    "limit": 25,
+    "model": "account.move.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"invoice\", \"purchase\"], \"did_you_mean\": {\"invoice\": [\"invoice_date\"], \"purchase\": [\"purchase_line_id\", \"purchase_order_id\"]}}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T15",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_id",
+     "ref",
+     "state",
+     "name"
+    ],
+    "filters": [
+     [
+      "name",
+      "like",
+      "P00171"
+     ]
+    ],
+    "limit": 25,
+    "model": "purchase.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order.line\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"ref\"]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "PO P00171 is in confirmed state with a valid purchaseable line ([E-COM07] Large Cabinet, purchase_ok=true, purchase_method=receive, no existing account move lines referencing it). The ticket notes that pressing 'Create Bill' immediately returns 'there is no invoiceable line' - which in Odoo 17 happens when no purchase order line has been received against a 'receive' purchase-method product (i.e. the stock is not yet 'to invoice'). However, I could not directly verify the receipt/invoiceable state from read-only data (the relevant fields are computed). Most likely the user is clicking Create Bill before the goods are recorded as received (incoming stock was never received), so no line is invoiceable yet.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"name\": \"P00171\", \"partner_id\": \"Wood Corner [9]\", \"state\": \"purchase\"",
+    "why": "PO is confirmed (state=purchase) as the ticket claims."
+   },
+   {
+    "ref": "T5",
+    "quote": "\"name\": \"[E-COM07] Large Cabinet\", \"order_id\": \"P00171 [171]\", \"product_qty\": 5.0, \"state\": \"purchase\"",
+    "why": "The PO has a line and is in purchase state, so the failure is not 'empty PO'."
+   },
+   {
+    "ref": "T7",
+    "quote": "\"name\": \"Large Cabinet\", \"type\": \"product\", \"purchase_ok\": true, \"service_to_purchase\": false, \"purchase_method\": \"receive\"",
+    "why": "Product is a storable, purchaseable product with purchase_method='receive'. In that case a PO line is only invoiceable after a Goods Operation has recorded the quantity against it - matching the 'no invoiceable line' error if nothing has been received."
+   },
+   {
+    "ref": "T9",
+    "quote": "\"total\": 0, \"returned\": 0, \"records\": []",
+    "why": "No account.move exists referencing P00171, so no bill has been generated yet."
+   }
+  ],
+  "confidence": "medium",
+  "suggested_fix": "Open the Purchase Orders list, click P00171, open the 'Receipt' (or 'Operations') tile and confirm the receipt for the 5x Large Cabinet, then return to the PO and press 'Create Bill'.",
+  "fix_steps": [
+   "Navigate to Purchase Orders and open PO \"P00171\" for partner \"Wood Corner\".",
+   "Click the \"Receipt\" tile on the PO to open the incoming stock / picking screen for the 5x \"[E-COM07] Large Cabinet\".",
+   "Press \"Validate\" (or \"Post\") on the receipt so Odoo records the received quantity against purchase.order.line id 182.",
+   "Return to PO \"P00171\" - the \"Create Bill\" button should now be enabled (or click it if already enabled).",
+   "On the generated vendor bill, review the line, enter a vendor bill number if needed, and click \"Confirm\" (or \"Create & Confirm\")."
+  ],
+  "confirm_fixed": "After receiving, PO P00171 should have its 'Create Bill' button become enabled (or stop showing 'no invoiceable line'), and a new vendor bill referencing P00171 with line \"[E-COM07] Large Cabinet\" qty 5 sub-total 3750 should be created and confirmable without error.",
+  "next_checks": [
+   "Verify in the UI that a 'Receipt' tile exists on PO P00171 and has not yet been validated (quantity to receive > 0).",
+   "Check incoming stock (Inventory > Operations > Receipts) for a picking linked to P00171 that is still in 'draft' or waiting state.",
+   "Confirm user permissions: the reporting user should have 'Can Sock In' and 'Create/Confirm Vendor Bill' rights on purchase.order.line and account.move.",
+   "If the receipt is already validated and 'Create Bill' still shows 'no invoiceable line', check that the user_id on the PO matches the logged-in user's allowed company and there is no company-specific price list/pricing issue hiding the received quantity.",
+   "As an alternative, enable 'Storable, Delivered at the End' for [E-COM07] Large Cabinet if the business wants to bill on purchase rather than on receipt (requires accounting policy change)."
+  ]
+ },
+ "tokens": {
+  "prompt": 68677,
+  "completion": 2554,
+  "total": 71231,
+  "cached_prompt": 30720,
+  "max_call_prompt": 6625
+ },
+ "llm_calls": 13,
+ "rate_limit_waits": 13,
+ "rate_limit_wait_secs": 324.3,
+ "seconds": 349.23,
+ "seconds_excluding_waits": 24.96,
+ "llm_seconds": 23.98,
+ "llm_call_seconds": [
+  1.4,
+  0.87,
+  0.25,
+  1.43,
+  0.29,
+  0.73,
+  1.12,
+  0.27,
+  0.98,
+  0.29,
+  2.36,
+  0.25,
+  1.62,
+  0.25,
+  1.86,
+  0.22,
+  1.31,
+  0.21,
+  1.1,
+  0.21,
+  0.96,
+  0.21,
+  0.7,
+  0.78,
+  0.2,
+  0.96,
+  0.23,
+  2.92
+ ],
+ "tool_seconds": 0.95,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T12:39:03+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.06515760000000001
+}

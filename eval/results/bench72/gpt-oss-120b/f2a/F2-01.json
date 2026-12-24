@@ -1,0 +1,179 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-01",
+ "title": "Office Lamp disappeared from the product list",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-23",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Office Lamp\" is archived (active = false), so it does not appear in product selection fields.",
+ "confidence": "high",
+ "suggested_fix": "Reactivate the product.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "active",
+     "sale_ok",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 5,
+    "model": "product.template"
+   },
+   "quote": "\"active\": false",
+   "why": "Shows the product is inactive, which hides it from the product list.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "fix step not verified: it names something no tool result showed: Enable the filter \"Include Archived\" to show inactive products."
+ ],
+ "fix_steps": [
+  "Navigate to **Sales > Products > Products**.",
+  "Enable the filter \"Include Archived\" to show inactive products.",
+  "Open the product record named \"Office Lamp\".",
+  "Check the \"Active\" checkbox (set it to true) and save the record."
+ ],
+ "confirm_fixed": "Search for \"Office Lamp\" in the product field; it should now appear in the dropdown.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "active",
+     "sale_ok",
+     "company_id",
+     "website_published"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"website_published\"], \"did_you_mean\": {\"website_published\": [\"write_uid\"]}}",
+   "secs": 0.16,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "active",
+     "sale_ok",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false, \"sale_ok\": true, \"company_id\": \"none\"}]}",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Office Lamp\" is archived (active = false), so it does not appear in product selection fields.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "\"active\": false",
+    "why": "Shows the product is inactive, which hides it from the product list."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Reactivate the product.",
+  "fix_steps": [
+   "Navigate to **Sales > Products > Products**.",
+   "Enable the filter \"Include Archived\" to show inactive products.",
+   "Open the product record named \"Office Lamp\".",
+   "Check the \"Active\" checkbox (set it to true) and save the record."
+  ],
+  "confirm_fixed": "Search for \"Office Lamp\" in the product field; it should now appear in the dropdown.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 5523,
+  "completion": 309,
+  "total": 5832,
+  "cached_prompt": 5120,
+  "max_call_prompt": 2816
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 2,
+ "rate_limit_wait_secs": 5.0,
+ "seconds": 7.99,
+ "seconds_excluding_waits": 2.99,
+ "llm_seconds": 2.68,
+ "llm_call_seconds": [
+  0.93,
+  0.17,
+  0.37,
+  0.17,
+  1.04
+ ],
+ "tool_seconds": 0.22,
+ "toolbox_start_seconds": 1.3,
+ "status": "ok",
+ "finished_at": "2026-12-23T14:34:24+00:00",
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.00101385
+}

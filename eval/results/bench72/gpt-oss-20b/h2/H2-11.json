@@ -1,0 +1,439 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-11",
+ "title": "Purani BoM aa rahi hai",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "cause",
+ "cause": "The new BOM has a higher sequence number, so Odoo still selects the older BOM for manufacturing orders.",
+ "confidence": "high",
+ "suggested_fix": "Adjust the sequence of the new BOM to be lower than the old one or delete the old BOM.",
+ "evidence": [
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_tmpl_id",
+     "active",
+     "sequence",
+     "type"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.bom"
+   },
+   "quote": "{\"id\": 33, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 10, \"type\": \"normal\"}",
+   "why": "Shows new BOM sequence 10",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_tmpl_id",
+     "active",
+     "sequence",
+     "type"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.bom"
+   },
+   "quote": "{\"id\": 2, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 1, \"type\": \"normal\"}",
+   "why": "Shows old BOM sequence 1",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_id",
+     "bom_id",
+     "state",
+     "date_deadline"
+    ],
+    "limit": 10,
+    "model": "mrp.production",
+    "order": "date_deadline desc"
+   },
+   "quote": "{\"id\": 90, \"name\": \"WH/MO/00089\", \"product_id\": \"[FURN_9666] Table [41]\", \"bom_id\": \"[FURN_9666] Table [2]\", \"state\": \"draft\"}",
+   "why": "Manufacturing order uses BOM id 2",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [
+  "Open the new BOM record (ID 33) in the Bill of Materials list.",
+  "Set its \"Sequence\" field to a value lower than 1 (e.g., 0).",
+  "Save the record.",
+  "Verify that the BOM is still active.",
+  "Reopen an existing manufacturing order for the Table and confirm that its BOM now references the new BOM (ID 33)."
+ ],
+ "confirm_fixed": "After changing the sequence, open a manufacturing order for the Table and check that the BOM ID displayed matches the new BOM (ID 33).",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active",
+     "product_tmpl_id.name",
+     "bom_type",
+     "sequence"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id.name",
+      "ilike",
+      "Table"
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.bom"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.bom\", \"total\": 4, \"returned\": 4, \"records\": [{\"id\": 33, \"active\": true, \"sequence\": 10}, {\"id\": 6, \"active\": true, \"sequence\": 2}, {\"id\": 3, \"active\": true, \"sequence\": 1}, {\"id\": 2, \"active\": true, \"sequence\": 1}], \"ignored_fields\": [\"name\", \"product_tmpl_id.name\", \"bom_type\"], \"did_you_mean\": {\"name\": [\"display_name\"], \"product_tmpl_id.name\": [\"product_tmpl_id\", \"id\", \"product_uom",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active",
+     "product_tmpl_id",
+     "bom_type",
+     "sequence"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      33
+     ]
+    ],
+    "limit": 1,
+    "model": "mrp.bom"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.bom\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 33, \"active\": true, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"sequence\": 10}], \"ignored_fields\": [\"name\", \"bom_type\"], \"did_you_mean\": {\"name\": [\"display_name\"], \"bom_type\": [\"type\"]}}",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_tmpl_id",
+     "active",
+     "sequence"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.bom"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.bom\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 33, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 10}, {\"id\": 2, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 1}]}",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_tmpl_id",
+     "active",
+     "sequence",
+     "type"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.bom"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.bom\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 33, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 10, \"type\": \"normal\"}, {\"id\": 2, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 1, \"type\": \"normal\"}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_id",
+     "bom_id",
+     "product_qty",
+     "state"
+    ],
+    "filters": [
+     [
+      "product_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.production",
+    "order": "date_planned desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'date_planned' on mrp.production; closest valid fields: is_planned, date_finished, date_deadline",
+   "secs": 0.04,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_id",
+     "bom_id",
+     "state",
+     "date_deadline",
+     "date_finished"
+    ],
+    "filters": [
+     [
+      "product_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 10,
+    "model": "mrp.production",
+    "order": "date_deadline desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.production\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_id",
+     "bom_id",
+     "state",
+     "date_deadline"
+    ],
+    "limit": 10,
+    "model": "mrp.production",
+    "order": "date_deadline desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.production\", \"total\": 9, \"returned\": 9, \"records\": [{\"id\": 90, \"name\": \"WH/MO/00089\", \"product_id\": \"[FURN_9666] Table [41]\", \"bom_id\": \"[FURN_9666] Table [2]\", \"state\": \"draft\", \"date_deadline\": null}, {\"id\": 2, \"name\": \"WH/MO/00002\", \"product_id\": \"[FURN_9666] Table [41]\", \"bom_id\": \"[FURN_9666] Table [2]\", \"state\": \"draft\", \"date_deadline\": null}, {\"id\": 1, \"name\": \"WH/MO/00001\",",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "product_tmpl_id",
+     "active",
+     "sequence",
+     "type"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      2
+     ]
+    ],
+    "limit": 1,
+    "model": "mrp.bom"
+   },
+   "ok": true,
+   "result": "{\"model\": \"mrp.bom\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 2, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 1, \"type\": \"normal\"}], \"ignored_fields\": [\"name\"], \"did_you_mean\": {\"name\": [\"display_name\"]}}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "default_code",
+     "type",
+     "categ_id"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 1,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 31, \"name\": \"Table\", \"default_code\": \"FURN_9666\", \"type\": \"product\", \"categ_id\": \"All / Saleable / Office Furniture [8]\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The new BOM has a higher sequence number, so Odoo still selects the older BOM for manufacturing orders.",
+  "evidence": [
+   {
+    "ref": "T4",
+    "quote": "{\"id\": 33, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 10, \"type\": \"normal\"}",
+    "why": "Shows new BOM sequence 10"
+   },
+   {
+    "ref": "T4",
+    "quote": "{\"id\": 2, \"product_tmpl_id\": \"[FURN_9666] Table [31]\", \"active\": true, \"sequence\": 1, \"type\": \"normal\"}",
+    "why": "Shows old BOM sequence 1"
+   },
+   {
+    "ref": "T7",
+    "quote": "{\"id\": 90, \"name\": \"WH/MO/00089\", \"product_id\": \"[FURN_9666] Table [41]\", \"bom_id\": \"[FURN_9666] Table [2]\", \"state\": \"draft\"}",
+    "why": "Manufacturing order uses BOM id 2"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Adjust the sequence of the new BOM to be lower than the old one or delete the old BOM.",
+  "fix_steps": [
+   "Open the new BOM record (ID 33) in the Bill of Materials list.",
+   "Set its \"Sequence\" field to a value lower than 1 (e.g., 0).",
+   "Save the record.",
+   "Verify that the BOM is still active.",
+   "Reopen an existing manufacturing order for the Table and confirm that its BOM now references the new BOM (ID 33)."
+  ],
+  "confirm_fixed": "After changing the sequence, open a manufacturing order for the Table and check that the BOM ID displayed matches the new BOM (ID 33).",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 36307,
+  "completion": 3702,
+  "total": 40009,
+  "cached_prompt": 20992,
+  "max_call_prompt": 4608
+ },
+ "llm_calls": 10,
+ "rate_limit_waits": 12,
+ "rate_limit_wait_secs": 105.0,
+ "seconds": 117.51,
+ "seconds_excluding_waits": 12.51,
+ "llm_seconds": 11.73,
+ "llm_call_seconds": [
+  1.02,
+  0.96,
+  0.24,
+  1.09,
+  0.19,
+  0.83,
+  0.21,
+  0.25,
+  0.9,
+  0.2,
+  0.9,
+  0.19,
+  0.83,
+  0.19,
+  0.28,
+  0.75,
+  0.2,
+  0.22,
+  0.66,
+  0.18,
+  0.19,
+  1.25
+ ],
+ "tool_seconds": 0.78,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T12:16:09+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.0038336250000000002
+}

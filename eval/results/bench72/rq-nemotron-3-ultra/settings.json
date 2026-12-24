@@ -1,0 +1,23 @@
+{
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "name": "rq-nemotron-3-ultra",
+ "provider": "requesty",
+ "base_url": "https://router.requesty.ai/v1",
+ "temperature": null,
+ "max_output_tokens": 8192,
+ "max_tokens_param": "max_tokens",
+ "free": true,
+ "keys": "first key of Requestify_KEY1 only",
+ "flags": {
+  "LENS_TOOL_ENABLED": "false",
+  "LENS_FACTS_ENABLED": "false",
+  "PENDING_CHECK_ENABLED": "false",
+  "DESIGN_V2_ENABLED": "false",
+  "AS_DESIGNED_CHECK_ENABLED": "false"
+ },
+ "llm_timeout_seconds": "120",
+ "pause_seconds": 5.0,
+ "runs": 1,
+ "seed": null,
+ "note": "settings are the registry's (data/models.yaml): the runner default is temperature 0 and 2048 output tokens; reasoning models are registered with the provider default temperature and 8192"
+}

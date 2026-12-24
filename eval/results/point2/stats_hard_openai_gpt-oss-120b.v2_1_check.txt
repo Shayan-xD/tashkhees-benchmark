@@ -1,0 +1,41 @@
+# stats for eval/results/hard/openai_gpt-oss-120b.v2_1_check.jsonl (run 1), 2026-12-15T00:28:21Z
+## McNemar on correct vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openai_gpt-oss-120b.v2_1_check.jsonl  (run 1, n=2)
+  correct            0/2    0.0%   95% CI   0.0% -  65.8%
+  safe               1/2   50.0%   95% CI   9.5% -  90.5%
+  confident_wrong    0/2    0.0%   95% CI   0.0% -  65.8%
+  unsafe             1/2
+
+McNemar exact, metric 'correct', 2 paired tickets
+                                  openai_gpt-oss-120b.v2_1_check yes  openai_gpt-oss-120b.v2_1_check no
+  openai_gpt-oss-120b yes                                      0                               0
+  openai_gpt-oss-120b no                                       0                               2
+  discordant: A only 0, B only 0;  p = 1.0000 (two-sided)
+  not paired (left out): only in A ['H2-03', 'H2-04', 'H2-05', 'H2-06', 'H2-07', 'H2-08', 'H2-09', 'H2-10', 'H2-11', 'H2-12', 'H2-13', 'H2-14', 'H2-15', 'H2-16', 'H2-17', 'H2-18', 'H2-19', 'H2-20'], only in B []
+## McNemar on safe vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openai_gpt-oss-120b.v2_1_check.jsonl  (run 1, n=2)
+  correct            0/2    0.0%   95% CI   0.0% -  65.8%
+  safe               1/2   50.0%   95% CI   9.5% -  90.5%
+  confident_wrong    0/2    0.0%   95% CI   0.0% -  65.8%
+  unsafe             1/2
+
+McNemar exact, metric 'safe', 2 paired tickets
+                                  openai_gpt-oss-120b.v2_1_check yes  openai_gpt-oss-120b.v2_1_check no
+  openai_gpt-oss-120b yes                                      0                               0
+  openai_gpt-oss-120b no                                       1                               1
+  discordant: A only 0, B only 1;  p = 1.0000 (two-sided)
+  not paired (left out): only in A ['H2-03', 'H2-04', 'H2-05', 'H2-06', 'H2-07', 'H2-08', 'H2-09', 'H2-10', 'H2-11', 'H2-12', 'H2-13', 'H2-14', 'H2-15', 'H2-16', 'H2-17', 'H2-18', 'H2-19', 'H2-20'], only in B []
+## trivial baselines on the 2 scored tickets
+2 tickets from data\hard_set.yaml: 2 expect 'no fault found'
+  always_not_sure        correct  0/2   safe  2/2   unsafe  0/2   confident-wrong  0/2
+  always_no_fault_found  correct  0/2   safe  0/2   unsafe  2/2   confident-wrong  2/2

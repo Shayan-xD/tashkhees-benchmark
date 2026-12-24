@@ -1,0 +1,193 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-29",
+ "title": "Yellow warning on Ready Mat bill RM-4471",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": "healthy",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  2
+ ],
+ "verdict": "cause",
+ "cause": "A vendor bill with reference RM-4471 already exists in posted state, so Odoo shows a duplicate reference warning.",
+ "confidence": "high",
+ "suggested_fix": "Use a unique reference for the new bill or remove/modify the duplicate.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "state",
+     "partner_id"
+    ],
+    "filters": [
+     [
+      "ref",
+      "=",
+      "RM-4471"
+     ],
+     [
+      "move_type",
+      "=",
+      "in_invoice"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "quote": "\"ref\": \"RM-4471\", \"state\": \"draft\"",
+   "why": "A draft bill with the same reference exists.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "state",
+     "partner_id"
+    ],
+    "filters": [
+     [
+      "ref",
+      "=",
+      "RM-4471"
+     ],
+     [
+      "move_type",
+      "=",
+      "in_invoice"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "quote": "\"ref\": \"RM-4471\", \"state\": \"posted\"",
+   "why": "A posted bill with the same reference already exists, triggering the duplicate warning.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "fix step not verified: it names something no tool result showed: Alternatively, if you intentionally need duplicate references, go to Accounting Settings and disable the \"Check duplicate vendor bills\" option (ask an Odoo administrator if unsure)."
+ ],
+ "fix_steps": [
+  "Open the posted bill \"BILL/2026/12/0001\" (partner \"Ready Mat\") and verify its details.",
+  "If the posted bill is correct, either change the reference on the new draft bill to a unique value, or cancel/delete the duplicate draft.",
+  "Alternatively, if you intentionally need duplicate references, go to Accounting Settings and disable the \"Check duplicate vendor bills\" option (ask an Odoo administrator if unsure)."
+ ],
+ "confirm_fixed": "Reopen the draft bill; the yellow duplicate warning should no longer appear.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "ref",
+     "state",
+     "partner_id"
+    ],
+    "filters": [
+     [
+      "ref",
+      "=",
+      "RM-4471"
+     ],
+     [
+      "move_type",
+      "=",
+      "in_invoice"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 640, \"name\": \"/\", \"ref\": \"RM-4471\", \"state\": \"draft\", \"partner_id\": \"Ready Mat [12]\"}, {\"id\": 639, \"name\": \"BILL/2026/12/0001\", \"ref\": \"RM-4471\", \"state\": \"posted\", \"partner_id\": \"Ready Mat [12]\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "A vendor bill with reference RM-4471 already exists in posted state, so Odoo shows a duplicate reference warning.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"ref\": \"RM-4471\", \"state\": \"draft\"",
+    "why": "A draft bill with the same reference exists."
+   },
+   {
+    "ref": "T1",
+    "quote": "\"ref\": \"RM-4471\", \"state\": \"posted\"",
+    "why": "A posted bill with the same reference already exists, triggering the duplicate warning."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Use a unique reference for the new bill or remove/modify the duplicate.",
+  "fix_steps": [
+   "Open the posted bill \"BILL/2026/12/0001\" (partner \"Ready Mat\") and verify its details.",
+   "If the posted bill is correct, either change the reference on the new draft bill to a unique value, or cancel/delete the duplicate draft.",
+   "Alternatively, if you intentionally need duplicate references, go to Accounting Settings and disable the \"Check duplicate vendor bills\" option (ask an Odoo administrator if unsure)."
+  ],
+  "confirm_fixed": "Reopen the draft bill; the yellow duplicate warning should no longer appear.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 2709,
+  "completion": 358,
+  "total": 3067,
+  "cached_prompt": 2560,
+  "max_call_prompt": 2709
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 2.35,
+ "seconds_excluding_waits": 2.35,
+ "llm_seconds": 2.26,
+ "llm_call_seconds": [
+  1.0,
+  1.26
+ ],
+ "tool_seconds": 0.09,
+ "toolbox_start_seconds": 1.36,
+ "status": "ok",
+ "finished_at": "2026-12-24T13:08:50+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.00062115
+}

@@ -1,0 +1,512 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-05",
+ "title": "Shop ka register open nahi ho raha",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "no final answer after 19 turns",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": "['name', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "pos.pos",
+    "filters": "[['name', 'ilike', 'Shop'], ['state', '!=', 'closed']]"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['name', 'ilike', 'Shop...tate', '!=', 'closed']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'state']\", input_type",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters parameter in the search_records tool to ensure it is correctly formatted.",
+     "Verify that the fields parameter is correctly specified.",
+     "Check the pos.pos model to see if the 'name' and 'state' fields are correctly defined."
+    ],
+    "verdict": "not sure",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool search_records returned an error message indicating that the input for the filters parameter is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool search_records returned an error message indicating that the input for the fields parameter is invalid."
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'confir..., 'suggested_fix': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.26,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T2",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... the model parameter.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T3",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T4",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": []
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'next_checks': ['Check t...ed.'}], 'fix_steps': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T5",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'next_c...ter to be specified.'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.18,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T6",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... the model parameter.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T7",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... the model parameter.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T8",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'next_c...ter to be specified.'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T9",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'verdict': 'not sure', '..., 'suggested_fix': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.04,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T11",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T10",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T12",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T11",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... the model parameter.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T13",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T12",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'next_c...ter to be specified.'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T14",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T13",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T15",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Field required",
+      "ref": "T14",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool to ensure it is correctly specified.",
+     "Verify that the pos.pos model is correctly defined.",
+     "Check the search_records tool documentation for the correct usage of the model parameter."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 61738,
+  "completion": 2019,
+  "total": 63757,
+  "cached_prompt": 57021,
+  "max_call_prompt": 4672
+ },
+ "llm_calls": 19,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 771.11,
+ "seconds_excluding_waits": 771.11,
+ "llm_seconds": 770.23,
+ "llm_call_seconds": [
+  178.23,
+  41.91,
+  30.04,
+  25.37,
+  27.34,
+  28.82,
+  30.29,
+  30.7,
+  31.7,
+  32.94,
+  35.68,
+  36.83,
+  38.34,
+  40.42,
+  42.1,
+  34.59,
+  38.12,
+  23.37,
+  23.44
+ ],
+ "tool_seconds": 0.83,
+ "toolbox_start_seconds": 1.47,
+ "status": "ok",
+ "finished_at": "2026-12-24T02:49:19+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

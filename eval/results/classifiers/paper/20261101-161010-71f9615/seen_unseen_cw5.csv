@@ -1,0 +1,12 @@
+Classifier,Coverage unseen,Acc ans. unseen,CW/ans. unseen,Coverage seen,Acc ans. seen,CW/ans. seen
+Majority class,1.0,0.125,0.875,1.0,0.09375,0.90625
+Keyword rules (author-informed),0.8125,0.7538461538461538,0.24615384615384617,0.875,0.9642857142857143,0.03571428571428571
+Naive Bayes,0.40625,0.5076923076923077,0.49230769230769234,0.59375,1.0,0.0
+LogReg (TF-IDF word+char),0.05625,1.0,0.0,0.125,1.0,0.0
+Linear SVM (cal.),0.0,,,0.125,1.0,0.0
+LogReg (TF-IDF char only),1.0,0.425,0.575,1.0,0.9375,0.0625
+e5-small + LogReg,0.0,,,0.0,,
+e5-base + LogReg,0.00625,1.0,0.0,0.03125,1.0,0.0
+e5-small + kNN,1.0,0.41875,0.58125,1.0,0.6875,0.3125
+e5-base + kNN,1.0,0.44375,0.55625,1.0,0.78125,0.21875
+Agreement vote (2 of 3),0.95625,0.46405228758169936,0.5359477124183006,1.0,0.96875,0.03125

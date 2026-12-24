@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-01",
+ "title": "Lumber Inc says they never got their invoice",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Verify if the email was actually sent by checking the mail server logs for outgoing emails to Lumber Inc.",
+  "Check if the invoice or quotation was correctly generated and attached in the email.",
+  "Confirm whether the email was sent from the correct email address and domain.",
+  "Check if there are any filters or rules in the email configuration that might block or redirect emails.",
+  "Review the mail server settings to ensure outgoing emails are properly configured and not being blocked by spam filters."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Verify if the email was actually sent by checking the mail server logs for outgoing emails to Lumber Inc.",
+   "Check if the invoice or quotation was correctly generated and attached in the email.",
+   "Confirm whether the email was sent from the correct email address and domain.",
+   "Check if there are any filters or rules in the email configuration that might block or redirect emails.",
+   "Review the mail server settings to ensure outgoing emails are properly configured and not being blocked by spam filters."
+  ]
+ },
+ "tokens": {
+  "prompt": 3289,
+  "completion": 142,
+  "total": 3431,
+  "cached_prompt": 0,
+  "max_call_prompt": 3289
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 173.86,
+ "seconds_excluding_waits": 173.86,
+ "llm_seconds": 173.86,
+ "llm_call_seconds": [
+  173.86
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.44,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:02:35+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

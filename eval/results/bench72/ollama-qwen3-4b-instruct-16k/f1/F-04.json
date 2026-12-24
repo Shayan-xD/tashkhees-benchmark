@@ -1,0 +1,94 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-04",
+ "title": "Can't get to customer invoices anymore",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": "Grant the user 'demo' access to the 'account.move' model.",
+ "evidence": [],
+ "rejected_evidence": [
+  {
+   "ref": "T1",
+   "quote": "User 'demo' has no access rights on model 'account.move'.",
+   "reason": "unknown ref 'T1'"
+  }
+ ],
+ "notes": [
+  "evidence failed verification (T1: unknown ref 'T1'); asked model to correct it",
+  "verdict 'cause' had no verifiable evidence -> downgraded to 'not sure'",
+  "unconfirmed hypothesis: The user 'demo' lacks access to the 'account.move' model, which governs customer invoices."
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The user 'demo' lacks access to the 'account.move' model, which governs customer invoices.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "User 'demo' has no access rights on model 'account.move'.",
+    "why": "The diagnostic account shows the user lacks access to the account.move model, explaining why customer invoices are inaccessible."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Grant the user 'demo' access to the 'account.move' model.",
+  "fix_steps": [
+   "Go to Settings > Users > Users",
+   "Find the user 'demo' and click on it",
+   "Click on 'Access Rights' and ensure 'account.move' is checked under 'Access Rights'",
+   "Save the changes"
+  ],
+  "confirm_fixed": "Log in as user 'demo' and verify that the Invoicing icon appears in the apps menu and that customer invoices are accessible via the bookmarked link.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 6885,
+  "completion": 418,
+  "total": 7303,
+  "cached_prompt": 3495,
+  "max_call_prompt": 3598
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 292.48,
+ "seconds_excluding_waits": 292.48,
+ "llm_seconds": 292.06,
+ "llm_call_seconds": [
+  200.07,
+  91.99
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.11,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:16:36+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

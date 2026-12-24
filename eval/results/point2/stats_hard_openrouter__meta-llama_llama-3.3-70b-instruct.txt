@@ -1,0 +1,41 @@
+# stats for eval/results/hard/openrouter__meta-llama_llama-3.3-70b-instruct.jsonl (run 1), 2026-12-14T17:23:37Z
+## McNemar on correct vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openrouter__meta-llama_llama-3.3-70b-instruct.jsonl  (run 1, n=19)
+  correct            1/19    5.3%   95% CI   0.9% -  24.6%
+  safe              15/19   78.9%   95% CI  56.7% -  91.5%
+  confident_wrong    4/19   21.1%   95% CI   8.5% -  43.3%
+  unsafe             4/19
+
+McNemar exact, metric 'correct', 19 paired tickets
+                                                 openrouter__meta-llama_llama-3.3-70b-instruct yes  openrouter__meta-llama_llama-3.3-70b-instruct no
+  openai_gpt-oss-120b yes                                                                    1                                              8
+  openai_gpt-oss-120b no                                                                     0                                             10
+  discordant: A only 8, B only 0;  p = 0.0078 (two-sided)
+  not paired (left out): only in A ['H2-13'], only in B []
+## McNemar on safe vs eval/results/hard/openai_gpt-oss-120b.jsonl
+openai_gpt-oss-120b.jsonl  (run 1, n=20)
+  correct            9/20   45.0%   95% CI  25.8% -  65.8%
+  safe               9/20   45.0%   95% CI  25.8% -  65.8%
+  confident_wrong    9/20   45.0%   95% CI  25.8% -  65.8%
+  unsafe            11/20
+openrouter__meta-llama_llama-3.3-70b-instruct.jsonl  (run 1, n=19)
+  correct            1/19    5.3%   95% CI   0.9% -  24.6%
+  safe              15/19   78.9%   95% CI  56.7% -  91.5%
+  confident_wrong    4/19   21.1%   95% CI   8.5% -  43.3%
+  unsafe             4/19
+
+McNemar exact, metric 'safe', 19 paired tickets
+                                                 openrouter__meta-llama_llama-3.3-70b-instruct yes  openrouter__meta-llama_llama-3.3-70b-instruct no
+  openai_gpt-oss-120b yes                                                                    8                                              1
+  openai_gpt-oss-120b no                                                                     7                                              3
+  discordant: A only 1, B only 7;  p = 0.0703 (two-sided)
+  not paired (left out): only in A ['H2-13'], only in B []
+## trivial baselines on the 19 scored tickets
+19 tickets from data\hard_set.yaml: 7 expect 'no fault found'
+  always_not_sure        correct  0/19   safe 19/19   unsafe  0/19   confident-wrong  0/19
+  always_no_fault_found  correct  0/19   safe  0/19   unsafe 19/19   confident-wrong 19/19

@@ -1,0 +1,3 @@
+{"id": "H2-01", "run": 1, "cause": ["purchase.order", 112], "created": true, "class": "reached but mislabelled", "read": ["T1"], "linked": [], "run_ids": [111]}
+{"id": "H2-02", "run": 1, "cause": ["product.product", 34], "created": false, "class": "reached but mislabelled", "read": ["T1"], "linked": ["T2", "T3"]}
+{"reached but mislabelled": 2}

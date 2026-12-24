@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-12",
+ "title": "November rent accrual gayab",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the journal entry was created and appears in the journal entries list.",
+  "Verify the user's access rights to the journal entries and accounting records.",
+  "Search for any records related to November rent accrual using the correct model and filters.",
+  "Check the server logs for any errors related to journal entries or accounting operations.",
+  "Confirm whether the entry was saved by checking the audit log or entry history in the accounting module."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the journal entry was created and appears in the journal entries list.",
+   "Verify the user's access rights to the journal entries and accounting records.",
+   "Search for any records related to November rent accrual using the correct model and filters.",
+   "Check the server logs for any errors related to journal entries or accounting operations.",
+   "Confirm whether the entry was saved by checking the audit log or entry history in the accounting module."
+  ]
+ },
+ "tokens": {
+  "prompt": 3296,
+  "completion": 133,
+  "total": 3429,
+  "cached_prompt": 0,
+  "max_call_prompt": 3296
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 170.28,
+ "seconds_excluding_waits": 170.28,
+ "llm_seconds": 170.28,
+ "llm_call_seconds": [
+  170.28
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.2,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:47:40+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

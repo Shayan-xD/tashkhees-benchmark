@@ -1,0 +1,113 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-07",
+ "title": "Azure Interior lamp order became a plain purchase",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": "Check the format of the 'filters' parameter and ensure it is a list of dictionaries with the correct field and condition.",
+ "evidence": [],
+ "rejected_evidence": [
+  {
+   "ref": "T1",
+   "quote": "Input should be a valid list [type=list_type, input_value=",
+   "reason": "T1 was a failed tool call"
+  }
+ ],
+ "notes": [
+  "unconfirmed hypothesis: The customer's filter for the sale order search is not correctly formatted. The 'filters' parameter should be a list of dictionaries, where each dictionary contains a field to search and a condition to apply."
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check the 'fields' parameter",
+  "Verify the 'input_value' and 'input_type'"
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": "['name', 'partner_id.name', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "sale.order",
+    "filters": "[['partner_id.name', 'ilike', 'azure'], ['state', '!=', 'posted']]"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['partner_id.name', 'il...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'partner_id.name', 's",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": "The customer's filter for the sale order search is not correctly formatted. The 'filters' parameter should be a list of dictionaries, where each dictionary contains a field to search and a condition to apply.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "Input should be a valid list [type=list_type, input_value=",
+    "why": "The 'filters' parameter is not correctly formatted in the tool call"
+   }
+  ],
+  "confidence": "medium",
+  "suggested_fix": "Check the format of the 'filters' parameter and ensure it is a list of dictionaries with the correct field and condition.",
+  "fix_steps": [
+   "Check the 'filters' parameter in the tool call",
+   "Format the 'filters' parameter as a list of dictionaries"
+  ],
+  "confirm_fixed": "Verify that the 'filters' parameter is correctly formatted",
+  "next_checks": [
+   "Check the 'fields' parameter",
+   "Verify the 'input_value' and 'input_type'"
+  ]
+ },
+ "tokens": {
+  "prompt": 4638,
+  "completion": 281,
+  "total": 4919,
+  "cached_prompt": 4249,
+  "max_call_prompt": 3032
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 64.11,
+ "seconds_excluding_waits": 64.11,
+ "llm_seconds": 64.09,
+ "llm_call_seconds": [
+  21.45,
+  42.64
+ ],
+ "tool_seconds": 0.01,
+ "toolbox_start_seconds": 2.13,
+ "status": "ok",
+ "finished_at": "2026-12-24T00:42:21+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

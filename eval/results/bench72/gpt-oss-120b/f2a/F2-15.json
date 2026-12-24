@@ -1,0 +1,388 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-15",
+ "title": "Invoice total higher than order amount",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": "healthy",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-23",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The invoice total is higher because a 15% sale tax is applied to the product line, adding 105 to the untaxed amount of 700.",
+ "confidence": "high",
+ "suggested_fix": "Remove or adjust the 15% sale tax on the product or invoice line.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "invoice_line_ids",
+     "amount_total",
+     "amount_untaxed"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Wood Corner"
+     ],
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "quote": "\"amount_total\": 805.0, \"amount_untaxed\": 700.0",
+   "why": "Shows the invoice total is 805 while the untaxed amount is 700.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "move_id",
+     "name",
+     "quantity",
+     "price_unit",
+     "tax_ids",
+     "price_subtotal",
+     "price_total"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      598
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move.line"
+   },
+   "quote": "\"name\": \"[FURN_7777] Office Chair\", \"quantity\": 10.0, \"price_unit\": 70.0, \"tax_ids\": [\"15%\"], \"price_subtotal\": 700.0, \"price_total\": 805.0",
+   "why": "Shows the line has a 15% tax, resulting in price_total 805.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "amount",
+     "type_tax_use"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "15%"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.tax"
+   },
+   "quote": "\"name\": \"15%\", \"amount\": 15.0, \"type_tax_use\": \"sale\"",
+   "why": "Confirms the tax applied is a sale tax of 15%.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "fix step not verified: it names something no tool result showed: Edit the product and clear the \"Customer Taxes\" field (remove the 15% tax) or set it to the appropriate tax."
+ ],
+ "fix_steps": [
+  "In Odoo, go to **Invoicing → Products → Products**, open the product \"Office Chair\" (default code FURN_7777).",
+  "Edit the product and clear the \"Customer Taxes\" field (remove the 15% tax) or set it to the appropriate tax.",
+  "Save the product, then open the draft invoice for \"Wood Corner\" and either recompute the taxes or delete the tax line, then validate the total is now 700."
+ ],
+ "confirm_fixed": "Open the same draft invoice and verify that the amount_total equals 700 (no tax added).",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "invoice_line_ids",
+     "amount_total",
+     "amount_untaxed"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Wood Corner"
+     ],
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 598, \"name\": \"/\", \"partner_id\": \"Wood Corner [9]\", \"invoice_line_ids\": [\"[FURN_7777] Office Chair\"], \"amount_total\": 805.0, \"amount_untaxed\": 700.0}]}",
+   "secs": 0.18,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity",
+     "price_unit",
+     "tax_ids",
+     "price_subtotal",
+     "price_total"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      "598"
+     ]
+    ],
+    "model": "account.move"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: none of the requested fields can be returned for account.move (product_id, quantity, price_unit, tax_ids, price_subtotal, price_total); nothing was read. Use plain field names of account.move, e.g. id, partner_id, source_id, team_id, write_uid.",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_id",
+     "quantity",
+     "price_unit",
+     "tax_ids",
+     "price_subtotal",
+     "price_total"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      "598"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "quantity",
+     "price_unit",
+     "tax_ids",
+     "price_subtotal",
+     "price_total"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      "598"
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "move_id",
+     "name",
+     "quantity",
+     "price_unit",
+     "tax_ids",
+     "price_subtotal",
+     "price_total"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      598
+     ]
+    ],
+    "limit": 20,
+    "model": "account.move.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 1646, \"move_id\": \"Draft Invoice (* 598) [598]\", \"name\": null, \"quantity\": 0.0, \"price_unit\": 0.0, \"tax_ids\": \"none\", \"price_subtotal\": 0.0, \"price_total\": 0.0}, {\"id\": 1645, \"move_id\": \"Draft Invoice (* 598) [598]\", \"name\": \"15%\", \"quantity\": 0.0, \"price_unit\": 0.0, \"tax_ids\": \"none\", \"price_subtotal\": 0.0, \"price_total\":",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "amount",
+     "type_tax_use"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "15%"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.tax"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.tax\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 2, \"name\": \"15%\", \"amount\": 15.0, \"type_tax_use\": \"purchase\"}, {\"id\": 1, \"name\": \"15%\", \"amount\": 15.0, \"type_tax_use\": \"sale\"}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "default_code",
+     "name",
+     "tax_ids"
+    ],
+    "filters": [
+     [
+      "default_code",
+      "=",
+      "FURN_7777"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 5, \"default_code\": \"FURN_7777\", \"name\": \"Office Chair\"}], \"ignored_fields\": [\"tax_ids\"], \"did_you_mean\": {\"tax_ids\": [\"taxes_id\", \"id\", \"route_ids\"]}}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The invoice total is higher because a 15% sale tax is applied to the product line, adding 105 to the untaxed amount of 700.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"amount_total\": 805.0, \"amount_untaxed\": 700.0",
+    "why": "Shows the invoice total is 805 while the untaxed amount is 700."
+   },
+   {
+    "ref": "T5",
+    "quote": "\"name\": \"[FURN_7777] Office Chair\", \"quantity\": 10.0, \"price_unit\": 70.0, \"tax_ids\": [\"15%\"], \"price_subtotal\": 700.0, \"price_total\": 805.0",
+    "why": "Shows the line has a 15% tax, resulting in price_total 805."
+   },
+   {
+    "ref": "T6",
+    "quote": "\"name\": \"15%\", \"amount\": 15.0, \"type_tax_use\": \"sale\"",
+    "why": "Confirms the tax applied is a sale tax of 15%."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Remove or adjust the 15% sale tax on the product or invoice line.",
+  "fix_steps": [
+   "In Odoo, go to **Invoicing → Products → Products**, open the product \"Office Chair\" (default code FURN_7777).",
+   "Edit the product and clear the \"Customer Taxes\" field (remove the 15% tax) or set it to the appropriate tax.",
+   "Save the product, then open the draft invoice for \"Wood Corner\" and either recompute the taxes or delete the tax line, then validate the total is now 700."
+  ],
+  "confirm_fixed": "Open the same draft invoice and verify that the amount_total equals 700 (no tax added).",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 22120,
+  "completion": 1144,
+  "total": 23264,
+  "cached_prompt": 19968,
+  "max_call_prompt": 3610
+ },
+ "llm_calls": 7,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 5.52,
+ "seconds_excluding_waits": 5.52,
+ "llm_seconds": 4.81,
+ "llm_call_seconds": [
+  0.58,
+  0.37,
+  0.4,
+  0.41,
+  0.75,
+  0.54,
+  0.53,
+  1.23
+ ],
+ "tool_seconds": 0.7,
+ "toolbox_start_seconds": 1.98,
+ "status": "ok",
+ "finished_at": "2026-12-23T15:01:53+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.0040044
+}

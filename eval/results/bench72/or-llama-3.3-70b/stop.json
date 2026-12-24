@@ -1,0 +1,7 @@
+{
+ "time": "2026-12-24T13:01:19+00:00",
+ "set": "h2",
+ "ticket": "H2-13",
+ "reason": "daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+ "resets_at": "2026-12-25T00:00:00+00:00"
+}

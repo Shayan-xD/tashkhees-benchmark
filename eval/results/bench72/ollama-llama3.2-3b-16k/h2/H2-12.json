@@ -1,0 +1,949 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-12",
+ "title": "Delivery ban hi nahi rahi",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-23",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "no final answer after 19 turns",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "model": "sale.order",
+    "filters": "[['partner_id.name', 'ilike', 'demo'], ['state', '!=', 'posted']]",
+    "fields": "['name', 'partner_id.name', 'state']",
+    "limit": "10",
+    "order": "date_order desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['partner_id.name', 'il...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'partner_id.name', 's",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'partner_id.name' field is correctly spelled and matches the actual partner name.",
+     "Check the 'state' field in the search_records tool to ensure it is correctly set to '!= posted'."
+    ],
+    "verdict": "not sure",
+    "cause": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '...ot sure', 'cause': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'confidence': 'low', 'co...ot sure', 'cause': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... set to 'sale.order'.\"]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'confirm_fixed': None, '...ne, 'confidence': 'low'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... set to 'sale.order'.\"]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'verdict': 'not sure', '..., 'suggested_fix': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'confirm_fixed': None, '...ne, 'confidence': 'low'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T9",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'verdict': 'not sure', '..., 'suggested_fix': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T11",
+   "tool": "search_records",
+   "args": {
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T9",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T10",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'verdict': 'not sure', '..., 'suggested_fix': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T12",
+   "tool": "search_records",
+   "args": {
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T9",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T10",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T11",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'confirm_fixed': None, '...ne, 'confidence': 'low'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T13",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T9",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T10",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T11",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T12",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'next_c...l' field is invalid.\"}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T14",
+   "tool": "search_records",
+   "args": {
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T9",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T10",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T11",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T12",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T13",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'cause': None, 'confiden..., 'verdict': 'not sure'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T15",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool and ensure it is a valid list of conditions.",
+     "Verify that the 'model' field is correctly set to 'sale.order'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool error message indicates that the input for the 'filters' parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={}}",
+      "ref": "T2",
+      "why": "The tool error message indicates that the 'model' field is required."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T3",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T5",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T6",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T7",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T8",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T9",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T10",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T11",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T12",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T13",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     },
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T14",
+      "why": "The tool error message indicates that the input for the 'model' field is invalid."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'next_c...l' field is invalid.\"}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 88338,
+  "completion": 5689,
+  "total": 94027,
+  "cached_prompt": 83591,
+  "max_call_prompt": 8338
+ },
+ "llm_calls": 19,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 2384.41,
+ "seconds_excluding_waits": 2384.41,
+ "llm_seconds": 2384.19,
+ "llm_call_seconds": [
+  167.44,
+  33.62,
+  32.87,
+  37.56,
+  47.24,
+  59.02,
+  74.13,
+  92.14,
+  113.93,
+  136.18,
+  162.58,
+  189.83,
+  222.48,
+  256.44,
+  293.93,
+  333.6,
+  59.06,
+  34.14,
+  38.0
+ ],
+ "tool_seconds": 0.21,
+ "toolbox_start_seconds": 1.81,
+ "status": "ok",
+ "finished_at": "2026-12-23T22:36:27+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

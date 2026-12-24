@@ -1,0 +1,325 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-27",
+ "title": "Tables not being replenished anymore",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "fix_steps_unverified": [
+  1,
+  2
+ ],
+ "verdict": "cause",
+ "cause": "The reordering rule for the product \"Table\" has a minimum quantity of 0 and the product lacks a procurement route, so it never triggers when stock is zero.",
+ "confidence": "high",
+ "suggested_fix": "Configure a proper minimum quantity and enable the Buy route for the product.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_id",
+     "product_min_qty",
+     "product_max_qty",
+     "qty_multiple",
+     "trigger"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Table"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.warehouse.orderpoint"
+   },
+   "quote": "\"product_min_qty\": 0.0, \"product_max_qty\": 0.0, \"trigger\": \"auto\"",
+   "why": "Shows the orderpoint is configured with a minimum of 0, so the rule never activates.",
+   "match": "fields of one object"
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "sale_ok",
+     "purchase_ok",
+     "active",
+     "route_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Table"
+     ]
+    ],
+    "model": "product.template"
+   },
+   "quote": "\"route_ids\": \"none\"",
+   "why": "Indicates the product has no \"Buy\" route, preventing automatic procurement.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity"
+    ],
+    "filters": [
+     [
+      "product_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.quant"
+   },
+   "quote": "\"quantity\": -16.0",
+   "why": "One quant shows negative stock, contributing to a net zero quantity.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity"
+    ],
+    "filters": [
+     [
+      "product_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.quant"
+   },
+   "quote": "\"quantity\": 16.0",
+   "why": "Another quant shows positive stock, resulting in overall zero on‑hand quantity.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "evidence failed verification (T4: quote not found in T4 result (not one continuous piece of it, and not fields of one object)); asked model to correct it",
+  "fix step not verified: it names something no tool result showed: In the Inventory tab, add the \"Buy\" route to the \"Routes\" field.",
+  "fix step not verified: it names something no tool result showed: Go to Inventory → Reordering Rules, edit the rule for \"Table\" (ID 5) and set a sensible \"Minimum Quantity\" (e.g., 5) and optionally a \"Maximum Quantity\"."
+ ],
+ "fix_steps": [
+  "Open the product \"Table\" (ID 31) in the Products form.",
+  "In the Inventory tab, add the \"Buy\" route to the \"Routes\" field.",
+  "Go to Inventory → Reordering Rules, edit the rule for \"Table\" (ID 5) and set a sensible \"Minimum Quantity\" (e.g., 5) and optionally a \"Maximum Quantity\".",
+  "Save the changes."
+ ],
+ "confirm_fixed": "Create a sales order for 10 Tables; the system should generate a procurement/purchase order automatically.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "sale_ok",
+     "purchase_ok",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Table"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 5, \"returned\": 5, \"records\": [{\"id\": 41, \"name\": \"Table Kit\", \"type\": \"consu\", \"sale_ok\": true, \"purchase_ok\": true, \"active\": true}, {\"id\": 33, \"name\": \"Table Leg\", \"type\": \"product\", \"sale_ok\": true, \"purchase_ok\": true, \"active\": true}, {\"id\": 32, \"name\": \"Table Top\", \"type\": \"product\", \"sale_ok\": true, \"purchase_ok\": true, \"active\": true}, {\"id\": 31, \"nam",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_id",
+     "product_min_qty",
+     "product_max_qty",
+     "qty_multiple",
+     "trigger"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Table"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.warehouse.orderpoint"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.warehouse.orderpoint\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 5, \"product_id\": \"[FURN_9666] Table [41]\", \"product_min_qty\": 0.0, \"product_max_qty\": 0.0, \"qty_multiple\": 1.0, \"trigger\": \"auto\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "sale_ok",
+     "purchase_ok",
+     "active",
+     "route_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Table"
+     ]
+    ],
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 31, \"name\": \"Table\", \"type\": \"product\", \"sale_ok\": true, \"purchase_ok\": true, \"active\": true, \"route_ids\": \"none\"}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity"
+    ],
+    "filters": [
+     [
+      "product_id",
+      "=",
+      31
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.quant"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.quant\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 30, \"product_id\": \"[FURN_6666] Acoustic Bloc Screens [31]\", \"quantity\": -16.0}, {\"id\": 15, \"product_id\": \"[FURN_6666] Acoustic Bloc Screens [31]\", \"quantity\": 16.0}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The reordering rule for the product \"Table\" has a minimum quantity of 0 and the product lacks a procurement route, so it never triggers when stock is zero.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "\"product_min_qty\": 0.0, \"product_max_qty\": 0.0, \"trigger\": \"auto\"",
+    "why": "Shows the orderpoint is configured with a minimum of 0, so the rule never activates."
+   },
+   {
+    "ref": "T3",
+    "quote": "\"route_ids\": \"none\"",
+    "why": "Indicates the product has no \"Buy\" route, preventing automatic procurement."
+   },
+   {
+    "ref": "T4",
+    "quote": "\"quantity\": -16.0",
+    "why": "One quant shows negative stock, contributing to a net zero quantity."
+   },
+   {
+    "ref": "T4",
+    "quote": "\"quantity\": 16.0",
+    "why": "Another quant shows positive stock, resulting in overall zero on‑hand quantity."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Configure a proper minimum quantity and enable the Buy route for the product.",
+  "fix_steps": [
+   "Open the product \"Table\" (ID 31) in the Products form.",
+   "In the Inventory tab, add the \"Buy\" route to the \"Routes\" field.",
+   "Go to Inventory → Reordering Rules, edit the rule for \"Table\" (ID 5) and set a sensible \"Minimum Quantity\" (e.g., 5) and optionally a \"Maximum Quantity\".",
+   "Save the changes."
+  ],
+  "confirm_fixed": "Create a sales order for 10 Tables; the system should generate a procurement/purchase order automatically.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 15892,
+  "completion": 1207,
+  "total": 17099,
+  "cached_prompt": 13568,
+  "max_call_prompt": 3845
+ },
+ "llm_calls": 5,
+ "rate_limit_waits": 1,
+ "rate_limit_wait_secs": 7.0,
+ "seconds": 12.89,
+ "seconds_excluding_waits": 5.89,
+ "llm_seconds": 5.54,
+ "llm_call_seconds": [
+  0.76,
+  0.55,
+  0.63,
+  0.6,
+  1.56,
+  0.21,
+  1.23
+ ],
+ "tool_seconds": 0.35,
+ "toolbox_start_seconds": 1.36,
+ "status": "ok",
+ "finished_at": "2026-12-24T13:07:45+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.0031079999999999997
+}

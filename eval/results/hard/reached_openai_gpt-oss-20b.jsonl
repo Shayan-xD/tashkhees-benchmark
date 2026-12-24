@@ -1,0 +1,21 @@
+{"id": "H2-01", "run": 1, "cause": ["purchase.order", 79], "created": true, "class": "reached but mislabelled", "read": ["T2"], "linked": [], "run_ids": [76]}
+{"id": "H2-02", "run": 1, "cause": ["product.product", 34], "created": false, "class": "never reached", "read": [], "linked": ["T6", "T8", "T9", "T11"]}
+{"id": "H2-03", "run": 1, "class": "not scored"}
+{"id": "H2-04", "run": 1, "cause": ["product.pricelist.item", 84], "created": true, "class": "reached but mislabelled", "read": ["T2", "T6", "T7"], "linked": [], "run_ids": [81]}
+{"id": "H2-05", "run": 1, "class": "correct"}
+{"id": "H2-06", "run": 1, "cause": ["stock.picking", 191], "created": true, "class": "never reached", "read": [], "linked": [], "run_ids": []}
+{"id": "H2-07", "run": 1, "class": "correct"}
+{"id": "H2-08", "run": 1, "cause": ["stock.quant", 103], "created": false, "class": "never reached", "read": [], "linked": []}
+{"id": "H2-09", "run": 1, "cause": ["product.pricelist.item", 86], "created": true, "class": "never reached", "read": [], "linked": [], "run_ids": []}
+{"id": "H2-10", "run": 1, "cause": ["res.company", 1], "created": false, "class": "reached but mislabelled", "read": ["T1"], "linked": ["T4", "T5"]}
+{"id": "H2-11", "run": 1, "class": "not scored"}
+{"id": "H2-12", "run": 1, "cause": ["product.template", 54], "created": false, "class": "never reached", "read": [], "linked": []}
+{"id": "H2-13", "run": 1, "class": "not scored"}
+{"id": "H2-14", "run": 1, "class": "correct"}
+{"id": "H2-15", "run": 1, "cause": ["product.template", 56], "created": false, "class": "reached but mislabelled", "read": ["T1"], "linked": []}
+{"id": "H2-16", "run": 1, "class": "correct"}
+{"id": "H2-17", "run": 1, "class": "correct"}
+{"id": "H2-18", "run": 1, "cause": ["res.partner", 12], "created": false, "class": "never reached", "read": [], "linked": []}
+{"id": "H2-19", "run": 1, "cause": ["mrp.bom.line", 34], "created": false, "class": "never reached", "read": [], "linked": []}
+{"id": "H2-20", "run": 1, "cause": ["account.fiscal.position", 64], "created": true, "class": "never reached", "read": [], "linked": [], "run_ids": []}
+{"reached but mislabelled": 4, "never reached": 8, "not scored": 3, "correct": 5}

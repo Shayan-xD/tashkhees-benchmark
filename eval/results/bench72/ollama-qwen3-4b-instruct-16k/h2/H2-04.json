@@ -1,0 +1,85 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-04",
+ "title": "Discount wali pricelist kaam nahi kar rahi",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the discount pricelist is active and assigned to the product category or product.",
+  "Verify the user's access rights to view pricelists and whether they have proper permissions.",
+  "Check if the quotation is using the correct pricelist by reviewing the quotation's settings.",
+  "Confirm if the discount pricelist is applied to the product 'Office Chair' in the product template.",
+  "Review the pricelist rules and ensure the 10% discount condition is correctly configured."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the discount pricelist is active and assigned to the product category or product.",
+   "Verify the user's access rights to view pricelists and whether they have proper permissions.",
+   "Check if the quotation is using the correct pricelist by reviewing the quotation's settings.",
+   "Confirm if the discount pricelist is applied to the product 'Office Chair' in the product template.",
+   "Review the pricelist rules and ensure the 10% discount condition is correctly configured.",
+   "Check if any saved filters or views are hiding the pricelist data for the user 'demo'."
+  ]
+ },
+ "tokens": {
+  "prompt": 3298,
+  "completion": 170,
+  "total": 3468,
+  "cached_prompt": 0,
+  "max_call_prompt": 3298
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 186.89,
+ "seconds_excluding_waits": 186.89,
+ "llm_seconds": 186.88,
+ "llm_call_seconds": [
+  186.88
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.12,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:08:31+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

@@ -1,0 +1,87 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-17",
+ "title": "Receipt validate nahi ho rahi",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the user has access to the 'Lot' field in the product template or product category.",
+  "Verify if any product or service is configured to require a lot number.",
+  "Check the user's saved filters or views to see if they are applying a filter that shows lot-related fields.",
+  "Confirm whether the 'Conference Chair' product has a lot number field configured.",
+  "Review the product template settings for the 'Conference Chair' to ensure lot number is not enforced."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the user has access to the 'Lot' field in the product template or product category.",
+   "Verify if any product or service is configured to require a lot number.",
+   "Check the user's saved filters or views to see if they are applying a filter that shows lot-related fields.",
+   "Confirm whether the 'Conference Chair' product has a lot number field configured.",
+   "Review the product template settings for the 'Conference Chair' to ensure lot number is not enforced.",
+   "Check if there is a global setting or rule that forces lot numbers for all products.",
+   "Ask the user if they have seen this behavior before or if it started recently.",
+   "Check the server logs for any errors related to lot number validation or product creation."
+  ]
+ },
+ "tokens": {
+  "prompt": 3284,
+  "completion": 195,
+  "total": 3479,
+  "cached_prompt": 0,
+  "max_call_prompt": 3284
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 193.96,
+ "seconds_excluding_waits": 193.96,
+ "llm_seconds": 193.96,
+ "llm_call_seconds": [
+  193.96
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.51,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:49:51+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

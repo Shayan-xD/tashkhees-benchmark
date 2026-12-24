@@ -1,0 +1,198 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-06",
+ "title": "Cleaning accrual won't post",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T4 repeated T1 (same tool and arguments); Odoo not called again",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "model": "account.move",
+    "filters": "[['journal_id', '!=', 0], ['state', '!=', 'posted']]",
+    "fields": "['amount', 'date', 'name']",
+    "limit": "10",
+    "order": "date desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['journal_id', '!=', 0]...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['amount', 'date', 'name']\", i",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool search_records returned an error message indicating that the input for the filters parameter is invalid."
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters parameter in the search_records tool, and try to post the entry again with a different filter configuration."
+    ],
+    "verdict": "not sure",
+    "cause": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '...ot sure', 'cause': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required [type=missing, input_value={'evidence': [{'quote': '...ot sure', 'cause': None}",
+      "ref": "T2",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the model parameter in the search_records tool, and try to post the entry again with a different model configuration."
+    ],
+    "suggested_fix": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'verdict': 'not sure', '..., 'suggested_fix': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": "['amount', 'date', 'name']",
+    "limit": "10",
+    "order": "date desc",
+    "model": "account.move",
+    "filters": "[['journal_id', '!=', 0], ['state', '!=', 'posted']]"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['journal_id', '!=', 0]...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['amount', 'date', 'name']\", i",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "verdict": "no fault found",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool search_records returned an error message indicating that the input for the filters parameter is invalid."
+     },
+     {
+      "quote": "Field required [type=missing, input_value=",
+      "ref": "T2",
+      "why": "The tool search_records requires a model parameter to be specified."
+     },
+     {
+      "quote": "Field required [type=missing, input_value=",
+      "ref": "T3",
+      "why": "The tool search_records requires a model parameter to be specified."
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters parameter in the search_records tool, and try to post the entry again with a different filter configuration.",
+     "Check the model parameter in the search_records tool, and try to post the entry again with a different model configuration."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'verdict': 'no fault fou... model configuration.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 16621,
+  "completion": 704,
+  "total": 17325,
+  "cached_prompt": 13796,
+  "max_call_prompt": 3692
+ },
+ "llm_calls": 7,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 228.62,
+ "seconds_excluding_waits": 228.62,
+ "llm_seconds": 228.56,
+ "llm_call_seconds": [
+  20.12,
+  27.01,
+  26.64,
+  15.44,
+  71.02,
+  47.75,
+  20.58
+ ],
+ "tool_seconds": 0.07,
+ "toolbox_start_seconds": 2.13,
+ "status": "ok",
+ "finished_at": "2026-12-24T00:41:15+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

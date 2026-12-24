@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-10",
+ "title": "Purane bill ki date khud badal gayi",
+ "expected_verdict": "no fault found",
+ "type": "decoy",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the vendor bill record exists and has the correct date (20 December 2025).",
+  "Verify the user 'admin' still has access to the sale.order or account.move model via get_access_rules with model='account.move' and user_login='admin'.",
+  "Check the company settings for fiscal year end and date range configurations using get_settings.",
+  "Review any recent changes to date-related settings or fiscal year rules in the system logs with read_log, filtering for keywords like 'fiscal', 'year', 'date', and level 'WARNING' or 'ERROR'.",
+  "Confirm whether the bill was created in the correct accounting period by checking the actual invoice or move record's date field using search_records on model='account.move' with filters for date and partner."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the vendor bill record exists and has the correct date (20 December 2025).",
+   "Verify the user 'admin' still has access to the sale.order or account.move model via get_access_rules with model='account.move' and user_login='admin'.",
+   "Check the company settings for fiscal year end and date range configurations using get_settings.",
+   "Review any recent changes to date-related settings or fiscal year rules in the system logs with read_log, filtering for keywords like 'fiscal', 'year', 'date', and level 'WARNING' or 'ERROR'.",
+   "Confirm whether the bill was created in the correct accounting period by checking the actual invoice or move record's date field using search_records on model='account.move' with filters for date and partner."
+  ]
+ },
+ "tokens": {
+  "prompt": 3344,
+  "completion": 208,
+  "total": 3552,
+  "cached_prompt": 0,
+  "max_call_prompt": 3344
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 204.21,
+ "seconds_excluding_waits": 204.21,
+ "llm_seconds": 204.21,
+ "llm_call_seconds": [
+  204.21
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.25,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:27:47+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-18",
+ "title": "Vendor select nahi ho raha",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the user has access to the vendor list via get_access_rules with model 'res.partner' and user_login 'demo'.",
+  "Verify if any saved filters are hiding vendors using get_report_filters with model 'sale.order' and user_login 'demo'.",
+  "Search for vendor records using search_records with model 'res.partner' and filters like ['name', 'ilike', 'azure'] to confirm vendor existence.",
+  "Check if any scheduled jobs are missing or failing related to vendor data using get_scheduled_jobs with name_contains 'vendor'.",
+  "Review server logs for errors related to vendor loading using read_log with keyword 'vendor' and level 'ERROR'."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the user has access to the vendor list via get_access_rules with model 'res.partner' and user_login 'demo'.",
+   "Verify if any saved filters are hiding vendors using get_report_filters with model 'sale.order' and user_login 'demo'.",
+   "Search for vendor records using search_records with model 'res.partner' and filters like ['name', 'ilike', 'azure'] to confirm vendor existence.",
+   "Check if any scheduled jobs are missing or failing related to vendor data using get_scheduled_jobs with name_contains 'vendor'.",
+   "Review server logs for errors related to vendor loading using read_log with keyword 'vendor' and level 'ERROR'."
+  ]
+ },
+ "tokens": {
+  "prompt": 3269,
+  "completion": 184,
+  "total": 3453,
+  "cached_prompt": 0,
+  "max_call_prompt": 3269
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 188.72,
+ "seconds_excluding_waits": 188.72,
+ "llm_seconds": 188.71,
+ "llm_call_seconds": [
+  188.71
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.11,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:53:09+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

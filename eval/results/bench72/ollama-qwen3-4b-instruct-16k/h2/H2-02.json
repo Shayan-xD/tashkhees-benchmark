@@ -1,0 +1,93 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-02",
+ "title": "Stock hai phir bhi warning",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": "Update the stock quantity of the 'Large Meeting Table' product to 10.",
+ "evidence": [],
+ "rejected_evidence": [
+  {
+   "ref": "T1",
+   "quote": "Product: Large Meeting Table, Quantity: 5.0",
+   "reason": "unknown ref 'T1'"
+  }
+ ],
+ "notes": [
+  "evidence failed verification (T1: unknown ref 'T1'; T2: unknown ref 'T2'); asked model to correct it",
+  "verdict 'cause' had no verifiable evidence -> downgraded to 'not sure'",
+  "unconfirmed hypothesis: The system shows incorrect stock levels for 'Large Meeting Table' because the product's stock quantity is not being updated correctly, despite physical count confirming 10 pieces."
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The system shows incorrect stock levels for 'Large Meeting Table' because the product's stock quantity is not being updated correctly, despite physical count confirming 10 pieces.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "Product: Large Meeting Table, Quantity: 5.0",
+    "why": "The product record shows only 5.0 units in stock, not 10 as physically counted."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Update the stock quantity of the 'Large Meeting Table' product to 10.",
+  "fix_steps": [
+   "Go to Products > Product Templates > Find 'Large Meeting Table'",
+   "Edit the product and set the 'Stock Quantity' field to 10",
+   "Save the changes"
+  ],
+  "confirm_fixed": "Verify that the product's stock quantity is now 10 by checking the product details page.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 6971,
+  "completion": 446,
+  "total": 7417,
+  "cached_prompt": 3543,
+  "max_call_prompt": 3675
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 313.88,
+ "seconds_excluding_waits": 313.88,
+ "llm_seconds": 313.69,
+ "llm_call_seconds": [
+  220.71,
+  92.98
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.12,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:02:03+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

@@ -1,0 +1,193 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-20",
+ "title": "Foreign customer pe tax lag raha hai",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "model": "account.tax",
+    "filters": "[['name', 'ilike', 'Foreign customer pe tax lag raha hai'], ['amount', '!=', '0']]",
+    "fields": "['name', 'amount']",
+    "limit": "10",
+    "order": "amount desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['name', 'ilike', 'Fore... ['amount', '!=', '0']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'amount']\", input_typ",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool to ensure it is a valid list of conditions.",
+     "Verify that the 'fields' parameter is a valid list of fields to search for."
+    ],
+    "verdict": "not sure",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The tool search_records requires a valid list of filters and fields."
+     }
+    ],
+    "confidence": "low"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '...}], 'confidence': 'low'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'model' parameter in the search_records tool to ensure it is set to the correct model.",
+     "Verify that the 'model' parameter is set to 'account.tax'."
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required [type=missing, input_value={'suggested_fix': None, '...}",
+      "ref": "T2",
+      "why": "The 'model' parameter is required in the search_records tool."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'next_c...search_records tool.\"}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": "['name', 'amount']",
+    "limit": "10",
+    "order": "amount desc",
+    "model": "account.tax",
+    "filters": "[['name', 'ilike', 'Foreign customer pe tax lag raha hai']]"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['name', 'ilike', 'Fore... pe tax lag raha hai']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'amount']\", input_typ",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the 'filters' parameter in the search_records tool to ensure it is a valid list of conditions.",
+     "Verify that the 'fields' parameter is a valid list of fields to search for."
+    ],
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T4",
+      "why": "The tool search_records requires a valid list of filters and fields."
+     },
+     {
+      "quote": "Field required [type=missing, input_value={'suggested_fix': None, '...}]",
+      "ref": "T2",
+      "why": "The 'model' parameter is required in the search_records tool."
+     }
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'fix_steps': [], 'confir...search_records tool.\"}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.04,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 16904,
+  "completion": 767,
+  "total": 17671,
+  "cached_prompt": 14060,
+  "max_call_prompt": 3750
+ },
+ "llm_calls": 7,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 245.05,
+ "seconds_excluding_waits": 245.05,
+ "llm_seconds": 244.93,
+ "llm_call_seconds": [
+  20.91,
+  28.91,
+  27.87,
+  24.89,
+  71.4,
+  40.33,
+  30.62
+ ],
+ "tool_seconds": 0.1,
+ "toolbox_start_seconds": 5.05,
+ "status": "ok",
+ "finished_at": "2026-12-24T00:08:08+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

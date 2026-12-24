@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-06",
+ "title": "Cleaning accrual won't post",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the cleaning accrual entry has a valid journal and is set to post in the correct period.",
+  "Verify the user's access rights to post entries in the journal.",
+  "Check if there are any scheduled jobs or logs related to journal posting failures.",
+  "Review the system logs for errors around the time of attempting to post the entry.",
+  "Confirm whether the entry is correctly linked to the office cleaning expense and has proper accounting entries (e.g., debit/credit)."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if the cleaning accrual entry has a valid journal and is set to post in the correct period.",
+   "Verify the user's access rights to post entries in the journal.",
+   "Check if there are any scheduled jobs or logs related to journal posting failures.",
+   "Review the system logs for errors around the time of attempting to post the entry.",
+   "Confirm whether the entry is correctly linked to the office cleaning expense and has proper accounting entries (e.g., debit/credit)."
+  ]
+ },
+ "tokens": {
+  "prompt": 3289,
+  "completion": 143,
+  "total": 3432,
+  "cached_prompt": 0,
+  "max_call_prompt": 3289
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 173.56,
+ "seconds_excluding_waits": 173.56,
+ "llm_seconds": 173.55,
+ "llm_call_seconds": [
+  173.55
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.23,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:24:40+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

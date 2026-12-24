@@ -1,0 +1,573 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-31",
+ "title": "Drawer Black ka auto RFQ nahi ban raha",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity",
+     "location_id"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.quant"
+   },
+   "quote": "\"quantity\": 45.0, \"location_id\": \"WH/Stock [8]\"",
+   "why": "Shows the physical stock at the main warehouse is 45, below the minimum of 50.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity",
+     "location_id"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.quant"
+   },
+   "quote": "\"quantity\": -50.0, \"location_id\": \"Virtual Locations/Inventory adjustment [14]\"",
+   "why": "Indicates a negative virtual adjustment that may affect the computed virtual stock used by the scheduler.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T1",
+   "tool": "get_scheduled_jobs",
+   "args": {
+    "limit": 20,
+    "name_contains": "procurement"
+   },
+   "quote": "\"last_run\": \"2026-12-23 14:29\", \"next_run\": \"2026-12-24 14:28\"",
+   "why": "Shows the procurement scheduler ran recently, but no RFQ was created.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [
+  {
+   "ref": "T4",
+   "quote": "\"product_min_qty\": 50.0, \"product_max_qty\": 80.0, \"active\": true",
+   "reason": "quote not found in T4 result (not one continuous piece of it, and not fields of one object)"
+  }
+ ],
+ "notes": [
+  "recovered tool call search_records from tool_use_failed",
+  "unconfirmed hypothesis: The reorder rule for \"Drawer Black\" exists and is active, but the scheduler may not have triggered a procurement because the product's virtual stock (including negative adjustments) is considered sufficient."
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check the computed virtual stock for the product (available_qty + virtual_qty) to see if it is above the minimum.",
+  "Review the procurement rule settings (stock.rule) for the product to ensure it uses the correct route (Buy).",
+  "Inspect the logs for the procurement scheduler around its last run for any warnings or errors related to this product.",
+  "Verify that the product has at least one active vendor (seller) defined.",
+  "Confirm that the orderpoint is linked to the correct warehouse and that the warehouse is active."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "get_scheduled_jobs",
+   "args": {
+    "limit": 20,
+    "name_contains": "procurement"
+   },
+   "ok": true,
+   "result": "{\"count\": 1, \"truncated\": false, \"jobs\": [{\"id\": 21, \"name\": \"Procurement: run scheduler\", \"active\": true, \"last_run\": \"2026-12-23 14:29\", \"next_run\": \"2026-12-24 14:28\", \"every\": \"1 days\", \"overdue\": false}]}",
+   "secs": 0.04,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "reordering_min_qty",
+     "reordering_max_qty",
+     "qty_available"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.14,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "reordering_min_qty",
+     "reordering_max_qty",
+     "qty_available"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.product"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "product_min_qty",
+     "product_max_qty",
+     "company_id",
+     "warehouse_id"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.warehouse.orderpoint"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.warehouse.orderpoint\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 42, \"product_id\": \"[FURN_2100] Drawer Black [52]\", \"product_min_qty\": 50.0, \"product_max_qty\": 80.0, \"company_id\": \"YourCompany [1]\", \"warehouse_id\": \"YourCompany [1]\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "type",
+     "sale_ok",
+     "purchase_ok",
+     "seller_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.product"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "purchase_ok",
+     "seller_ids",
+     "route_ids",
+     "type"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.product"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "purchase_ok",
+     "seller_ids",
+     "route_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "qty_available",
+     "type",
+     "purchase_ok"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.product"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_id",
+     "quantity",
+     "location_id"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.quant"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.quant\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 55, \"product_id\": \"[FURN_2100] Drawer Black [52]\", \"quantity\": 5.0, \"location_id\": \"Virtual Locations/Production [15]\"}, {\"id\": 50, \"product_id\": \"[FURN_2100] Drawer Black [52]\", \"quantity\": -50.0, \"location_id\": \"Virtual Locations/Inventory adjustment [14]\"}, {\"id\": 43, \"product_id\": \"[FURN_2100] Drawer Black [52]\", \"quantity\"",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "product_tmpl_id",
+     "name",
+     "price"
+    ],
+    "filters": [
+     [
+      "product_tmpl_id.name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.supplierinfo"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: model 'product.supplierinfo' is not allowed; allowed: account.account, account.fiscal.position, account.fiscal.position.tax, account.full.reconcile, account.invoice.report, account.journal, account.move, account.move.line, account.partial.reconcile, account.payment, account.payment.term, account.payment.term.line, account.tax, ir.actions.server, ir.cron, ir.fil",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T11",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "origin",
+     "orderpoint_id"
+    ],
+    "filters": [
+     [
+      "orderpoint_id",
+      "=",
+      42
+     ]
+    ],
+    "limit": 5,
+    "model": "purchase.requisition"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'orderpoint_id' on purchase.requisition; closest valid fields: ordering_date, id, order_count",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T12",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "product.product",
+    "user_login": "admin"
+   },
+   "ok": true,
+   "result": "{\"user\": {\"id\": 2, \"login\": \"admin\", \"name\": \"Mitchell Admin\", \"active\": true, \"internal_user\": true, \"groups\": [\"Administration / Access Rights\", \"Administration / Settings\", \"Bank / Validate bank account\", \"Bypass HTML Field Sanitize\", \"Dashboard / Admin\", \"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / Administrator\", \"Inven",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T13",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "product_id",
+     "product_min_qty",
+     "product_max_qty",
+     "active"
+    ],
+    "filters": [
+     [
+      "id",
+      "=",
+      42
+     ]
+    ],
+    "model": "stock.warehouse.orderpoint"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.warehouse.orderpoint\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 42, \"product_id\": \"[FURN_2100] Drawer Black [52]\", \"product_min_qty\": 50.0, \"product_max_qty\": 80.0, \"active\": true}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T14",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "purchase_ok"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 42, \"name\": \"Drawer Black\", \"purchase_ok\": true}, {\"id\": 19, \"name\": \"Drawer Black\", \"purchase_ok\": true}]}",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T15",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "id",
+     "seller_ids"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Drawer Black"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.product"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": "The reorder rule for \"Drawer Black\" exists and is active, but the scheduler may not have triggered a procurement because the product's virtual stock (including negative adjustments) is considered sufficient.",
+  "evidence": [
+   {
+    "ref": "T4",
+    "quote": "\"product_min_qty\": 50.0, \"product_max_qty\": 80.0, \"active\": true",
+    "why": "Shows the reorder rule is correctly saved and active."
+   },
+   {
+    "ref": "T9",
+    "quote": "\"quantity\": 45.0, \"location_id\": \"WH/Stock [8]\"",
+    "why": "Shows the physical stock at the main warehouse is 45, below the minimum of 50."
+   },
+   {
+    "ref": "T9",
+    "quote": "\"quantity\": -50.0, \"location_id\": \"Virtual Locations/Inventory adjustment [14]\"",
+    "why": "Indicates a negative virtual adjustment that may affect the computed virtual stock used by the scheduler."
+   },
+   {
+    "ref": "T1",
+    "quote": "\"last_run\": \"2026-12-23 14:29\", \"next_run\": \"2026-12-24 14:28\"",
+    "why": "Shows the procurement scheduler ran recently, but no RFQ was created."
+   }
+  ],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check the computed virtual stock for the product (available_qty + virtual_qty) to see if it is above the minimum.",
+   "Review the procurement rule settings (stock.rule) for the product to ensure it uses the correct route (Buy).",
+   "Inspect the logs for the procurement scheduler around its last run for any warnings or errors related to this product.",
+   "Verify that the product has at least one active vendor (seller) defined.",
+   "Confirm that the orderpoint is linked to the correct warehouse and that the warehouse is active."
+  ]
+ },
+ "tokens": {
+  "prompt": 60612,
+  "completion": 3914,
+  "total": 64526,
+  "cached_prompt": 40448,
+  "max_call_prompt": 5361
+ },
+ "llm_calls": 16,
+ "rate_limit_waits": 15,
+ "rate_limit_wait_secs": 185.0,
+ "seconds": 205.13,
+ "seconds_excluding_waits": 20.13,
+ "llm_seconds": 18.8,
+ "llm_call_seconds": [
+  0.95,
+  0.54,
+  0.46,
+  0.58,
+  0.95,
+  0.18,
+  0.74,
+  0.2,
+  0.83,
+  0.18,
+  0.72,
+  0.22,
+  0.83,
+  0.19,
+  1.34,
+  0.22,
+  0.53,
+  0.73,
+  0.4,
+  0.92,
+  0.2,
+  1.08,
+  0.2,
+  0.57,
+  0.95,
+  0.28,
+  0.9,
+  0.27,
+  0.26,
+  0.99,
+  0.27,
+  1.12
+ ],
+ "tool_seconds": 1.33,
+ "toolbox_start_seconds": 1.36,
+ "status": "ok",
+ "finished_at": "2026-12-24T13:16:52+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0114402
+}

@@ -1,0 +1,85 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-02",
+ "title": "Lumber Inc ki invoice abhi bhi Not Paid",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "evidence failed verification (T1: unknown ref 'T1'; T2: unknown ref 'T2'); asked model to correct it"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Verify if a payment record exists for partner 'Lumber Inc' on date '2026-12-23' using the Payments module.",
+  "Check the status of invoice 'INV-2026-12-23' in the Invoices list to confirm if it is posted.",
+  "Search for any unpaid invoices linked to 'Lumber Inc' using the search tool with filters for partner and state.",
+  "Review the server logs for any errors related to invoice posting or payment processing on date '2026-12-23'."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Verify if a payment record exists for partner 'Lumber Inc' on date '2026-12-23' using the Payments module.",
+   "Check the status of invoice 'INV-2026-12-23' in the Invoices list to confirm if it is posted.",
+   "Search for any unpaid invoices linked to 'Lumber Inc' using the search tool with filters for partner and state.",
+   "Review the server logs for any errors related to invoice posting or payment processing on date '2026-12-23'."
+  ]
+ },
+ "tokens": {
+  "prompt": 7098,
+  "completion": 522,
+  "total": 7620,
+  "cached_prompt": 3650,
+  "max_call_prompt": 3802
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 337.2,
+ "seconds_excluding_waits": 337.2,
+ "llm_seconds": 337.2,
+ "llm_call_seconds": [
+  256.41,
+  80.79
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.11,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:08:29+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

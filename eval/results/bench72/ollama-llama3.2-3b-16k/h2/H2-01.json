@@ -1,0 +1,248 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-01",
+ "title": "Bill nahi ban raha",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-23",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T3 repeated T1 (same tool and arguments); Odoo not called again",
+  "T6 repeated T1 (same tool and arguments); Odoo not called again",
+  "repeat guard: 2 repeated calls; asked the model to conclude",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": "['amount_total', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "account.move",
+    "filters": "[['amount_total', '>', 0], ['state', '!=', 'draft']]"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['amount_total', '>', 0...state', '!=', 'draft']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['amount_total', 'state']\", in",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "2 validation errors for search_records",
+      "ref": "T1",
+      "why": "filters and fields are not correctly formatted"
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters and fields in the search_records tool",
+     "Verify the accountant's configuration and settings",
+     "Check if the PO confirm is correctly set up"
+    ],
+    "verdict": "not sure"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'cause': None, 'evidence..., 'verdict': 'not sure'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": "['amount_total', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "account.move",
+    "filters": "[['amount_total', '>', 0], ['state', '!=', 'draft']]"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['amount_total', '>', 0...state', '!=', 'draft']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['amount_total', 'state']\", in",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "cause": null,
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters and fields in the search_records tool",
+     "Verify the accountant's configuration and settings",
+     "Check if the PO confirm is correctly set up"
+    ],
+    "verdict": "not sure"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'cause': None, 'confiden..., 'verdict': 'not sure'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.03,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "evidence": [
+     {
+      "quote": "Field required [type=missing, input_value=",
+      "ref": "T4",
+      "why": "The model parameter is missing"
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the filters and fields in the search_records tool",
+     "Verify the accountant's configuration and settings",
+     "Check if the PO confirm is correctly set up"
+    ],
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": "The model parameter is missing",
+    "confidence": "low",
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'evidence': [{'quote': '..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": "['amount_total', 'state']",
+    "filters": "[['amount_total', '>', 0], ['state', '!=', 'draft']]",
+    "limit": "10",
+    "model": "account.move",
+    "order": "date_order desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['amount_total', '>', 0...state', '!=', 'draft']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['amount_total', 'state']\", in",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "account.move",
+    "user_login": "admin"
+   },
+   "ok": true,
+   "result": "{\"user\": {\"id\": 2, \"login\": \"admin\", \"name\": \"Mitchell Admin\", \"active\": true, \"internal_user\": true, \"groups\": [\"Administration / Access Rights\", \"Administration / Settings\", \"Bank / Validate bank account\", \"Bypass HTML Field Sanitize\", \"Dashboard / Admin\", \"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / Administrator\", \"Inven",
+   "secs": 1.32,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "next_checks": [
+     "Check the filters and fields in the search_records tool",
+     "Verify the accountant's configuration and settings",
+     "Check if the PO confirm is correctly set up"
+    ],
+    "suggested_fix": null,
+    "verdict": "no fault found",
+    "cause": null,
+    "confidence": "low",
+    "evidence": [
+     {
+      "quote": "Field required [type=missing, input_value=",
+      "ref": "T4",
+      "why": "The model parameter is missing"
+     }
+    ],
+    "fix_steps": []
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'next_checks': ['Check t...ing'}], 'fix_steps': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 29228,
+  "completion": 861,
+  "total": 30089,
+  "cached_prompt": 20020,
+  "max_call_prompt": 4307
+ },
+ "llm_calls": 10,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 556.06,
+ "seconds_excluding_waits": 556.06,
+ "llm_seconds": 554.45,
+ "llm_call_seconds": [
+  166.43,
+  27.27,
+  29.16,
+  70.54,
+  19.68,
+  28.24,
+  18.43,
+  63.55,
+  87.06,
+  44.09
+ ],
+ "tool_seconds": 1.61,
+ "toolbox_start_seconds": 1.37,
+ "status": "ok",
+ "finished_at": "2026-12-23T19:44:20+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

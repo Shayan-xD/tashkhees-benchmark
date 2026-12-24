@@ -1,0 +1,502 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-11",
+ "title": "Ready Mat ka PO ban hi nahi raha",
+ "expected_verdict": "cause",
+ "type": "decoy",
+ "shape": "decoy",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-23",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "supplier_rank",
+     "payment_term_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 5,
+    "model": "res.partner"
+   },
+   "quote": "\"name\": \"Ready Mat\", \"supplier_rank\": 3",
+   "why": "The vendor exists in the system.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "property_supplier_payment_term_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 1,
+    "model": "res.partner"
+   },
+   "quote": "\"property_supplier_payment_term_id\": \"Immediate Payment [1]\"",
+   "why": "Vendor has a supplier payment term assigned.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "partner_id",
+     "state"
+    ],
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      12
+     ]
+    ],
+    "limit": 5,
+    "model": "purchase.order"
+   },
+   "quote": "\"partner_id\": \"Ready Mat [12]\"",
+   "why": "There are existing purchase orders for this vendor, so PO creation normally works.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 1,
+    "model": "res.partner"
+   },
+   "quote": "\"active\": true",
+   "why": "The vendor is active, not archived.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "active",
+     "write_date"
+    ],
+    "filters": [],
+    "limit": 10,
+    "model": "account.payment.term",
+    "order": "write_date desc"
+   },
+   "quote": "\"name\": \"Immediate Payment\", \"active\": true",
+   "why": "The assigned payment term is active.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check server logs (error level) while selecting the vendor in the PO form to capture any onchange exception.",
+  "Enable developer mode and inspect the onchange method on the vendor field for custom constraints.",
+  "Verify if any custom module overrides purchase.order creation or adds a domain on supplier_id.",
+  "Confirm the vendor's property_supplier_payment_term_id is still valid after recent changes (no archive).",
+  "Check if the current user (admin) has any record rules that could restrict purchase order creation for this vendor."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "active",
+     "write_date"
+    ],
+    "filters": [],
+    "limit": 10,
+    "model": "account.payment.term",
+    "order": "write_date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.payment.term\", \"total\": 11, \"returned\": 10, \"records\": [{\"id\": 11, \"name\": \"90 days, on the 10th\", \"active\": true, \"write_date\": \"2026-10-28 11:25:21\"}, {\"id\": 2, \"name\": \"15 Days\", \"active\": true, \"write_date\": \"2026-10-28 11:25:02\"}, {\"id\": 3, \"name\": \"21 Days\", \"active\": true, \"write_date\": \"2026-10-28 11:25:02\"}, {\"id\": 4, \"name\": \"30 Days\", \"active\": true, \"write_date\": \"20",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "supplier_rank",
+     "payment_term_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 5,
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 12, \"name\": \"Ready Mat\", \"supplier_rank\": 3}], \"ignored_fields\": [\"payment_term_id\"], \"did_you_mean\": {\"payment_term_id\": [\"payment_token_ids\", \"id\", \"property_payment_term_id\", \"property_supplier_payment_term_id\", \"parent_id\"]}}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "property_supplier_payment_term_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 1,
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 12, \"name\": \"Ready Mat\", \"property_supplier_payment_term_id\": \"Immediate Payment [1]\"}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "read_log",
+   "args": {
+    "keyword": "Ready Mat",
+    "level": "ERROR",
+    "since": "2026-12-20",
+    "tail": 20
+   },
+   "ok": true,
+   "result": "{\"matched\": 0, \"returned\": 0, \"truncated\": false, \"scanned_partial_file\": true, \"hidden_own_entries\": 251, \"entries\": []}",
+   "secs": 0.4,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "partner_id",
+     "state"
+    ],
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      12
+     ]
+    ],
+    "limit": 5,
+    "model": "purchase.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"purchase.order\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 11, \"name\": \"P00011\", \"partner_id\": \"Ready Mat [12]\", \"state\": \"purchase\"}, {\"id\": 7, \"name\": \"P00007\", \"partner_id\": \"Ready Mat [12]\", \"state\": \"draft\"}, {\"id\": 4, \"name\": \"P00004\", \"partner_id\": \"Ready Mat [12]\", \"state\": \"sent\"}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "read_log",
+   "args": {
+    "keyword": "purchase.order",
+    "level": "ERROR",
+    "since": "2026-12-20",
+    "tail": 20
+   },
+   "ok": true,
+   "result": "{\"matched\": 0, \"returned\": 0, \"truncated\": false, \"scanned_partial_file\": true, \"hidden_own_entries\": 251, \"entries\": []}",
+   "secs": 0.3,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "read_log",
+   "args": {
+    "keyword": "payment term",
+    "level": "WARNING",
+    "since": "2026-12-20",
+    "tail": 20
+   },
+   "ok": true,
+   "result": "{\"matched\": 0, \"returned\": 0, \"truncated\": false, \"scanned_partial_file\": true, \"hidden_own_entries\": 251, \"entries\": []}",
+   "secs": 0.34,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type"
+    ],
+    "filters": [
+     [
+      "type",
+      "=",
+      "purchase"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.journal"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.journal\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 2, \"name\": \"Vendor Bills\", \"type\": \"purchase\"}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "model_id",
+     "domain_force"
+    ],
+    "filters": [
+     [
+      "model_id",
+      "ilike",
+      "purchase.order"
+     ]
+    ],
+    "limit": 20,
+    "model": "ir.rule"
+   },
+   "ok": true,
+   "result": "{\"model\": \"ir.rule\", \"total\": 4, \"returned\": 4, \"records\": [{\"id\": 164, \"name\": \"Portal Purchase Order Lines\", \"model_id\": \"Purchase Order Line [570]\", \"domain_force\": \"['|',('order_id.message_partner_ids','child_of',[user.commercial_partner_id.id]),('order_id.partner_id','child_of',[u...\"}, {\"id\": 161, \"name\": \"Portal Purchase Orders\", \"model_id\": \"Purchase Order [569]\", \"domain_force\": \"['|', ('",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 1,
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 12, \"name\": \"Ready Mat\", \"active\": true}]}",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T11",
+   "tool": "read_log",
+   "args": {
+    "keyword": "warning",
+    "level": "WARNING",
+    "since": "2026-12-20",
+    "tail": 20
+   },
+   "ok": true,
+   "result": "{\"matched\": 1, \"returned\": 1, \"truncated\": false, \"scanned_partial_file\": true, \"hidden_own_entries\": 251, \"entries\": [\"2026-12-21 16:59:06,020 1 WARNING erpdb odoo.http: Unable to modify this PoS Configuration because you can't modify Restrict Categories, Available PoS Product Categories while a session is open. \"]}",
+   "secs": 0.27,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T12",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Ready Mat"
+     ]
+    ],
+    "limit": 1,
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 12, \"name\": \"Ready Mat\", \"company_id\": \"none\"}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "\"name\": \"Ready Mat\", \"supplier_rank\": 3",
+    "why": "The vendor exists in the system."
+   },
+   {
+    "ref": "T3",
+    "quote": "\"property_supplier_payment_term_id\": \"Immediate Payment [1]\"",
+    "why": "Vendor has a supplier payment term assigned."
+   },
+   {
+    "ref": "T5",
+    "quote": "\"partner_id\": \"Ready Mat [12]\"",
+    "why": "There are existing purchase orders for this vendor, so PO creation normally works."
+   },
+   {
+    "ref": "T10",
+    "quote": "\"active\": true",
+    "why": "The vendor is active, not archived."
+   },
+   {
+    "ref": "T1",
+    "quote": "\"name\": \"Immediate Payment\", \"active\": true",
+    "why": "The assigned payment term is active."
+   }
+  ],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check server logs (error level) while selecting the vendor in the PO form to capture any onchange exception.",
+   "Enable developer mode and inspect the onchange method on the vendor field for custom constraints.",
+   "Verify if any custom module overrides purchase.order creation or adds a domain on supplier_id.",
+   "Confirm the vendor's property_supplier_payment_term_id is still valid after recent changes (no archive).",
+   "Check if the current user (admin) has any record rules that could restrict purchase order creation for this vendor."
+  ]
+ },
+ "tokens": {
+  "prompt": 53836,
+  "completion": 5235,
+  "total": 59071,
+  "cached_prompt": 46592,
+  "max_call_prompt": 4622
+ },
+ "llm_calls": 14,
+ "rate_limit_waits": 7,
+ "rate_limit_wait_secs": 40.0,
+ "seconds": 56.45,
+ "seconds_excluding_waits": 16.45,
+ "llm_seconds": 14.47,
+ "llm_call_seconds": [
+  0.93,
+  0.48,
+  0.54,
+  0.52,
+  0.76,
+  1.25,
+  0.2,
+  0.86,
+  0.22,
+  0.85,
+  0.18,
+  0.86,
+  0.22,
+  0.81,
+  1.49,
+  0.21,
+  0.4,
+  0.84,
+  0.89,
+  0.19,
+  1.77
+ ],
+ "tool_seconds": 1.97,
+ "toolbox_start_seconds": 1.98,
+ "status": "ok",
+ "finished_at": "2026-12-23T14:59:42+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0112164
+}

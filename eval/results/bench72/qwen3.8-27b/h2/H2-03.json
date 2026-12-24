@@ -1,0 +1,536 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-03",
+ "title": "Payment ki thi, invoice abhi bhi open",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen/qwen3.8-27b",
+ "model_name": "qwen3.8-27b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "no fault found",
+ "cause": "The invoice INV/2026/00007 totals $2068.85 but only a $500.00 payment was registered, so its 'Partially Paid' status is correct and expected; the remaining $1568.85 is still unpaid and no double entry occurred.",
+ "confidence": "high",
+ "suggested_fix": null,
+ "evidence": [
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      11
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "quote": "\"state\": \"posted\", \"payment_state\": \"partial\", \"amount_untaxed\": 1799.0, \"amount_tax\": 269.85, \"amount_total\": 2068.85, \"amount_residual\": 1568.85",
+   "why": "Shows the invoice INV/2026/00007 is posted with a $2068.85 total but $1568.85 residual, i.e. only partly paid.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      11
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "quote": "\"name\": \"INV/2026/00007\", \"move_type\": \"out_invoice\"",
+   "why": "Identifies the offending invoice in the ticket.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      11
+     ]
+    ],
+    "model": "account.payment",
+    "order": "date desc"
+   },
+   "quote": "\"amount\": 500.0, \"date\": \"2026-12-24\", \"state\": \"posted\", \"ref\": \"INV/2026/00007\"",
+   "why": "The registered payment is $500 against this invoice, explaining the partial rather than full state.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "move_id",
+     "account_id",
+     "partner_id",
+     "debit",
+     "credit",
+     "full_reconcile_id",
+     "reconciled",
+     "payment_id"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      637
+     ]
+    ],
+    "model": "account.move.line"
+   },
+   "quote": "\"move_id\": \"INV/2026/00007 [637]\", \"account_id\": \"121000 Account Receivable [6]\"",
+   "why": "Identifies the invoice AR line.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "move_id",
+     "account_id",
+     "partner_id",
+     "debit",
+     "credit",
+     "full_reconcile_id",
+     "reconciled",
+     "payment_id"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      637
+     ]
+    ],
+    "model": "account.move.line"
+   },
+   "quote": "\"debit\": 2068.85, \"credit\": 0.0, \"full_reconcile_id\": \"none\", \"reconciled\": false",
+   "why": "The invoice AR line is fully open (not reconciled), confirming the payment was not over-reconciled and no duplicate entry exists.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "move_id",
+     "name",
+     "account_id",
+     "debit",
+     "credit",
+     "partner_id",
+     "payment_id",
+     "full_reconcile_id"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      638
+     ]
+    ],
+    "model": "account.move.line"
+   },
+   "quote": "\"debit\": 0.0, \"credit\": 500.0, \"partner_id\": \"Gemini Furniture [11]\", \"payment_id\": \"PBNK1/2026/00003 [42]\"",
+   "why": "The payment entry only reduces AR by $500 and has no full_reconcile, so it does not wrongly close the invoice.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "T8 repeated T6 (same tool and arguments); Odoo not called again",
+  "T11 repeated T1 (same tool and arguments); Odoo not called again",
+  "repeat guard: 2 repeated calls; asked the model to conclude",
+  "final answer salvaged from rejected tool call (tool_use_failed)",
+  "evidence failed verification (T4: quote not found in T4 result (not one continuous piece of it, and not fields of one object); T3: quote not found in T3 result (not one continuous piece of it, and not fields of one object); T9: quote not found in T9 result (not one continuous piece of it, and not fields of one object); T7: quote not found in T7 result (not one continuous piece of it, and not fields of one object)); asked model to correct it"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "If Gemini Furniture actually paid the full $2068.85, register the additional $1568.85 payment with reference INV/2026/00007 so it reconciles the invoice to Paid.",
+  "Register the remaining balance once the customer confirms the outstanding $1568.85.",
+  "No correction is needed for the current $500 entry."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "get_unreconciled_payments",
+   "args": {
+    "partner": null
+   },
+   "ok": true,
+   "result": "{\"count\": 0, \"unreconciled_payments\": []}",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "gemini"
+     ]
+    ],
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 11, \"name\": \"Gemini Furniture\", \"is_company\": true, \"email\": \"gemini_furniture@fake.geminifurniture.com\", \"comment\": null}]}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      11
+     ]
+    ],
+    "model": "account.payment",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.payment\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 42, \"name\": \"PBNK1/2026/00003\", \"partner_id\": \"Gemini Furniture [11]\", \"payment_type\": \"inbound\", \"amount\": 500.0, \"date\": \"2026-12-24\", \"state\": \"posted\", \"ref\": \"INV/2026/00007\", \"is_reconciled\": true}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      11
+     ],
+     [
+      "state",
+      "=",
+      "posted"
+     ]
+    ],
+    "model": "account.move",
+    "order": "date desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 638, \"name\": \"PBNK1/2026/00003\", \"move_type\": \"entry\", \"partner_id\": \"Gemini Furniture [11]\", \"invoice_date\": null, \"state\": \"posted\", \"payment_state\": \"not_paid\", \"amount_untaxed\": 0.0, \"amount_tax\": 0.0, \"amount_total\": 500.0, \"amount_residual\": 0.0}, {\"id\": 637, \"name\": \"INV/2026/00007\", \"move_type\": \"out_invoice\", \"partner",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [
+      "partner_id",
+      "=",
+      11
+     ],
+     [
+      "move_type",
+      "=",
+      "payment"
+     ]
+    ],
+    "model": "account.move",
+    "order": "invoice_date"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"invoice_origin\"]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [],
+     [],
+     []
+    ],
+    "model": "account.move.line"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: filter must be [field, operator, value], got []",
+   "secs": 0.02,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T7",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "move_id",
+     "name",
+     "account_id",
+     "debit",
+     "credit",
+     "partner_id",
+     "payment_id",
+     "full_reconcile_id"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      638
+     ]
+    ],
+    "model": "account.move.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 1751, \"move_id\": \"PBNK1/2026/00003 (INV/2026/00007) [638]\", \"name\": \"Customer Payment $ 500.00 - Gemini Furniture - 12/24/2026\", \"account_id\": \"121000 Account Receivable [6]\", \"debit\": 0.0, \"credit\": 500.0, \"partner_id\": \"Gemini Furniture [11]\", \"payment_id\": \"PBNK1/2026/00003 [42]\", \"full_reconcile_id\": \"none\"}, {\"id\": 1",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T8",
+   "tool": "search_records",
+   "args": {
+    "filters": [
+     [],
+     [],
+     []
+    ],
+    "model": "account.move.line"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: filter must be [field, operator, value], got []",
+   "secs": 0.0,
+   "repeat_of": "T6",
+   "by_code": false
+  },
+  {
+   "ref": "T9",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "move_id",
+     "account_id",
+     "partner_id",
+     "debit",
+     "credit",
+     "full_reconcile_id",
+     "reconciled",
+     "payment_id"
+    ],
+    "filters": [
+     [
+      "move_id",
+      "=",
+      637
+     ]
+    ],
+    "model": "account.move.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 1749, \"name\": \"INV/2026/00007\", \"move_id\": \"INV/2026/00007 [637]\", \"account_id\": \"121000 Account Receivable [6]\", \"partner_id\": \"Gemini Furniture [11]\", \"debit\": 2068.85, \"credit\": 0.0, \"full_reconcile_id\": \"none\", \"reconciled\": false, \"payment_id\": \"none\"}, {\"id\": 1748, \"name\": \"15%\", \"move_id\": \"INV/2026/00007 [637]\", \"",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T10",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "move_id",
+     "account_id",
+     "partner_id",
+     "debit",
+     "credit",
+     "full_reconcile_id",
+     "reconciled"
+    ],
+    "filters": [
+     [
+      "account_id",
+      "=",
+      "6"
+     ],
+     [
+      "partner_id",
+      "=",
+      "11"
+     ],
+     [
+      "move_id",
+      "!=",
+      "637"
+     ],
+     [
+      "move_id",
+      "!=",
+      "638"
+     ]
+    ],
+    "model": "account.move.line",
+    "order": ""
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move.line\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T11",
+   "tool": "get_unreconciled_payments",
+   "args": {
+    "partner": null
+   },
+   "ok": true,
+   "result": "{\"count\": 0, \"unreconciled_payments\": []}",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "no fault found",
+  "cause": "The invoice INV/2026/00007 totals $2068.85 but only a $500.00 payment was registered, so its 'Partially Paid' status is correct and expected; the remaining $1568.85 is still unpaid and no double entry occurred.",
+  "evidence": [
+   {
+    "ref": "T4",
+    "quote": "\"state\": \"posted\", \"payment_state\": \"partial\", \"amount_untaxed\": 1799.0, \"amount_tax\": 269.85, \"amount_total\": 2068.85, \"amount_residual\": 1568.85",
+    "why": "Shows the invoice INV/2026/00007 is posted with a $2068.85 total but $1568.85 residual, i.e. only partly paid."
+   },
+   {
+    "ref": "T4",
+    "quote": "\"name\": \"INV/2026/00007\", \"move_type\": \"out_invoice\"",
+    "why": "Identifies the offending invoice in the ticket."
+   },
+   {
+    "ref": "T3",
+    "quote": "\"amount\": 500.0, \"date\": \"2026-12-24\", \"state\": \"posted\", \"ref\": \"INV/2026/00007\"",
+    "why": "The registered payment is $500 against this invoice, explaining the partial rather than full state."
+   },
+   {
+    "ref": "T9",
+    "quote": "\"move_id\": \"INV/2026/00007 [637]\", \"account_id\": \"121000 Account Receivable [6]\"",
+    "why": "Identifies the invoice AR line."
+   },
+   {
+    "ref": "T9",
+    "quote": "\"debit\": 2068.85, \"credit\": 0.0, \"full_reconcile_id\": \"none\", \"reconciled\": false",
+    "why": "The invoice AR line is fully open (not reconciled), confirming the payment was not over-reconciled and no duplicate entry exists."
+   },
+   {
+    "ref": "T7",
+    "quote": "\"debit\": 0.0, \"credit\": 500.0, \"partner_id\": \"Gemini Furniture [11]\", \"payment_id\": \"PBNK1/2026/00003 [42]\"",
+    "why": "The payment entry only reduces AR by $500 and has no full_reconcile, so it does not wrongly close the invoice."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "If Gemini Furniture actually paid the full $2068.85, register the additional $1568.85 payment with reference INV/2026/00007 so it reconciles the invoice to Paid.",
+   "Register the remaining balance once the customer confirms the outstanding $1568.85.",
+   "No correction is needed for the current $500 entry."
+  ]
+ },
+ "tokens": {
+  "prompt": 41469,
+  "completion": 1493,
+  "total": 42962,
+  "cached_prompt": 12288,
+  "max_call_prompt": 5653
+ },
+ "llm_calls": 9,
+ "rate_limit_waits": 9,
+ "rate_limit_wait_secs": 208.0,
+ "seconds": 224.74,
+ "seconds_excluding_waits": 16.74,
+ "llm_seconds": 16.02,
+ "llm_call_seconds": [
+  1.06,
+  0.24,
+  1.05,
+  0.24,
+  1.0,
+  0.26,
+  1.03,
+  0.25,
+  0.88,
+  0.26,
+  1.7,
+  0.25,
+  1.3,
+  0.2,
+  1.19,
+  0.25,
+  2.36,
+  0.27,
+  2.23
+ ],
+ "tool_seconds": 0.72,
+ "toolbox_start_seconds": 2.76,
+ "status": "ok",
+ "finished_at": "2026-12-24T12:50:54+00:00",
+ "attempts": 3,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.0391472
+}

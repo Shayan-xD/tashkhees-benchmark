@@ -1,0 +1,87 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-09",
+ "title": "Can't remove the Acme order I made by mistake",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "evidence failed verification (T1: unknown ref 'T1'; T2: unknown ref 'T2'); asked model to correct it"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Verify the order's current state using search_records with model 'sale.order' and filter for partner_id.name = 'Acme Corporation'.",
+  "Check if the order is in state 'sent' or 'confirmed' using the same search.",
+  "Confirm access rules for the user 'admin' on model 'sale.order' to ensure they can view and modify the order.",
+  "Check if any custom rules or workflows are preventing deletion of orders.",
+  "Review the Odoo configuration for sales order states and deletion policies using get_settings and get_access_rules."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Verify the order's current state using search_records with model 'sale.order' and filter for partner_id.name = 'Acme Corporation'.",
+   "Check if the order is in state 'sent' or 'confirmed' using the same search.",
+   "Confirm access rules for the user 'admin' on model 'sale.order' to ensure they can view and modify the order.",
+   "Check if any custom rules or workflows are preventing deletion of orders.",
+   "Review the Odoo configuration for sales order states and deletion policies using get_settings and get_access_rules."
+  ]
+ },
+ "tokens": {
+  "prompt": 6975,
+  "completion": 416,
+  "total": 7391,
+  "cached_prompt": 3549,
+  "max_call_prompt": 3683
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 292.74,
+ "seconds_excluding_waits": 292.74,
+ "llm_seconds": 292.74,
+ "llm_call_seconds": [
+  218.11,
+  74.63
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.19,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:36:09+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

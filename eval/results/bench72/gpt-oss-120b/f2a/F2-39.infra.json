@@ -1,0 +1,20 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-39",
+ "title": "Software ka invoice nahi ban raha",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-24",
+ "status": "infra_error",
+ "infra_error": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+ "attempts": 1,
+ "tokens": null,
+ "seconds": null,
+ "finished_at": "2026-12-24T13:21:50+00:00"
+}

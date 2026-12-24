@@ -1,0 +1,62 @@
+[
+ {
+  "name": "or-llama-3.3-70b",
+  "provider": "openrouter",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "at": "2026-12-14T16:02:09+00:00",
+  "ok": true,
+  "tool_called": "get_weather",
+  "arguments": {
+   "city": "Lahore"
+  },
+  "key": "key 1",
+  "tokens": {
+   "prompt": 242,
+   "completion": 25,
+   "total": 267,
+   "cached_prompt": 96,
+   "max_call_prompt": 242
+  },
+  "cost_usd": 0.00016252999999999998
+ },
+ {
+  "name": "or-gpt-oss-120b",
+  "provider": "openrouter",
+  "model": "openai/gpt-oss-120b",
+  "at": "2026-12-14T16:02:11+00:00",
+  "ok": true,
+  "tool_called": "get_weather",
+  "arguments": {
+   "city": "Lahore"
+  },
+  "key": "key 1",
+  "tokens": {
+   "prompt": 130,
+   "completion": 49,
+   "total": 179,
+   "cached_prompt": 32,
+   "max_call_prompt": 130
+  },
+  "cost_usd": 2.9339999999999994e-05
+ },
+ {
+  "name": "or-qwen3.8-27b",
+  "provider": "openrouter",
+  "model": "qwen/qwen3.8-27b",
+  "at": "2026-12-14T16:02:12+00:00",
+  "ok": true,
+  "tool_called": "get_weather",
+  "arguments": {
+   "city": "Lahore"
+  },
+  "key": "key 1",
+  "tokens": {
+   "prompt": 316,
+   "completion": 65,
+   "total": 381,
+   "cached_prompt": 0,
+   "max_call_prompt": 316
+  },
+  "cost_usd": 0.00033719999999999996
+ }
+]

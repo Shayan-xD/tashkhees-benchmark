@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "h2",
+ "id": "H2-19",
+ "title": "MO 40 legs maang raha hai",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if there is a custom field or rule that modifies the default table leg count.",
+  "Verify the product template for the table to confirm the default leg count is 4.",
+  "Search for any purchase order or manufacturing order (MO) with a description or note mentioning a change in leg count.",
+  "Check if any user or group has modified the default configuration for table products.",
+  "Review the access rules for the manufacturing order or product template to see if any user has been granted special permissions to modify leg counts."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if there is a custom field or rule that modifies the default table leg count.",
+   "Verify the product template for the table to confirm the default leg count is 4.",
+   "Search for any purchase order or manufacturing order (MO) with a description or note mentioning a change in leg count.",
+   "Check if any user or group has modified the default configuration for table products.",
+   "Review the access rules for the manufacturing order or product template to see if any user has been granted special permissions to modify leg counts."
+  ]
+ },
+ "tokens": {
+  "prompt": 3271,
+  "completion": 151,
+  "total": 3422,
+  "cached_prompt": 0,
+  "max_call_prompt": 3271
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 175.46,
+ "seconds_excluding_waits": 175.46,
+ "llm_seconds": 175.46,
+ "llm_call_seconds": [
+  175.46
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.23,
+ "status": "ok",
+ "finished_at": "2026-12-24T04:56:15+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

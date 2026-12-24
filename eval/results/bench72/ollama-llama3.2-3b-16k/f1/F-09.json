@@ -1,0 +1,187 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-09",
+ "title": "Can't remove the Acme order I made by mistake",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "llama3.2-3b-16k",
+ "model_name": "ollama-llama3.2-3b-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "T4 repeated T1 (same tool and arguments); Odoo not called again",
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "model": "sale.order",
+    "filters": "[['state', '!=', 'draft'], ['state', '!=', 'posted']]",
+    "fields": "['name', 'state']",
+    "limit": "10",
+    "order": "date_order desc"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['state', '!=', 'draft'...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'state']\", input_type",
+   "secs": 0.0,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null,
+    "next_checks": [
+     "Check the filters used in the search_records tool, specifically the 'filters' parameter, to ensure they are correct and valid."
+    ],
+    "verdict": "not sure",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The error message indicates a validation error in the search_records tool"
+     }
+    ],
+    "confidence": "low"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '...}], 'confidence': 'low'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "suggested_fix": null,
+    "verdict": "not sure",
+    "cause": null,
+    "confidence": "low",
+    "confirm_fixed": null,
+    "evidence": [
+     {
+      "quote": "Field required [type=missing, input_value={'suggested_fix': None, '...}",
+      "ref": "T2",
+      "why": "The error message indicates a missing required field in the search_records tool"
+     }
+    ],
+    "fix_steps": [],
+    "next_checks": [
+     "Check the 'model' parameter in the search_records tool to ensure it is set to 'sale.order'."
+    ]
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'suggested_fix': None, '... set to 'sale.order'.\"]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.04,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "filters": "[['state', '!=', 'draft'], ['state', '!=', 'posted']]",
+    "fields": "['name', 'state']",
+    "limit": "10",
+    "order": "date_order desc",
+    "model": "sale.order"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 2 validation errors for search_recordsArguments\nfilters\n  Input should be a valid list [type=list_type, input_value=\"[['state', '!=', 'draft'...tate', '!=', 'posted']]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nfields\n  Input should be a valid list [type=list_type, input_value=\"['name', 'state']\", input_type",
+   "secs": 0.0,
+   "repeat_of": "T1",
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "next_checks": [
+     "Check the filters used in the search_records tool, specifically the 'filters' parameter, to ensure they are correct and valid."
+    ],
+    "verdict": "no fault found",
+    "cause": null,
+    "evidence": [
+     {
+      "quote": "Input should be a valid list",
+      "ref": "T1",
+      "why": "The error message indicates a validation error in the search_records tool"
+     }
+    ],
+    "confidence": "low",
+    "suggested_fix": null,
+    "fix_steps": [],
+    "confirm_fixed": null
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: 1 validation error for search_recordsArguments\nmodel\n  Field required [type=missing, input_value={'next_checks': [\"Check t..., 'confirm_fixed': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+   "secs": 0.01,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 16448,
+  "completion": 577,
+  "total": 17025,
+  "cached_prompt": 13790,
+  "max_call_prompt": 3674
+ },
+ "llm_calls": 7,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 200.26,
+ "seconds_excluding_waits": 200.26,
+ "llm_seconds": 200.19,
+ "llm_call_seconds": [
+  18.98,
+  25.62,
+  25.44,
+  14.65,
+  71.94,
+  26.34,
+  17.22
+ ],
+ "tool_seconds": 0.06,
+ "toolbox_start_seconds": 2.13,
+ "status": "ok",
+ "finished_at": "2026-12-24T00:48:31+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

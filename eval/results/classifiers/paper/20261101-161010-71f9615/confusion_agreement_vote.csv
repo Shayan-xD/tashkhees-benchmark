@@ -1,0 +1,10 @@
+true \ predicted,access_rights,email,no_fault,payment_reconciliation,product_config,scheduled_job,settings,tax_config,too_vague
+access_rights,13,0,0,0,0,0,0,2,8
+email,3,17,0,1,0,0,2,0,0
+no_fault,0,0,3,1,0,0,0,18,1
+payment_reconciliation,0,0,0,22,0,0,0,0,1
+product_config,3,0,0,0,17,0,0,1,2
+scheduled_job,1,18,0,1,0,3,0,0,0
+settings,5,0,1,1,0,0,3,11,2
+tax_config,0,0,0,1,0,0,3,18,1
+too_vague,0,0,1,0,0,0,0,0,7

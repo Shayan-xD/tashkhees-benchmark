@@ -1,0 +1,84 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-10",
+ "title": "Invoice Analysis mein sirf meri invoices",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "qwen3-4b-instruct-16k",
+ "model_name": "ollama-qwen3-4b-instruct-16k",
+ "provider": "ollama",
+ "run": 1,
+ "today": "2026-12-24",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if Mitchell's invoices exist in the database using search_records with partner_id.name containing 'Azure' or 'Deco'.",
+  "Verify the user 'demo' has access rules that restrict view to only their own invoices via get_access_rules with model 'account.move' and user_login 'demo'.",
+  "Check if there are saved filters on the invoice report view that limit visibility using get_report_filters with model 'sale.report' and user_login 'demo'.",
+  "Search for any active invoices related to Azure Interior or Deco using search_records with filters on partner_id.name and state = 'posted'.",
+  "Review the server logs for any deletion or access-related errors using read_log with keyword 'delete' or 'invoice' and level 'ERROR'."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [],
+ "raw_answer": {
+  "verdict": "not sure",
+  "cause": null,
+  "evidence": [],
+  "confidence": "low",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": null,
+  "next_checks": [
+   "Check if Mitchell's invoices exist in the database using search_records with partner_id.name containing 'Azure' or 'Deco'.",
+   "Verify the user 'demo' has access rules that restrict view to only their own invoices via get_access_rules with model 'account.move' and user_login 'demo'.",
+   "Check if there are saved filters on the invoice report view that limit visibility using get_report_filters with model 'sale.report' and user_login 'demo'.",
+   "Search for any active invoices related to Azure Interior or Deco using search_records with filters on partner_id.name and state = 'posted'.",
+   "Review the server logs for any deletion or access-related errors using read_log with keyword 'delete' or 'invoice' and level 'ERROR'."
+  ]
+ },
+ "tokens": {
+  "prompt": 3306,
+  "completion": 201,
+  "total": 3507,
+  "cached_prompt": 0,
+  "max_call_prompt": 3306
+ },
+ "llm_calls": 1,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 197.34,
+ "seconds_excluding_waits": 197.34,
+ "llm_seconds": 197.34,
+ "llm_call_seconds": [
+  197.34
+ ],
+ "tool_seconds": 0,
+ "toolbox_start_seconds": 1.2,
+ "status": "ok",
+ "finished_at": "2026-12-24T05:39:37+00:00",
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.0
+}

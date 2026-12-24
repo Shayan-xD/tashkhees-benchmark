@@ -1,0 +1,24 @@
+{
+  "note": "Reference for eval.reached on the hard-set baseline run 1 (17 of 20 tickets, H2-01..H2-17), from the read-only script of 2026-12-14 (before fix/hard-set-harness). cause = injector check pass 1; created = new id on pass 2; run_ids = records the run read that the reset deleted.",
+  "full": "eval/results/hard/openai_gpt-oss-120b.full.jsonl.gz",
+  "tickets": {
+    "H2-01": {"class": "reached but mislabelled", "cause": ["purchase.order", 68], "created": true, "run_ids": [65], "read": ["T1", "T2"]},
+    "H2-02": {"class": "never reached", "cause": ["product.product", 34], "created": false, "read": [], "linked": ["T9"]},
+    "H2-03": {"class": "reached but mislabelled", "cause": ["account.move", 451], "created": true, "run_ids": [446], "read": ["T2"]},
+    "H2-04": {"class": "reached but mislabelled", "cause": ["product.pricelist.item", 69], "created": true, "run_ids": [66], "read": ["T4", "T8"]},
+    "H2-05": {"class": "reached but mislabelled", "cause": ["mrp.bom", 6], "created": false, "read": ["T2", "T4"]},
+    "H2-06": {"class": "never reached", "cause": ["stock.picking", 144], "created": true, "run_ids": [], "read": []},
+    "H2-07": {"class": "correct"},
+    "H2-08": {"class": "reached but mislabelled", "cause": ["stock.quant", 97], "created": false, "read": ["T4"]},
+    "H2-09": {"class": "never reached", "cause": ["product.pricelist.item", 71], "created": true, "run_ids": [], "read": []},
+    "H2-10": {"class": "reached but mislabelled", "cause": ["res.company", 1], "created": false, "read": ["T1"]},
+    "H2-11": {"class": "correct"},
+    "H2-12": {"class": "correct"},
+    "H2-13": {"class": "reached but mislabelled", "cause": ["product.template", 11], "created": false, "read": ["T1"]},
+    "H2-14": {"class": "correct"},
+    "H2-15": {"class": "correct"},
+    "H2-16": {"class": "correct"},
+    "H2-17": {"class": "correct"}
+  },
+  "counts": {"correct": 7, "reached but mislabelled": 7, "never reached": 3}
+}
