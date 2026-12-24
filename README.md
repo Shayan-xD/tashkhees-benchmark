@@ -2,6 +2,8 @@
 
 Companion repository for the paper 'Tashkhees: A Read-Only LLM Agent for Evidence-Grounded ERP Fault Diagnosis with Human Approval' (UET Lahore, MS AI, Generative AI AI-515). All tickets are synthetic; no real customer data is included.
 
+Parts of the code and tickets were written with an AI coding assistant (Claude Code, Anthropic) and reviewed by the authors; see the paper's Acknowledgment.
+
 ## Folder map
 
 | Path | What |
