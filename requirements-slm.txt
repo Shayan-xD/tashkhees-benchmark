@@ -1,0 +1,5 @@
+# Small-model (SLM) experiment, slm/train_slm.py (run on a GPU, e.g. Colab: slm/colab_slm.ipynb)
+-r requirements.txt
+transformers
+peft
+datasets

@@ -1,0 +1,24 @@
+# local environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# logs
+*.log
+odoo/logs/
+# local Odoo config with your own master password
+odoo/config/odoo.local.conf
+# run-time state written by new runs (keys, in-flight ticket, fault-injection state)
+data/key_state*.json
+eval/results/*/key_state*.json
+eval/results/bench72/in_progress.json
+eval/results/**/*.tmp
+eval/results/*/inject_state/
+eval/results/f2/
+# results of your own future runs: write them to a new folder under runs/
+runs/
