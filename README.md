@@ -74,8 +74,7 @@ The results are the final snapshot of the development repository at commit bc431
 the Wilson 95% interval for correct, fault vs healthy correct, median seconds, tokens and tool calls, and cost per
 ticket in USD and PKR; then pooled results for complete models, exact McNemar tests against gpt-oss-120b (Groq),
 the trivial baselines, and which models are incomplete and why. Infrastructure failures (quota, 429, 402, 403,
-timeouts) are never scored and never counted as "not sure". This snapshot was taken while the cloud round was
-still running; models marked incomplete in `SUMMARY.md` are incomplete in this snapshot.
+timeouts) are never scored and never counted as "not sure".
 
 ## Limitations
 
