@@ -1,0 +1,164 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-05",
+ "title": "Shop ka register open nahi ho raha",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The POS configuration \"Shop\" has no payment methods assigned, causing the error when opening the register.",
+ "confidence": "high",
+ "suggested_fix": "Assign at least one payment method to the POS configuration \"Shop\".",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "payment_method_ids"
+    ],
+    "limit": 5,
+    "model": "pos.config"
+   },
+   "quote": "\"payment_method_ids\": \"none\"",
+   "why": "Shows that the POS config has no payment methods set",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name"
+    ],
+    "limit": 10,
+    "model": "pos.payment.method"
+   },
+   "quote": "{\"id\": 1, \"name\": \"Cash\"}",
+   "why": "Confirms that payment methods exist in the system",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: In the \"Payment Methods\" tab, add \"Cash\" and any other desired methods such as \"Bank\" or \"Card\"."
+ ],
+ "fix_steps": [
+  "Navigate to Point of Sale > Configuration > Point of Sale and open the \"Shop\" configuration.",
+  "In the \"Payment Methods\" tab, add \"Cash\" and any other desired methods such as \"Bank\" or \"Card\".",
+  "Save the configuration and close the editor."
+ ],
+ "confirm_fixed": "Open the POS \"Shop\" and attempt to open the register; the error should no longer appear.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "payment_method_ids"
+    ],
+    "limit": 5,
+    "model": "pos.config"
+   },
+   "ok": true,
+   "result": "{\"model\": \"pos.config\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 1, \"name\": \"Shop\", \"payment_method_ids\": \"none\"}]}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name"
+    ],
+    "limit": 10,
+    "model": "pos.payment.method"
+   },
+   "ok": true,
+   "result": "{\"model\": \"pos.payment.method\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 3, \"name\": \"Customer Account\"}, {\"id\": 2, \"name\": \"Bank\"}, {\"id\": 1, \"name\": \"Cash\"}]}",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The POS configuration \"Shop\" has no payment methods assigned, causing the error when opening the register.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"payment_method_ids\": \"none\"",
+    "why": "Shows that the POS config has no payment methods set"
+   },
+   {
+    "ref": "T2",
+    "quote": "{\"id\": 1, \"name\": \"Cash\"}",
+    "why": "Confirms that payment methods exist in the system"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Assign at least one payment method to the POS configuration \"Shop\".",
+  "fix_steps": [
+   "Navigate to Point of Sale > Configuration > Point of Sale and open the \"Shop\" configuration.",
+   "In the \"Payment Methods\" tab, add \"Cash\" and any other desired methods such as \"Bank\" or \"Card\".",
+   "Save the configuration and close the editor."
+  ],
+  "confirm_fixed": "Open the POS \"Shop\" and attempt to open the register; the error should no longer appear.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 8421,
+  "completion": 2608,
+  "total": 11029,
+  "cached_prompt": 2560,
+  "max_call_prompt": 2902
+ },
+ "llm_calls": 3,
+ "rate_limit_waits": 1,
+ "rate_limit_wait_secs": 20.0,
+ "seconds": 24.66,
+ "seconds_excluding_waits": 4.66,
+ "llm_seconds": 4.41,
+ "llm_call_seconds": [
+  2.54,
+  0.47,
+  0.3,
+  1.1
+ ],
+ "tool_seconds": 0.26,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:23:43+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.001413975
+}

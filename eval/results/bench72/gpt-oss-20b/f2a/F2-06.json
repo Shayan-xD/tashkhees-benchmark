@@ -1,0 +1,190 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-06",
+ "title": "2 Cabinet with Doors ka koi record nahi",
+ "expected_verdict": "cause",
+ "type": "cross-module",
+ "shape": "fault",
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "verdict": "no fault found",
+ "cause": "The system correctly records 2 units pending delivery for the order S00768, but the user may not be seeing this due to a view or filter issue.",
+ "confidence": "high",
+ "suggested_fix": null,
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "order_id",
+     "product_id",
+     "product_uom_qty",
+     "qty_delivered",
+     "qty_to_deliver",
+     "name"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ],
+     [
+      "product_id.name",
+      "ilike",
+      "Doors"
+     ]
+    ],
+    "limit": 10,
+    "model": "sale.order.line"
+   },
+   "quote": "\"qty_to_deliver\": 2.0",
+   "why": "Shows 2 units still to be delivered for the order line",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T2",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "sale.order",
+    "user_login": "admin"
+   },
+   "quote": "\"groups\": [\"Administration / Access Rights\", \"Administration / Settings\", \"Bank / Validate bank account\", \"Bypass HTML Field Sanitize\", \"Dashboard / Admin\", \"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / Administrator\", \"Invento",
+   "why": "Shows admin belongs to groups with full sales order access",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "evidence failed verification (T2: quote not found in T2 result (not one continuous piece of it, and not fields of one object)); asked model to correct it"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [
+  "Check if the user has any default or personal filters applied that hide lines with pending quantities.",
+  "Confirm the user is viewing the correct sales order (S00768) and not a different order."
+ ],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "order_id",
+     "product_id",
+     "product_uom_qty",
+     "qty_delivered",
+     "qty_to_deliver",
+     "name"
+    ],
+    "filters": [
+     [
+      "product_id.name",
+      "ilike",
+      "Cabinet"
+     ],
+     [
+      "product_id.name",
+      "ilike",
+      "Doors"
+     ]
+    ],
+    "limit": 10,
+    "model": "sale.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order.line\", \"total\": 3, \"returned\": 3, \"records\": [{\"id\": 754, \"order_id\": \"S00768 [710]\", \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 5.0, \"qty_delivered\": 3.0, \"qty_to_deliver\": 2.0, \"name\": \"[E-COM11] Cabinet with Doors\"}, {\"id\": 88, \"order_id\": \"S00085 [62]\", \"product_id\": \"[E-COM11] Cabinet with Doors [21]\", \"product_uom_qty\": 10.0, \"qty_delivered\": ",
+   "secs": 0.1,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "sale.order",
+    "user_login": "admin"
+   },
+   "ok": true,
+   "result": "{\"user\": {\"id\": 2, \"login\": \"admin\", \"name\": \"Mitchell Admin\", \"active\": true, \"internal_user\": true, \"groups\": [\"Administration / Access Rights\", \"Administration / Settings\", \"Bank / Validate bank account\", \"Bypass HTML Field Sanitize\", \"Dashboard / Admin\", \"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / Administrator\", \"Inven",
+   "secs": 0.23,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "no fault found",
+  "cause": "The system correctly records 2 units pending delivery for the order S00768, but the user may not be seeing this due to a view or filter issue.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"qty_to_deliver\": 2.0",
+    "why": "Shows 2 units still to be delivered for the order line"
+   },
+   {
+    "ref": "T2",
+    "quote": "\"groups\": [\"Administration / Access Rights\", \"Administration / Settings\", \"Bank / Validate bank account\", \"Bypass HTML Field Sanitize\", \"Dashboard / Admin\", \"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / Administrator\", \"Inventory / User\", \"Invoicing / Billing\", \"Invoicing / Billing Administrator\", \"Manufacturing / Administrator\", \"Manufacturing / User\", \"Point of Sale / Administrator\", \"Point of Sale / User\", \"Purchase / Administrator\", \"Purchase / User\", \"Sales / Administrator\", \"Sales / User: All Documents\", \"Sales / User: Own Documents Only\", \"Technical / Access to export feature\", \"Technical / Mail Template Editor\", \"Technical / Manage Lots / Serial Numbers\", \"Technical / Manage Multiple Stock Locations\", \"Technical / Manage Product Variants\", \"Technical / Manage Work Order Operations\", \"Technical / Quotation Templates\", \"Technical / Send an automatic reminder email to confirm delivery\", \"Technical / Show Accounting Features - Readonly\"]",
+    "why": "Shows admin belongs to groups with full sales order access"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": null,
+  "fix_steps": [],
+  "confirm_fixed": "Verify that the order line for S00768 shows \"Qty to Deliver: 2\" in the sales order form or list view.",
+  "next_checks": [
+   "Check if the user has any default or personal filters applied that hide lines with pending quantities.",
+   "Confirm the user is viewing the correct sales order (S00768) and not a different order."
+  ]
+ },
+ "tokens": {
+  "prompt": 18899,
+  "completion": 4679,
+  "total": 23578,
+  "cached_prompt": 12288,
+  "max_call_prompt": 4502
+ },
+ "llm_calls": 5,
+ "rate_limit_waits": 2,
+ "rate_limit_wait_secs": 42.0,
+ "seconds": 49.67,
+ "seconds_excluding_waits": 7.67,
+ "llm_seconds": 7.34,
+ "llm_call_seconds": [
+  0.59,
+  1.02,
+  1.37,
+  0.19,
+  2.62,
+  0.19,
+  1.36
+ ],
+ "tool_seconds": 0.33,
+ "toolbox_start_seconds": 1.44,
+ "status": "ok",
+ "finished_at": "2026-12-25T02:45:00+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'cause', got 'no fault found'"
+ },
+ "cost_usd": 0.002821125
+}

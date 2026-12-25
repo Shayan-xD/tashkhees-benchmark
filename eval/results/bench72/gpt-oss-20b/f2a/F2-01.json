@@ -1,0 +1,255 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-01",
+ "title": "Office Lamp disappeared from the product list",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": "fault",
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  2
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Office Lamp\" exists but is archived (active = false).",
+ "confidence": "high",
+ "suggested_fix": "Unarchive the product to make it visible again.",
+ "evidence": [
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 10,
+    "model": "product.product"
+   },
+   "quote": "{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false}",
+   "why": "Shows the product record with active set to false in product.product",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 10,
+    "model": "product.template"
+   },
+   "quote": "{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false}",
+   "why": "Confirms the same in product.template",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: Click the \"Unarchive\" button or change the \"Active\" checkbox to true."
+ ],
+ "fix_steps": [
+  "Open the product list in the Inventory app.",
+  "Locate the product \"Office Lamp\" (it will appear in the archived section).",
+  "Click the \"Unarchive\" button or change the \"Active\" checkbox to true.",
+  "Save the changes."
+ ],
+ "confirm_fixed": "Search for \"Office Lamp\" in the product field; it should now appear in the results.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "limit": 10,
+    "model": "product.product"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.product\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.14,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "limit": 10,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 10,
+    "model": "product.product"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.product\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false}]}",
+   "secs": 0.08,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "active"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Lamp"
+     ]
+    ],
+    "include_archived": true,
+    "limit": 10,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Office Lamp\" exists but is archived (active = false).",
+  "evidence": [
+   {
+    "ref": "T3",
+    "quote": "{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false}",
+    "why": "Shows the product record with active set to false in product.product"
+   },
+   {
+    "ref": "T4",
+    "quote": "{\"id\": 6, \"name\": \"Office Lamp\", \"active\": false}",
+    "why": "Confirms the same in product.template"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Unarchive the product to make it visible again.",
+  "fix_steps": [
+   "Open the product list in the Inventory app.",
+   "Locate the product \"Office Lamp\" (it will appear in the archived section).",
+   "Click the \"Unarchive\" button or change the \"Active\" checkbox to true.",
+   "Save the changes."
+  ],
+  "confirm_fixed": "Search for \"Office Lamp\" in the product field; it should now appear in the results.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 14384,
+  "completion": 680,
+  "total": 15064,
+  "cached_prompt": 10752,
+  "max_call_prompt": 3065
+ },
+ "llm_calls": 5,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 2.87,
+ "seconds_excluding_waits": 2.87,
+ "llm_seconds": 2.52,
+ "llm_call_seconds": [
+  0.82,
+  0.35,
+  0.34,
+  0.4,
+  0.61
+ ],
+ "tool_seconds": 0.37,
+ "toolbox_start_seconds": 1.44,
+ "status": "ok",
+ "finished_at": "2026-12-25T02:36:54+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.0012828
+}

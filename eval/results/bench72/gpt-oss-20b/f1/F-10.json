@@ -1,0 +1,163 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-10",
+ "title": "Invoice Analysis mein sirf meri invoices",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The user demo is in the \"Sales / User: Own Documents Only\" group, which applies a record rule that limits visible invoices to those where the invoice_user_id is the user or unset, so the Invoice Analysis report shows only demo’s own invoices.",
+ "confidence": "high",
+ "suggested_fix": "Adjust the user’s group membership so that the record rule does not restrict the view.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "account.move",
+    "user_login": "demo"
+   },
+   "quote": "\"Sales / User: Own Documents Only\"",
+   "why": "Shows the user belongs to the group that enforces the own‑documents rule.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T2",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "account.move",
+    "user_login": "demo"
+   },
+   "quote": "\"domain\": \"[('move_type', 'in', ('out_invoice', 'out_refund')), '|', ('invoice_user_id', '=', user.id), ('invoice_user_id', '=', False)]\"",
+   "why": "Shows the rule that restricts visible invoices to those owned by the user.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: Navigate to the \"Access Rights\" tab and locate the group \"Sales / User: Own Documents Only\"."
+ ],
+ "fix_steps": [
+  "Open the user settings for demo in the Odoo backend.",
+  "Navigate to the \"Access Rights\" tab and locate the group \"Sales / User: Own Documents Only\".",
+  "Remove demo from that group or add demo to the group \"Sales / User: All Documents\" (which has no restriction)."
+ ],
+ "confirm_fixed": "Open the Invoice Analysis report again and verify that invoices created by Mitchell for Azure Interior and Deco now appear.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "partner_id",
+     "state",
+     "date",
+     "amount_total"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Azure"
+     ]
+    ],
+    "limit": 5,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 12, \"returned\": 5, \"records\": [{\"id\": 26, \"name\": \"PBNK1/2026/00001\", \"partner_id\": \"Azure Interior [14]\", \"state\": \"posted\", \"date\": \"2026-10-28\", \"amount_total\": 554.3}, {\"id\": 25, \"name\": \"INV/2026/00005\", \"partner_id\": \"Azure Interior [14]\", \"state\": \"posted\", \"date\": \"2026-10-28\", \"amount_total\": 554.3}, {\"id\": 21, \"name\": \"BNK1/2026/00005\", \"partner_id\": \"A",
+   "secs": 0.55,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "account.move",
+    "user_login": "demo"
+   },
+   "ok": true,
+   "result": "{\"user\": {\"id\": 6, \"login\": \"demo\", \"name\": \"Marc Demo\", \"active\": true, \"internal_user\": true, \"groups\": [\"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / User\", \"Invoicing / Billing\", \"Manufacturing / User\", \"Point of Sale / User\", \"Purchase / User\", \"Sales / User: Own Documents Only\", \"Technical / Access to export feature\", \"",
+   "secs": 0.21,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The user demo is in the \"Sales / User: Own Documents Only\" group, which applies a record rule that limits visible invoices to those where the invoice_user_id is the user or unset, so the Invoice Analysis report shows only demo’s own invoices.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "\"Sales / User: Own Documents Only\"",
+    "why": "Shows the user belongs to the group that enforces the own‑documents rule."
+   },
+   {
+    "ref": "T2",
+    "quote": "\"domain\": \"[('move_type', 'in', ('out_invoice', 'out_refund')), '|', ('invoice_user_id', '=', user.id), ('invoice_user_id', '=', False)]\"",
+    "why": "Shows the rule that restricts visible invoices to those owned by the user."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Adjust the user’s group membership so that the record rule does not restrict the view.",
+  "fix_steps": [
+   "Open the user settings for demo in the Odoo backend.",
+   "Navigate to the \"Access Rights\" tab and locate the group \"Sales / User: Own Documents Only\".",
+   "Remove demo from that group or add demo to the group \"Sales / User: All Documents\" (which has no restriction)."
+  ],
+  "confirm_fixed": "Open the Invoice Analysis report again and verify that invoices created by Mitchell for Azure Interior and Deco now appear.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 10382,
+  "completion": 1046,
+  "total": 11428,
+  "cached_prompt": 8192,
+  "max_call_prompt": 4585
+ },
+ "llm_calls": 3,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 3.08,
+ "seconds_excluding_waits": 3.08,
+ "llm_seconds": 2.3,
+ "llm_call_seconds": [
+  0.71,
+  0.47,
+  1.12
+ ],
+ "tool_seconds": 0.76,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:31:00+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.00109245
+}

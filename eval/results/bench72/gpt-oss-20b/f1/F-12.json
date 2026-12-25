@@ -1,0 +1,178 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-12",
+ "title": "November rent accrual gayab",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  2
+ ],
+ "verdict": "cause",
+ "cause": "The rent accrual entry exists but is still in draft state, so it is not posted to the journal and does not affect the account balance.",
+ "confidence": "high",
+ "suggested_fix": "Post the draft journal entry to record it in the journal and update the account balance.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "date",
+     "amount_total",
+     "state"
+    ],
+    "filters": [
+     [
+      "amount_total",
+      "=",
+      1200
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move"
+   },
+   "quote": "{\"id\": 655, \"name\": \"MISC/2026/12/0001\", \"date\": \"2026-12-25\", \"amount_total\": 1200.0, \"state\": \"draft\"}",
+   "why": "Shows the move exists with state draft",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: Click the \"Post\" button to validate and post the entry."
+ ],
+ "fix_steps": [
+  "Open the journal entry \"MISC/2026/12/0001\" in the accounting module.",
+  "Verify that the entry shows the correct lines and amounts.",
+  "Click the \"Post\" button to validate and post the entry."
+ ],
+ "confirm_fixed": "After posting, the entry will appear in the Journal Items list and the account balance will reflect the 1,200 increase.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "date",
+     "amount_total",
+     "state"
+    ],
+    "filters": [
+     [
+      "amount_total",
+      "=",
+      1200
+     ],
+     [
+      "date",
+      "ilike",
+      "2026-11"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "date",
+     "amount_total",
+     "state"
+    ],
+    "filters": [
+     [
+      "amount_total",
+      "=",
+      1200
+     ]
+    ],
+    "limit": 10,
+    "model": "account.move"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.move\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 655, \"name\": \"MISC/2026/12/0001\", \"date\": \"2026-12-25\", \"amount_total\": 1200.0, \"state\": \"draft\"}]}",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The rent accrual entry exists but is still in draft state, so it is not posted to the journal and does not affect the account balance.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "{\"id\": 655, \"name\": \"MISC/2026/12/0001\", \"date\": \"2026-12-25\", \"amount_total\": 1200.0, \"state\": \"draft\"}",
+    "why": "Shows the move exists with state draft"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Post the draft journal entry to record it in the journal and update the account balance.",
+  "fix_steps": [
+   "Open the journal entry \"MISC/2026/12/0001\" in the accounting module.",
+   "Verify that the entry shows the correct lines and amounts.",
+   "Click the \"Post\" button to validate and post the entry."
+  ],
+  "confirm_fixed": "After posting, the entry will appear in the Journal Items list and the account balance will reflect the 1,200 increase.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 8433,
+  "completion": 762,
+  "total": 9195,
+  "cached_prompt": 2560,
+  "max_call_prompt": 2926
+ },
+ "llm_calls": 3,
+ "rate_limit_waits": 1,
+ "rate_limit_wait_secs": 12.0,
+ "seconds": 14.74,
+ "seconds_excluding_waits": 2.74,
+ "llm_seconds": 2.48,
+ "llm_call_seconds": [
+  0.81,
+  0.67,
+  0.19,
+  0.81
+ ],
+ "tool_seconds": 0.26,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:34:16+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "expected verdict 'no fault found', got 'cause'"
+ },
+ "cost_usd": 0.000861075
+}

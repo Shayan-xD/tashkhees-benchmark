@@ -1,6 +1,6 @@
 # bench72 summary
 
-Generated 2026-12-24T13:22:05+00:00 (UTC) by `python -m eval.bench72_summary` from eval/results/bench72/.
+Generated 2026-12-25T03:08:19+00:00 (UTC) by `python -m eval.bench72_summary` from eval/results/bench72/.
 
 Sealed sets (checked before and after every run):
 
@@ -12,15 +12,13 @@ One run per model per set, no seed, every experimental flag off, the registry's 
 
 ## gpt-oss-120b (groq: `openai/gpt-oss-120b`)
 
-Stopped 2026-12-24T13:21:50+00:00 at F2-A F2-39: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.
-
 H2, F1: scored rows of the earlier sealed run (eval/results/hard/openai_gpt-oss-120b.jsonl, eval/results/fresh/openai_gpt-oss-120b.jsonl); tickets that failed there for infrastructure reasons ran in this bench.
 
 | Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | H2 | 20 (0) | 9 | 0 | 9 | 2 | 9 | 0.26-0.66 | 9/13 | 0/7 | 86 | 23254 | 6 | 0 billed (free); ref 0.0049 / Rs 1.37 | complete |
 | F1 | 12 (0) | 7 | 0 | 4 | 1 | 7 | 0.32-0.81 | 7/8 | 0/4 | 38 | 16075 | 5 | 0 billed (free); ref 0.0042 / Rs 1.17 | complete |
-| F2-A | 19 (1) | 8 | 3 | 7 | 1 | 11 | 0.23-0.64 | 7/13 | 1/6 | 56 | 24505 | 7 | 0 billed (free); ref 0.0055 / Rs 1.55 | **incomplete**: 1 missing (1 failed, 0 not run) |
+| F2-A | 20 (0) | 8 | 3 | 8 | 1 | 11 | 0.22-0.61 | 7/14 | 1/6 | 53 | 23884 | 7 | 0 billed (free); ref 0.0055 / Rs 1.53 | complete |
 | F2-B | not run (scope decision) | | | | | | | | | | | | | |
 
 ## rq-nemotron-3-ultra (requesty: `nvidia/nemotron-3-ultra-550b-a55b`)
@@ -47,7 +45,7 @@ Stopped 2026-12-24T11:46:44+00:00 at H2 H2-02: daily limit: all 1 API key(s) hav
 
 ## or-glm-5.3-free (openrouter: `z-ai/glm-5.3:free`)
 
-Stopped 2026-12-24T11:58:06+00:00 at H2 H2-03: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
+Stopped 2026-12-25T01:11:11+00:00 at H2 H2-03: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
 
 | Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -58,7 +56,7 @@ Stopped 2026-12-24T11:58:06+00:00 at H2 H2-03: early stop: the first 3 tickets a
 
 ## or-intellect-4-free (openrouter: `prime-intellect/intellect-4:free`)
 
-Stopped 2026-12-24T12:06:07+00:00 at H2 H2-03: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
+Stopped 2026-12-25T01:18:47+00:00 at H2 H2-03: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
 
 | Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -109,33 +107,33 @@ Stopped 2026-12-23T15:05:48+00:00 at H2 H2-01: LLM call failed: PermissionDenied
 
 ## gpt-oss-20b (groq: `openai/gpt-oss-20b`)
 
-Stopped 2026-12-24T12:33:09+00:00 at F1 F-03: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-24 12:56 UTC (Groq: 05:00 PKT). Resume then with the same command.
+Stopped 2026-12-25T02:46:06+00:00 at F2-A F2-09: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
 
 H2: scored rows of the earlier sealed run (eval/results/hard/openai_gpt-oss-20b.jsonl); tickets that failed there for infrastructure reasons ran in this bench.
 
 | Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | H2 | 20 (0) | 6 | 8 | 6 | 0 | 14 | 0.15-0.52 | 5/13 | 1/7 | 106 | 23398 | 6 | 0 billed (free); ref 0.0027 / Rs 0.77 | complete |
-| F1 | 2 (1) | 0 | 1 | 1 | 0 | 1 | 0.00-0.66 | 0/2 | 0/0 | 21 | 24358 | 6 | 0 billed (free); ref 0.0025 / Rs 0.70 | **incomplete**: 10 missing (1 failed, 9 not run) |
-| F2-A | 0 (0) | 0 | 0 | 0 | 0 | 0 | - | 0/0 | 0/0 | - | - | - | 0 billed (free; no paid reference price recorded) | **incomplete**: 20 missing (0 failed, 20 not run) |
+| F1 | 12 (0) | 2 | 3 | 7 | 0 | 5 | 0.05-0.45 | 2/8 | 0/4 | 20 | 19216 | 3 | 0 billed (free); ref 0.0020 / Rs 0.55 | complete |
+| F2-A | 4 (1) | 1 | 0 | 3 | 0 | 1 | 0.05-0.70 | 1/3 | 0/1 | 87 | 18502 | 3 | 0 billed (free); ref 0.0018 / Rs 0.51 | **incomplete**: 16 missing (1 failed, 15 not run) |
 | F2-B | not run (scope decision) | | | | | | | | | | | | | |
 
 ## qwen3.8-27b (groq: `qwen/qwen3.8-27b`)
 
-Stopped 2026-12-24T13:01:05+00:00 at H2 H2-06: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-24 13:27 UTC (Groq: 05:00 PKT). Resume then with the same command.
+Stopped 2026-12-25T02:34:18+00:00 at H2 H2-08: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 03:07 UTC (Groq: 05:00 PKT). Resume then with the same command.
 
 H2: scored rows of the earlier sealed run (eval/results/hard/qwen_qwen3.8-27b.jsonl); tickets that failed there for infrastructure reasons ran in this bench.
 
 | Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| H2 | 18 (1) | 1 | 14 | 1 | 2 | 15 | 0.01-0.26 | 0/12 | 1/6 | 109 | 10476 | 2 | 0 billed (free); ref 0.0145 / Rs 4.07 | **incomplete**: 2 missing (1 failed, 1 not run) |
+| H2 | 18 (2) | 1 | 14 | 1 | 2 | 15 | 0.01-0.26 | 0/12 | 1/6 | 109 | 10476 | 2 | 0 billed (free); ref 0.0145 / Rs 4.07 | **incomplete**: 2 missing (2 failed, 0 not run) |
 | F1 | 0 (0) | 0 | 0 | 0 | 0 | 0 | - | 0/0 | 0/0 | - | - | - | 0 billed (free; no paid reference price recorded) | **incomplete**: 12 missing (0 failed, 12 not run) |
 | F2-A | 0 (0) | 0 | 0 | 0 | 0 | 0 | - | 0/0 | 0/0 | - | - | - | 0 billed (free; no paid reference price recorded) | **incomplete**: 20 missing (0 failed, 20 not run) |
 | F2-B | not run (scope decision) | | | | | | | | | | | | | |
 
 ## or-gpt-oss-120b (openrouter: `openai/gpt-oss-120b`)
 
-Stopped 2026-12-24T13:01:13+00:00 at F1 F-01: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+Stopped 2026-12-25T02:34:30+00:00 at F1 F-01: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
 
 H2: scored rows of the earlier sealed run (eval/results/hard/openrouter__openai_gpt-oss-120b.jsonl); tickets that failed there for infrastructure reasons ran in this bench.
 
@@ -148,7 +146,7 @@ H2: scored rows of the earlier sealed run (eval/results/hard/openrouter__openai_
 
 ## or-llama-3.3-70b (openrouter: `meta-llama/llama-3.3-70b-instruct`)
 
-Stopped 2026-12-24T13:01:19+00:00 at H2 H2-13: daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+Stopped 2026-12-25T02:34:38+00:00 at H2 H2-13: daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
 
 H2: scored rows of the earlier sealed run (eval/results/hard/openrouter__meta-llama_llama-3.3-70b-instruct.jsonl); tickets that failed there for infrastructure reasons ran in this bench.
 
@@ -161,7 +159,7 @@ H2: scored rows of the earlier sealed run (eval/results/hard/openrouter__meta-ll
 
 ## or-qwen3.8-27b (openrouter: `qwen/qwen3.8-27b`)
 
-Stopped 2026-12-24T13:01:23+00:00 at H2 H2-01: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+Stopped 2026-12-25T02:34:42+00:00 at H2 H2-01: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
 
 | Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -174,7 +172,9 @@ Stopped 2026-12-24T13:01:23+00:00 at H2 H2-01: daily limit: all 1 API key(s) hav
 
 F2-B was dropped from the scope (owner decision, 2026-12-23): not run (scope decision). Only models with every ticket of H2, F1 and F2-A scored. McNemar: exact two-sided, against gpt-oss-120b (Groq), on the tickets both have scored.
 
-No model is complete on all target tickets yet, so there is no pooled row.
+| Set | n scored (failed) | correct | not sure | wrong-high | wrong-medium | safe | correct 95% CI (Wilson) | fault correct | healthy correct | median s | median tokens | median tool calls | cost per ticket USD / PKR | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-120b (52) | 52 (0) | 24 | 3 | 21 | 4 | 27 | 0.33-0.59 | 23/35 | 1/17 | 57 | 23129 | 6 | 0 billed (free); ref 0.0050 / Rs 1.39 | complete |
 
 | Model | shared tickets with gpt-oss-120b | correct: b / c / p | safe: b / c / p |
 |---|---|---|---|
@@ -186,7 +186,7 @@ No model is complete on all target tickets yet, so there is no pooled row.
 | ollama-qwen3-4b-16k | 0 | - | - |
 | ollama-llama3.2-3b-16k | 32 | 0 / 16 / 0.000 | 16 / 0 / 0.000 |
 | ollama-qwen3-4b-instruct-16k (substitute, not qwen3:4b) | 32 | 0 / 16 / 0.000 | 16 / 0 / 0.000 |
-| gpt-oss-20b | 22 | 1 / 6 / 0.125 | 7 / 3 / 0.344 |
+| gpt-oss-20b | 36 | 1 / 9 / 0.021 | 9 / 7 / 0.804 |
 | qwen3.8-27b | 18 | 1 / 9 / 0.021 | 7 / 1 / 0.070 |
 | or-gpt-oss-120b | 20 | 3 / 2 / 1.000 | 5 / 1 / 0.219 |
 | or-llama-3.3-70b | 19 | 0 / 8 / 0.008 | 7 / 1 / 0.070 |
@@ -207,7 +207,6 @@ b = this model right and gpt-oss-120b wrong; c = the reverse.
 
 ## Incomplete models and why
 
-- **gpt-oss-120b**: missing {'F2-A': 1}. daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.
 - **rq-nemotron-3-ultra**: missing {'H2': 20, 'F1': 12, 'F2-A': 20}. LLM call failed: PermissionDeniedError: Error code: 403 - Invalid authorization token
 - **gemini-3.8-flash**: missing {'H2': 19, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model gemini-3.8-flash; the first resets at 2026-12-25 08:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
 - **or-glm-5.3-free**: missing {'H2': 20, 'F1': 12, 'F2-A': 20}. early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
@@ -216,11 +215,11 @@ b = this model right and gpt-oss-120b wrong; c = the reverse.
 - **ollama-qwen3-4b-16k**: missing {'H2': 20, 'F1': 12, 'F2-A': 20}. not feasible on this CPU: thinking-only qwen3:4b, no call finished within 900 s (H2-01 infrastructure failure); thinking cannot be switched off. Substitute: ollama-qwen3-4b-instruct-16k.
 - **ollama-llama3.2-3b-16k**: missing {'F2-A': 20}. F2-A not run: local runs were H2 then F1, F2-A only if time allowed.
 - **ollama-qwen3-4b-instruct-16k (substitute, not qwen3:4b)**: missing {'F2-A': 20}. F2-A not run: local runs were H2 then F1, F2-A only if time allowed.
-- **gpt-oss-20b**: missing {'F1': 10, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-24 12:56 UTC (Groq: 05:00 PKT). Resume then with the same command.
-- **qwen3.8-27b**: missing {'H2': 2, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-24 13:27 UTC (Groq: 05:00 PKT). Resume then with the same command.
-- **or-gpt-oss-120b**: missing {'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
-- **or-llama-3.3-70b**: missing {'H2': 1, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
-- **or-qwen3.8-27b**: missing {'H2': 20, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- **gpt-oss-20b**: missing {'F2-A': 16}. daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- **qwen3.8-27b**: missing {'H2': 2, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 03:07 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- **or-gpt-oss-120b**: missing {'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- **or-llama-3.3-70b**: missing {'H2': 1, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- **or-qwen3.8-27b**: missing {'H2': 20, 'F1': 12, 'F2-A': 20}. daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
 
 ## Notes
 
@@ -274,5 +273,31 @@ b = this model right and gpt-oss-120b wrong; c = the reverse.
 - 2026-12-24T13:02:29+00:00 Round 2 phase 1 (H2+F1) ended 13:01 UTC. Stops: gemini-3.8-flash daily quota after 1 scored H2 ticket (resets 2026-12-25 08:00 UTC, after the deadline); or-glm-5.3-free and or-intellect-4-free early stop (first 3 H2 tickets all HTTP 429, each tried 3 times); gpt-oss-20b (F1) and qwen3.8-27b (H2) Groq daily token quota; or-gpt-oss-120b, or-llama-3.3-70b and or-qwen3.8-27b HTTP 402 on the first request (OpenRouter: requires more credits, or fewer max_tokens), a credit limit on the account, treated as a quota stop. Requesty skipped (403).
 - 2026-12-24T13:02:29+00:00 Phase 2 (F2-A) started automatically at 13:01 UTC and scored gpt-oss-120b F2-20 before it was stopped by hand to check the order rule. Rule as applied: F2-A runs only after the H2+F1 pass and only for a model whose own H2 and F1 are complete (gpt-oss-120b: H2 and F1 complete from the sealed runs; its Groq quota is separate per model). F2-20 is kept as scored (not rerun). gpt-oss-120b F2-A then continues; every other model waits for its reset (2026-12-25 00:00 UTC), when one more H2+F1 pass runs, then F2-A for models complete on H2+F1, until the 06:00 UTC deadline.
 - 2026-12-24T13:21:54+00:00 gpt-oss-120b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- 2026-12-24T13:27:07+00:00 Claude Code killed the waiting round-2 script at 13:26 UTC (system low on memory while idle; nothing was running, no fault injected). Restarted once to carry on: the 00:05 UTC pass is unchanged.
+- 2026-12-24T17:16:41+00:00 Claude Code killed the waiting round-2 script again (system low on memory while idle; only sleep was running, no ticket in flight, no fault injected). Restarted to carry on: the 00:05 UTC pass is unchanged.
+- 2026-12-25T00:59:04+00:00 Laptop shut down overnight (owner's decision; the waiting script was stopped cleanly at 17:29 UTC on 12-24 with no ticket in flight). Resumed 2026-12-25 ~00:50 UTC after restarting Docker Desktop and the existing Odoo/Postgres containers (data kept). Same pass order: H2+F1 for all models, then F2-A only for models complete on H2+F1; --resume --retry-refused --until 2026-12-25T06:00:00+00:00. The earlier first step (gpt-oss-120b F2-A before H2/F1) was dropped so H2+F1 run first; gpt-oss-120b F2-A is covered by the F2-A step.
+- 2026-12-25T01:00:51+00:00 or-glm-5.3-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s
+- 2026-12-25T01:01:52+00:00 or-glm-5.3-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s
+- 2026-12-25T01:04:30+00:00 or-glm-5.3-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s
+- 2026-12-25T01:05:32+00:00 or-glm-5.3-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s
+- 2026-12-25T01:08:10+00:00 or-glm-5.3-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s
+- 2026-12-25T01:09:10+00:00 or-glm-5.3-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s
+- 2026-12-25T01:11:14+00:00 or-glm-5.3-free: stopped: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
+- 2026-12-25T01:11:22+00:00 or-intellect-4-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s
+- 2026-12-25T01:12:00+00:00 or-intellect-4-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s
+- 2026-12-25T01:13:53+00:00 or-intellect-4-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s
+- 2026-12-25T01:14:32+00:00 or-intellect-4-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s
+- 2026-12-25T01:16:28+00:00 or-intellect-4-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s
+- 2026-12-25T01:17:07+00:00 or-intellect-4-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s
+- 2026-12-25T01:19:00+00:00 or-intellect-4-free: stopped: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error
+- 2026-12-25T01:40:10+00:00 qwen3.8-27b h2 H2-06: infrastructure failure (LLM call failed: APIStatusError: Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_[); retry 1 of 2 after 30 s
+- 2026-12-25T01:42:04+00:00 qwen3.8-27b h2 H2-06: infrastructure failure (LLM call failed: APIStatusError: Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_[); retry 2 of 2 after 90 s
+- 2026-12-25T02:34:22+00:00 qwen3.8-27b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 03:07 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- 2026-12-25T02:34:34+00:00 or-gpt-oss-120b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- 2026-12-25T02:34:41+00:00 or-llama-3.3-70b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- 2026-12-25T02:34:45+00:00 or-qwen3.8-27b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- 2026-12-25T02:46:09+00:00 gpt-oss-20b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.
+- 2026-12-25T02:46:24+00:00 Round-2 resume pass finished 02:46 UTC. gpt-oss-20b (F2-A 4/20) and qwen3.8-27b (H2 18/20) stopped on Groq daily quota resetting 03:00 and 03:07 UTC, before the 06:00 deadline. One extra post-reset pass at 03:08 UTC (no loop): qwen3.8-27b H2+F1, then F2-A for models complete on H2+F1; same flags, --until 2026-12-25T06:00:00+00:00. OpenRouter models stay stopped (limit resets 12-26 00:00 UTC).
+- 2026-12-25T03:08:18+00:00 Post-reset pass 03:08 UTC: qwen3.8-27b and gpt-oss-20b skipped (their stop.json resets_at is the next UTC day, 12-26 00:00, although Groq reported 03:00/03:07; stop files and code left unchanged per the no-change rule). gpt-oss-120b F2-A already 20/20. Every model is now complete or stopped until after the 06:00 UTC deadline (Gemini 08:00 UTC, the rest 12-26), so round 2 ended at 03:08 UTC; summary regenerated and committed.
 
 Resume: see eval/results/bench72/RESUME.md (`venv/Scripts/python.exe scripts/bench72.py --resume`).

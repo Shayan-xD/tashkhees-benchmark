@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T13:22:05+00:00",
+ "updated_at": "2026-12-25T03:08:19+00:00",
  "hashes": [
   "5b4ed433437beca874880700e86b04c4d37c3f9efcc36e8816282894478f7d3e  data/hard_set.yaml",
   "6f046b5b126e5751fb91efe9ee8f026862376a758412219505233cbd408af37e  data/fresh_set.yaml",
@@ -184,13 +184,7 @@
    }
   },
   "gpt-oss-120b": {
-   "stop": {
-    "time": "2026-12-24T13:21:50+00:00",
-    "set": "f2a",
-    "ticket": "F2-39",
-    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-    "resets_at": "2026-12-25T00:00:00+00:00"
-   },
+   "stop": null,
    "sets": {
     "f2a": {
      "total": 20,
@@ -213,25 +207,21 @@
       "F2-30",
       "F2-31",
       "F2-35",
-      "F2-36"
+      "F2-36",
+      "F2-39"
      ],
-     "failed_infra": {
-      "F2-39": {
-       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-       "time": "2026-12-24T13:21:50+00:00"
-      }
-     },
+     "failed_infra": {},
      "not_run": []
     }
    }
   },
   "or-glm-5.3-free": {
    "stop": {
-    "time": "2026-12-24T11:58:06+00:00",
+    "time": "2026-12-25T01:11:11+00:00",
     "set": "h2",
     "ticket": "H2-03",
     "reason": "early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -240,15 +230,15 @@
      "failed_infra": {
       "H2-01": {
        "reason": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-       "time": "2026-12-24T11:50:30+00:00"
+       "time": "2026-12-25T01:03:52+00:00"
       },
       "H2-02": {
        "reason": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-       "time": "2026-12-24T11:54:19+00:00"
+       "time": "2026-12-25T01:07:33+00:00"
       },
       "H2-03": {
        "reason": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-       "time": "2026-12-24T11:58:06+00:00"
+       "time": "2026-12-25T01:11:11+00:00"
       }
      },
      "not_run": [
@@ -321,11 +311,11 @@
   },
   "or-intellect-4-free": {
    "stop": {
-    "time": "2026-12-24T12:06:07+00:00",
+    "time": "2026-12-25T01:18:47+00:00",
     "set": "h2",
     "ticket": "H2-03",
     "reason": "early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -334,15 +324,15 @@
      "failed_infra": {
       "H2-01": {
        "reason": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-       "time": "2026-12-24T12:00:44+00:00"
+       "time": "2026-12-25T01:13:38+00:00"
       },
       "H2-02": {
        "reason": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-       "time": "2026-12-24T12:03:27+00:00"
+       "time": "2026-12-25T01:16:11+00:00"
       },
       "H2-03": {
        "reason": "LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
-       "time": "2026-12-24T12:06:07+00:00"
+       "time": "2026-12-25T01:18:47+00:00"
       }
      },
      "not_run": [
@@ -741,11 +731,11 @@
   },
   "gpt-oss-20b": {
    "stop": {
-    "time": "2026-12-24T12:33:09+00:00",
-    "set": "f1",
-    "ticket": "F-03",
-    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-24 12:56 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "time": "2026-12-25T02:46:06+00:00",
+    "set": "f2a",
+    "ticket": "F2-09",
+    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -779,15 +769,8 @@
      "total": 12,
      "done": [
       "F-01",
-      "F-02"
-     ],
-     "failed_infra": {
-      "F-03": {
-       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-24 12:56 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-       "time": "2026-12-24T12:33:09+00:00"
-      }
-     },
-     "not_run": [
+      "F-02",
+      "F-03",
       "F-04",
       "F-05",
       "F-06",
@@ -797,18 +780,25 @@
       "F-10",
       "F-11",
       "F-12"
-     ]
+     ],
+     "failed_infra": {},
+     "not_run": []
     },
     "f2a": {
      "total": 20,
-     "done": [],
-     "failed_infra": {},
-     "not_run": [
+     "done": [
       "F2-01",
       "F2-02",
       "F2-03",
-      "F2-06",
-      "F2-09",
+      "F2-06"
+     ],
+     "failed_infra": {
+      "F2-09": {
+       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+       "time": "2026-12-25T02:46:06+00:00"
+      }
+     },
+     "not_run": [
       "F2-10",
       "F2-11",
       "F2-14",
@@ -830,11 +820,11 @@
   },
   "qwen3.8-27b": {
    "stop": {
-    "time": "2026-12-24T13:01:05+00:00",
+    "time": "2026-12-25T02:34:18+00:00",
     "set": "h2",
-    "ticket": "H2-06",
-    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-24 13:27 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "ticket": "H2-08",
+    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 03:07 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -861,13 +851,15 @@
      ],
      "failed_infra": {
       "H2-06": {
-       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-24 13:27 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-       "time": "2026-12-24T13:01:05+00:00"
+       "reason": "LLM call failed: APIStatusError: Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_[redacted]` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 7129, please reduce ",
+       "time": "2026-12-25T02:30:41+00:00"
+      },
+      "H2-08": {
+       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 03:07 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+       "time": "2026-12-25T02:34:18+00:00"
       }
      },
-     "not_run": [
-      "H2-08"
-     ]
+     "not_run": []
     },
     "f1": {
      "total": 12,
@@ -919,11 +911,11 @@
   },
   "or-gpt-oss-120b": {
    "stop": {
-    "time": "2026-12-24T13:01:13+00:00",
+    "time": "2026-12-25T02:34:30+00:00",
     "set": "f1",
     "ticket": "F-01",
-    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -958,8 +950,8 @@
      "done": [],
      "failed_infra": {
       "F-01": {
-       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-       "time": "2026-12-24T13:01:13+00:00"
+       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+       "time": "2026-12-25T02:34:30+00:00"
       }
      },
      "not_run": [
@@ -1007,11 +999,11 @@
   },
   "or-llama-3.3-70b": {
    "stop": {
-    "time": "2026-12-24T13:01:19+00:00",
+    "time": "2026-12-25T02:34:38+00:00",
     "set": "h2",
     "ticket": "H2-13",
-    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -1039,8 +1031,8 @@
      ],
      "failed_infra": {
       "H2-13": {
-       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-       "time": "2026-12-24T13:01:19+00:00"
+       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+       "time": "2026-12-25T02:34:38+00:00"
       }
      },
      "not_run": []
@@ -1095,11 +1087,11 @@
   },
   "or-qwen3.8-27b": {
    "stop": {
-    "time": "2026-12-24T13:01:23+00:00",
+    "time": "2026-12-25T02:34:42+00:00",
     "set": "h2",
     "ticket": "H2-01",
-    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-    "resets_at": "2026-12-25T00:00:00+00:00"
+    "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+    "resets_at": "2026-12-26T00:00:00+00:00"
    },
    "sets": {
     "h2": {
@@ -1107,8 +1099,8 @@
      "done": [],
      "failed_infra": {
       "H2-01": {
-       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
-       "time": "2026-12-24T13:01:23+00:00"
+       "reason": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+       "time": "2026-12-25T02:34:42+00:00"
       }
      },
      "not_run": [
@@ -1232,6 +1224,32 @@
   "2026-12-24T13:01:26+00:00 or-qwen3.8-27b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
   "2026-12-24T13:02:29+00:00 Round 2 phase 1 (H2+F1) ended 13:01 UTC. Stops: gemini-3.8-flash daily quota after 1 scored H2 ticket (resets 2026-12-25 08:00 UTC, after the deadline); or-glm-5.3-free and or-intellect-4-free early stop (first 3 H2 tickets all HTTP 429, each tried 3 times); gpt-oss-20b (F1) and qwen3.8-27b (H2) Groq daily token quota; or-gpt-oss-120b, or-llama-3.3-70b and or-qwen3.8-27b HTTP 402 on the first request (OpenRouter: requires more credits, or fewer max_tokens), a credit limit on the account, treated as a quota stop. Requesty skipped (403).",
   "2026-12-24T13:02:29+00:00 Phase 2 (F2-A) started automatically at 13:01 UTC and scored gpt-oss-120b F2-20 before it was stopped by hand to check the order rule. Rule as applied: F2-A runs only after the H2+F1 pass and only for a model whose own H2 and F1 are complete (gpt-oss-120b: H2 and F1 complete from the sealed runs; its Groq quota is separate per model). F2-20 is kept as scored (not rerun). gpt-oss-120b F2-A then continues; every other model waits for its reset (2026-12-25 00:00 UTC), when one more H2+F1 pass runs, then F2-A for models complete on H2+F1, until the 06:00 UTC deadline.",
-  "2026-12-24T13:21:54+00:00 gpt-oss-120b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command."
+  "2026-12-24T13:21:54+00:00 gpt-oss-120b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-24 13:36 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+  "2026-12-24T13:27:07+00:00 Claude Code killed the waiting round-2 script at 13:26 UTC (system low on memory while idle; nothing was running, no fault injected). Restarted once to carry on: the 00:05 UTC pass is unchanged.",
+  "2026-12-24T17:16:41+00:00 Claude Code killed the waiting round-2 script again (system low on memory while idle; only sleep was running, no ticket in flight, no fault injected). Restarted to carry on: the 00:05 UTC pass is unchanged.",
+  "2026-12-25T00:59:04+00:00 Laptop shut down overnight (owner's decision; the waiting script was stopped cleanly at 17:29 UTC on 12-24 with no ticket in flight). Resumed 2026-12-25 ~00:50 UTC after restarting Docker Desktop and the existing Odoo/Postgres containers (data kept). Same pass order: H2+F1 for all models, then F2-A only for models complete on H2+F1; --resume --retry-refused --until 2026-12-25T06:00:00+00:00. The earlier first step (gpt-oss-120b F2-A before H2/F1) was dropped so H2+F1 run first; gpt-oss-120b F2-A is covered by the F2-A step.",
+  "2026-12-25T01:00:51+00:00 or-glm-5.3-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s",
+  "2026-12-25T01:01:52+00:00 or-glm-5.3-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s",
+  "2026-12-25T01:04:30+00:00 or-glm-5.3-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s",
+  "2026-12-25T01:05:32+00:00 or-glm-5.3-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s",
+  "2026-12-25T01:08:10+00:00 or-glm-5.3-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s",
+  "2026-12-25T01:09:10+00:00 or-glm-5.3-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s",
+  "2026-12-25T01:11:14+00:00 or-glm-5.3-free: stopped: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
+  "2026-12-25T01:11:22+00:00 or-intellect-4-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s",
+  "2026-12-25T01:12:00+00:00 or-intellect-4-free h2 H2-01: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s",
+  "2026-12-25T01:13:53+00:00 or-intellect-4-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s",
+  "2026-12-25T01:14:32+00:00 or-intellect-4-free h2 H2-02: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s",
+  "2026-12-25T01:16:28+00:00 or-intellect-4-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 1 of 2 after 30 s",
+  "2026-12-25T01:17:07+00:00 or-intellect-4-free h2 H2-03: infrastructure failure (LLM call failed: RateLimitError: Error code: 429 - Provider returned error); retry 2 of 2 after 90 s",
+  "2026-12-25T01:19:00+00:00 or-intellect-4-free: stopped: early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
+  "2026-12-25T01:40:10+00:00 qwen3.8-27b h2 H2-06: infrastructure failure (LLM call failed: APIStatusError: Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_[); retry 1 of 2 after 30 s",
+  "2026-12-25T01:42:04+00:00 qwen3.8-27b h2 H2-06: infrastructure failure (LLM call failed: APIStatusError: Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_[); retry 2 of 2 after 90 s",
+  "2026-12-25T02:34:22+00:00 qwen3.8-27b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-25 03:07 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+  "2026-12-25T02:34:34+00:00 or-gpt-oss-120b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-120b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+  "2026-12-25T02:34:41+00:00 or-llama-3.3-70b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model meta-llama/llama-3.3-70b-instruct; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+  "2026-12-25T02:34:45+00:00 or-qwen3.8-27b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-26 00:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+  "2026-12-25T02:46:09+00:00 gpt-oss-20b: stopped: daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+  "2026-12-25T02:46:24+00:00 Round-2 resume pass finished 02:46 UTC. gpt-oss-20b (F2-A 4/20) and qwen3.8-27b (H2 18/20) stopped on Groq daily quota resetting 03:00 and 03:07 UTC, before the 06:00 deadline. One extra post-reset pass at 03:08 UTC (no loop): qwen3.8-27b H2+F1, then F2-A for models complete on H2+F1; same flags, --until 2026-12-25T06:00:00+00:00. OpenRouter models stay stopped (limit resets 12-26 00:00 UTC).",
+  "2026-12-25T03:08:18+00:00 Post-reset pass 03:08 UTC: qwen3.8-27b and gpt-oss-20b skipped (their stop.json resets_at is the next UTC day, 12-26 00:00, although Groq reported 03:00/03:07; stop files and code left unchanged per the no-change rule). gpt-oss-120b F2-A already 20/20. Every model is now complete or stopped until after the 06:00 UTC deadline (Gemini 08:00 UTC, the rest 12-26), so round 2 ended at 03:08 UTC; summary regenerated and committed."
  ]
 }

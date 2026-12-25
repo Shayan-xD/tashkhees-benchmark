@@ -60,6 +60,8 @@ proposals switched off.
 
 ## Results
 
+The results are the final snapshot of the development repository at commit bc43149, frozen on 2026-12-25 at 03:09 UTC.
+
 | Folder | What |
 |---|---|
 | `eval/results/bench72/` | Per-ticket results of the 72-ticket bench (`<model>/<set>/<id>.json`, full trace in `<id>.full.json.gz`, failures in `<id>.infra.json`, per-model `settings.json` and `stop.json`), `notes.json` (every stop, retry and decision), `STATE.json`, `RESUME.md` and `SUMMARY.md` |

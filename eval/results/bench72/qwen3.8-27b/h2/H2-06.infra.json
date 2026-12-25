@@ -10,11 +10,17 @@
  "model_name": "qwen3.8-27b",
  "provider": "groq",
  "run": 1,
- "today": "2026-12-24",
+ "today": "2026-12-25",
  "status": "infra_error",
- "infra_error": "daily limit: all 1 API key(s) have used up their daily quota for model qwen/qwen3.8-27b; the first resets at 2026-12-24 13:27 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+ "infra_error": "LLM call failed: APIStatusError: Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_[redacted]` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 7129, please reduce ",
  "attempts": 3,
- "tokens": null,
- "seconds": null,
- "finished_at": "2026-12-24T13:01:05+00:00"
+ "tokens": {
+  "prompt": 34786,
+  "completion": 798,
+  "total": 35584,
+  "cached_prompt": 0,
+  "max_call_prompt": 6978
+ },
+ "seconds": 2825.01,
+ "finished_at": "2026-12-25T02:30:41+00:00"
 }

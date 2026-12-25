@@ -1,0 +1,319 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-39",
+ "title": "Software ka invoice nahi ban raha",
+ "expected_verdict": "cause",
+ "type": "single",
+ "shape": "fault",
+ "model": "openai/gpt-oss-120b",
+ "model_name": "gpt-oss-120b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  0,
+  1,
+  3,
+  4
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Office Design Software\" is set to invoicing policy \"Delivery\", so Odoo blocks invoice creation until the related delivery is validated, resulting in the \"no line to invoice\" message.",
+ "confidence": "high",
+ "suggested_fix": "Change the product invoicing policy to \"Invoice on Order\" or validate the delivery picking before creating the invoice.",
+ "evidence": [
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "invoice_policy"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Design Software"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "quote": "\"invoice_policy\": \"delivery\"",
+   "why": "Shows the product is configured to invoice on delivery.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "picking_type_id"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00764"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.picking"
+   },
+   "quote": "\"state\": \"confirmed\"",
+   "why": "The delivery picking for the order is not yet done, so no quantity is considered delivered.",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "invoice_status"
+    ],
+    "filters": [
+     [
+      "order_id.name",
+      "=",
+      "S00764"
+     ]
+    ],
+    "model": "sale.order.line"
+   },
+   "quote": "\"invoice_status\": \"no\"",
+   "why": "The sale order line is not invoiced because delivery has not occurred.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: In Odoo, go to \"Sales > Products > Product Templates\" and open the product \"Office Design Software\".",
+  "fix step not verified: it names something no tool result showed: Edit the field \"Invoicing Policy\" and select \"Invoice on Order\" (instead of \"Delivery\").",
+  "fix step not verified: it names something no tool result showed: Alternatively, go to \"Inventory > Operations > Transfers\", locate the picking \"WH/OUT/00406\" and click \"Validate\" to mark the delivery as done.",
+  "fix step not verified: it names something no tool result showed: Return to the sale order and click \"Create Invoice\" again."
+ ],
+ "fix_steps": [
+  "In Odoo, go to \"Sales > Products > Product Templates\" and open the product \"Office Design Software\".",
+  "Edit the field \"Invoicing Policy\" and select \"Invoice on Order\" (instead of \"Delivery\").",
+  "Save the product.",
+  "Alternatively, go to \"Inventory > Operations > Transfers\", locate the picking \"WH/OUT/00406\" and click \"Validate\" to mark the delivery as done.",
+  "Return to the sale order and click \"Create Invoice\" again."
+ ],
+ "confirm_fixed": "The sale order now allows invoice creation without the \"no line to invoice\" error.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Lumber Inc"
+     ]
+    ],
+    "model": "res.partner"
+   },
+   "ok": true,
+   "result": "{\"model\": \"res.partner\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 15, \"name\": \"Lumber Inc\"}]}",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "invoice_policy"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Office Design Software"
+     ]
+    ],
+    "limit": 5,
+    "model": "product.template"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.template\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 7, \"name\": \"Office Design Software\", \"type\": \"product\", \"invoice_policy\": \"delivery\"}]}",
+   "secs": 0.07,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "order_line"
+    ],
+    "filters": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Lumber Inc"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 2, \"returned\": 2, \"records\": [{\"id\": 706, \"name\": \"S00764\", \"state\": \"sale\", \"order_line\": [\"S00764 - [FURN_9999] Office Design Software (Lumber Inc)\"]}, {\"id\": 6, \"name\": \"S00006\", \"state\": \"sale\", \"order_line\": [\"S00006 - [FURN_0096] Customizable Desk (Steel, White) (Lu...\"]}]}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "picking_type_id"
+    ],
+    "filters": [
+     [
+      "origin",
+      "=",
+      "S00764"
+     ]
+    ],
+    "limit": 5,
+    "model": "stock.picking"
+   },
+   "ok": true,
+   "result": "{\"model\": \"stock.picking\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 565, \"name\": \"WH/OUT/00406\", \"state\": \"confirmed\", \"picking_type_id\": \"YourCompany: Delivery Orders [2]\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "invoice_status"
+    ],
+    "filters": [
+     [
+      "order_id.name",
+      "=",
+      "S00764"
+     ]
+    ],
+    "model": "sale.order.line"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order.line\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 750, \"name\": \"[FURN_9999] Office Design Software\", \"invoice_status\": \"no\"}]}",
+   "secs": 0.09,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Office Design Software\" is set to invoicing policy \"Delivery\", so Odoo blocks invoice creation until the related delivery is validated, resulting in the \"no line to invoice\" message.",
+  "evidence": [
+   {
+    "ref": "T2",
+    "quote": "\"invoice_policy\": \"delivery\"",
+    "why": "Shows the product is configured to invoice on delivery."
+   },
+   {
+    "ref": "T4",
+    "quote": "\"state\": \"confirmed\"",
+    "why": "The delivery picking for the order is not yet done, so no quantity is considered delivered."
+   },
+   {
+    "ref": "T5",
+    "quote": "\"invoice_status\": \"no\"",
+    "why": "The sale order line is not invoiced because delivery has not occurred."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Change the product invoicing policy to \"Invoice on Order\" or validate the delivery picking before creating the invoice.",
+  "fix_steps": [
+   "In Odoo, go to \"Sales > Products > Product Templates\" and open the product \"Office Design Software\".",
+   "Edit the field \"Invoicing Policy\" and select \"Invoice on Order\" (instead of \"Delivery\").",
+   "Save the product.",
+   "Alternatively, go to \"Inventory > Operations > Transfers\", locate the picking \"WH/OUT/00406\" and click \"Validate\" to mark the delivery as done.",
+   "Return to the sale order and click \"Create Invoice\" again."
+  ],
+  "confirm_fixed": "The sale order now allows invoice creation without the \"no line to invoice\" error.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 18061,
+  "completion": 2126,
+  "total": 20187,
+  "cached_prompt": 5376,
+  "max_call_prompt": 3319
+ },
+ "llm_calls": 6,
+ "rate_limit_waits": 5,
+ "rate_limit_wait_secs": 42.0,
+ "seconds": 50.46,
+ "seconds_excluding_waits": 8.46,
+ "llm_seconds": 7.82,
+ "llm_call_seconds": [
+  1.72,
+  1.09,
+  0.22,
+  0.75,
+  0.18,
+  0.59,
+  0.2,
+  0.21,
+  0.91,
+  0.17,
+  1.78
+ ],
+ "tool_seconds": 0.52,
+ "toolbox_start_seconds": 1.44,
+ "status": "ok",
+ "finished_at": "2026-12-25T02:35:47+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "verdict ok but cause misses keywords [['until a delivery', 'until delivery', 'until it is delivered', 'delivery is done', 'after delivery', 'not delivered', 'not been delivered', 'nothing delivered', 'nothing has been delivered', 'qty_delivered']]"
+ },
+ "cost_usd": 0.00398475
+}

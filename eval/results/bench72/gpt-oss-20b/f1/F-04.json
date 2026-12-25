@@ -1,0 +1,126 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-04",
+ "title": "Can't get to customer invoices anymore",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The user demo lacks the \"Invoicing / Billing\" group, which is required to see the Invoicing app icon and access customer invoices.",
+ "confidence": "high",
+ "suggested_fix": "Add the user to the \"Invoicing / Billing\" group.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "account.move",
+    "user_login": "demo"
+   },
+   "quote": "\"groups\": [\"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / User\", \"Manufacturing / User\", \"Point of Sale / User\", \"Purchase / User\", \"Sales / User: Own Documents Only\", \"Technical / Access to export feature\", \"Technical / Mail Te",
+   "why": "Shows the groups the user belongs to; \"Invoicing / Billing\" is missing.",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "LLM 400 (tool_use_failed), attempt 1: '{\"name\": \"search_records\", \"arguments\": {\"model\":\"account.move\",\"filters\":[[\"move_type\",\"=\",\"out_invoice\"],[\"invoice_user_id\",\"=\",\"6\"]],\"fields\":[\"id\",\"name\"}'",
+  "fix step not verified: it names something no tool result showed: Switch to the \"Access Rights\" tab."
+ ],
+ "fix_steps": [
+  "Open Settings > Users & Companies > Users and select the user \"demo\".",
+  "Switch to the \"Access Rights\" tab.",
+  "Check the box for the group \"Invoicing / Billing\" (ID 26).",
+  "Save the changes and log out/in or refresh the UI.",
+  "Verify that the Invoicing icon appears in the Apps menu and that the customer invoices link opens without a permission error."
+ ],
+ "confirm_fixed": "After adding the group, the Invoicing icon should be visible and the customer invoices link should open normally.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "get_access_rules",
+   "args": {
+    "model": "account.move",
+    "user_login": "demo"
+   },
+   "ok": true,
+   "result": "{\"user\": {\"id\": 6, \"login\": \"demo\", \"name\": \"Marc Demo\", \"active\": true, \"internal_user\": true, \"groups\": [\"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / User\", \"Manufacturing / User\", \"Point of Sale / User\", \"Purchase / User\", \"Sales / User: Own Documents Only\", \"Technical / Access to export feature\", \"Technical / Mail Templa",
+   "secs": 0.6,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The user demo lacks the \"Invoicing / Billing\" group, which is required to see the Invoicing app icon and access customer invoices.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "\"groups\": [\"Extra Rights / Contact Creation\", \"Extra Rights / Multi Companies\", \"Extra Rights / Technical Features\", \"Inventory / User\", \"Manufacturing / User\", \"Point of Sale / User\", \"Purchase / User\", \"Sales / User: Own Documents Only\", \"Technical / Access to export feature\", \"Technical / Mail Template Editor\", \"Technical / Manage Lots / Serial Numbers\", \"Technical / Manage Multiple Stock Locations\", \"Technical / Manage Product Variants\", \"Technical / Manage Work Order Operations\", \"Quotation Templates\", \"Technical / Send an automatic reminder email to confirm delivery\", \"User types / Internal User\"]",
+    "why": "Shows the groups the user belongs to; \"Invoicing / Billing\" is missing."
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Add the user to the \"Invoicing / Billing\" group.",
+  "fix_steps": [
+   "Open Settings > Users & Companies > Users and select the user \"demo\".",
+   "Switch to the \"Access Rights\" tab.",
+   "Check the box for the group \"Invoicing / Billing\" (ID 26).",
+   "Save the changes and log out/in or refresh the UI.",
+   "Verify that the Invoicing icon appears in the Apps menu and that the customer invoices link opens without a permission error."
+  ],
+  "confirm_fixed": "After adding the group, the Invoicing icon should be visible and the customer invoices link should open normally.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 6933,
+  "completion": 1852,
+  "total": 8785,
+  "cached_prompt": 0,
+  "max_call_prompt": 4229
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 1,
+ "rate_limit_wait_secs": 40.0,
+ "seconds": 47.66,
+ "seconds_excluding_waits": 7.66,
+ "llm_seconds": 6.43,
+ "llm_call_seconds": [
+  0.99,
+  2.77,
+  0.2,
+  2.47
+ ],
+ "tool_seconds": 0.6,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:22:11+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": true,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": false,
+  "reason": "verdict and cause match"
+ },
+ "cost_usd": 0.001075575
+}

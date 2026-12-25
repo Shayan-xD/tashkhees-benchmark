@@ -1,0 +1,20 @@
+{
+ "bench": "bench72",
+ "set": "f2a",
+ "id": "F2-09",
+ "title": "Lumber Inc invoice status Reversed?",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": "healthy",
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "status": "infra_error",
+ "infra_error": "daily limit: all 1 API key(s) have used up their daily quota for model openai/gpt-oss-20b; the first resets at 2026-12-25 03:00 UTC (Groq: 05:00 PKT). Resume then with the same command.",
+ "attempts": 1,
+ "tokens": null,
+ "seconds": null,
+ "finished_at": "2026-12-25T02:46:06+00:00"
+}

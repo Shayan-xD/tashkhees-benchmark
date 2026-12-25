@@ -1,0 +1,246 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-11",
+ "title": "Need to get rid of a wrong POS sale",
+ "expected_verdict": "no fault found",
+ "type": "no-fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "date_order",
+     "partner_id"
+    ],
+    "filters": [
+     [
+      "state",
+      "=",
+      "sale"
+     ]
+    ],
+    "limit": 5,
+    "model": "sale.order",
+    "order": "date_order desc"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 20, \"returned\": 5, \"records\": [{\"id\": 261, \"name\": \"S00316\", \"state\": \"sale\", \"date_order\": \"2026-12-10 16:32:51\", \"partner_id\": \"Azure Interior [14]\"}, {\"id\": 62, \"name\": \"S00085\", \"state\": \"sale\", \"date_order\": \"2026-11-03 14:28:48\", \"partner_id\": \"Gemini Furniture [11]\"}, {\"id\": 60, \"name\": \"S00083\", \"state\": \"sale\", \"date_order\": \"2026-11-03 14:28:48\", \"partner",
+   "secs": 0.17,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "state",
+     "date_order",
+     "pos_session_id"
+    ],
+    "filters": [
+     [
+      "pos_session_id",
+      "!=",
+      null
+     ]
+    ],
+    "limit": 10,
+    "model": "sale.order"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'pos_session_id' on sale.order; closest valid fields: id",
+   "secs": 0.06,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "date_order",
+     "pos_session_id",
+     "pos_reference"
+    ],
+    "filters": [
+     [
+      "date_order",
+      ">",
+      "2026-12-24 00:00:00"
+     ],
+     [
+      "date_order",
+      "<",
+      "2026-12-26 00:00:00"
+     ]
+    ],
+    "limit": 10,
+    "model": "sale.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"pos_session_id\", \"pos_reference\"], \"did_you_mean\": {\"pos_session_id\": [\"id\"], \"pos_reference\": [\"reference\"]}}",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "date_order",
+     "pos_reference"
+    ],
+    "filters": [
+     [
+      "date_order",
+      ">",
+      "2026-12-20 00:00:00"
+     ]
+    ],
+    "limit": 10,
+    "model": "sale.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 0, \"returned\": 0, \"records\": [], \"ignored_fields\": [\"pos_reference\"], \"did_you_mean\": {\"pos_reference\": [\"reference\"]}}",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "date_order",
+     "reference"
+    ],
+    "filters": [
+     [
+      "reference",
+      "ilike",
+      "Shop"
+     ]
+    ],
+    "limit": 10,
+    "model": "sale.order"
+   },
+   "ok": true,
+   "result": "{\"model\": \"sale.order\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.11,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T6",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "state",
+     "date_order",
+     "reference",
+     "pos_session_id"
+    ],
+    "filters": [
+     [
+      "pos_session_id",
+      "!=",
+      null
+     ]
+    ],
+    "limit": 10,
+    "model": "pos.session"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: unknown field 'pos_session_id' on pos.session; closest valid fields: id",
+   "secs": 0.05,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 26241,
+  "completion": 5228,
+  "total": 31469,
+  "cached_prompt": 20736,
+  "max_call_prompt": 3609
+ },
+ "llm_calls": 8,
+ "rate_limit_waits": 3,
+ "rate_limit_wait_secs": 37.0,
+ "seconds": 46.79,
+ "seconds_excluding_waits": 9.79,
+ "llm_seconds": 9.13,
+ "llm_call_seconds": [
+  0.61,
+  0.55,
+  0.76,
+  1.1,
+  0.79,
+  0.29,
+  0.7,
+  0.31,
+  1.3,
+  0.28,
+  2.44
+ ],
+ "tool_seconds": 0.65,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:32:54+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'no fault found', got 'not sure'"
+ },
+ "cost_usd": 0.003536475
+}

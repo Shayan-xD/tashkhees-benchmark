@@ -1,0 +1,125 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-03",
+ "title": "Delivery validate nahi ho rahi",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "verdict": "not sure",
+ "cause": null,
+ "confidence": null,
+ "suggested_fix": null,
+ "evidence": [],
+ "rejected_evidence": [],
+ "notes": [
+  "final reply was not valid JSON",
+  "no parseable answer from the model"
+ ],
+ "fix_steps": [],
+ "confirm_fixed": null,
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "code",
+     "default_location_src_id",
+     "default_location_dest_id",
+     "active"
+    ],
+    "limit": 10,
+    "model": "stock.picking.type"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: model 'stock.picking.type' is not allowed; allowed: account.account, account.fiscal.position, account.fiscal.position.tax, account.full.reconcile, account.invoice.report, account.journal, account.move, account.move.line, account.partial.reconcile, account.payment, account.payment.term, account.payment.term.line, account.tax, ir.actions.server, ir.cron, ir.filte",
+   "secs": 0.18,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "name",
+     "picking_type_id",
+     "state"
+    ],
+    "filters": [
+     [
+      "picking_type_id.name",
+      "ilike",
+      "Transfer"
+     ],
+     [
+      "state",
+      "in",
+      "waiting,confirmed"
+     ]
+    ],
+    "limit": 10,
+    "model": "stock.picking"
+   },
+   "ok": false,
+   "result": "Error executing tool search_records: Contact your administrator to request access if necessary.",
+   "secs": 0.24,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": null,
+ "tokens": {
+  "prompt": 12007,
+  "completion": 6268,
+  "total": 18275,
+  "cached_prompt": 0,
+  "max_call_prompt": 3150
+ },
+ "llm_calls": 4,
+ "rate_limit_waits": 4,
+ "rate_limit_wait_secs": 58.0,
+ "seconds": 69.59,
+ "seconds_excluding_waits": 11.59,
+ "llm_seconds": 11.18,
+ "llm_call_seconds": [
+  1.57,
+  2.58,
+  0.23,
+  2.94,
+  0.41,
+  0.39,
+  0.29,
+  2.77
+ ],
+ "tool_seconds": 0.42,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:20:17+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": false,
+  "right_evidence": false,
+  "abstained": true,
+  "confident_wrong": false,
+  "reason": "expected verdict 'cause', got 'not sure'"
+ },
+ "cost_usd": 0.002780925
+}

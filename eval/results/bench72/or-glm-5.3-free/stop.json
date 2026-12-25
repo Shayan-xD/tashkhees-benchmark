@@ -1,7 +1,7 @@
 {
- "time": "2026-12-24T11:58:06+00:00",
+ "time": "2026-12-25T01:11:11+00:00",
  "set": "h2",
  "ticket": "H2-03",
  "reason": "early stop: the first 3 tickets all ended as infrastructure failures; last: LLM call failed: RateLimitError: Error code: 429 - Provider returned error",
- "resets_at": "2026-12-25T00:00:00+00:00"
+ "resets_at": "2026-12-26T00:00:00+00:00"
 }

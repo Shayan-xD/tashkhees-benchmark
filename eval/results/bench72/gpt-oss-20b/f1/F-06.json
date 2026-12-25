@@ -1,0 +1,272 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-06",
+ "title": "Cleaning accrual won't post",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The journal \"Miscellaneous Operations\" does not exist in the system, so the entry cannot be posted.",
+ "confidence": "high",
+ "suggested_fix": "Recreate or rename the missing journal to allow posting.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Miscellaneous"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.journal"
+   },
+   "quote": "{\"model\": \"account.journal\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "why": "No journal with name containing \"Miscellaneous\" found",
+   "match": "verbatim"
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "limit": 25,
+    "model": "account.journal"
+   },
+   "quote": "{\"id\": 9, \"name\": \"Point of Sale\", \"type\": \"general\", \"company_id\": \"YourCompany [1]\"}",
+   "why": "Shows all existing journals; none match the missing name",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: Create a new journal named \"Miscellaneous Operations\" of type \"General\" (or the appropriate type)."
+ ],
+ "fix_steps": [
+  "Navigate to Accounting > Configuration > Journals.",
+  "Create a new journal named \"Miscellaneous Operations\" of type \"General\" (or the appropriate type).",
+  "Set the default debit/credit accounts and any required settings.",
+  "Save the journal.",
+  "Reopen the pending entry and click Post again."
+ ],
+ "confirm_fixed": "After posting, the entry should appear in the journal entries list and the status should change to \"Posted\".",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Miscellaneous"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.journal"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.journal\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.16,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T2",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Operations"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.journal"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.journal\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.12,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T3",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "=",
+      "Miscellaneous Operations"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.journal"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.journal\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T4",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "limit": 25,
+    "model": "account.journal"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.journal\", \"total\": 8, \"returned\": 8, \"records\": [{\"id\": 9, \"name\": \"Point of Sale\", \"type\": \"general\", \"company_id\": \"YourCompany [1]\"}, {\"id\": 8, \"name\": \"Inventory Valuation\", \"type\": \"general\", \"company_id\": \"YourCompany [1]\"}, {\"id\": 7, \"name\": \"Cash\", \"type\": \"cash\", \"company_id\": \"YourCompany [1]\"}, {\"id\": 6, \"name\": \"Bank\", \"type\": \"bank\", \"company_id\": \"YourCompany [1]\"}",
+   "secs": 0.23,
+   "repeat_of": null,
+   "by_code": false
+  },
+  {
+   "ref": "T5",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type",
+     "company_id"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Misc"
+     ]
+    ],
+    "limit": 10,
+    "model": "account.journal"
+   },
+   "ok": true,
+   "result": "{\"model\": \"account.journal\", \"total\": 0, \"returned\": 0, \"records\": []}",
+   "secs": 0.13,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The journal \"Miscellaneous Operations\" does not exist in the system, so the entry cannot be posted.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "{\"model\": \"account.journal\", \"total\": 0, \"returned\": 0, \"records\": []}",
+    "why": "No journal with name containing \"Miscellaneous\" found"
+   },
+   {
+    "ref": "T4",
+    "quote": "{\"id\": 9, \"name\": \"Point of Sale\", \"type\": \"general\", \"company_id\": \"YourCompany [1]\"}",
+    "why": "Shows all existing journals; none match the missing name"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Recreate or rename the missing journal to allow posting.",
+  "fix_steps": [
+   "Navigate to Accounting > Configuration > Journals.",
+   "Create a new journal named \"Miscellaneous Operations\" of type \"General\" (or the appropriate type).",
+   "Set the default debit/credit accounts and any required settings.",
+   "Save the journal.",
+   "Reopen the pending entry and click Post again."
+  ],
+  "confirm_fixed": "After posting, the entry should appear in the journal entries list and the status should change to \"Posted\".",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 17940,
+  "completion": 2216,
+  "total": 20156,
+  "cached_prompt": 16384,
+  "max_call_prompt": 3349
+ },
+ "llm_calls": 6,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 5.38,
+ "seconds_excluding_waits": 5.38,
+ "llm_seconds": 4.61,
+ "llm_call_seconds": [
+  0.98,
+  0.45,
+  0.49,
+  0.49,
+  0.69,
+  1.51
+ ],
+ "tool_seconds": 0.77,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:24:55+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "verdict ok but cause misses keywords [['archiv', 'inactive', 'not active', 'active: false', 'active=false', 'deactivat']]"
+ },
+ "cost_usd": 0.0020103
+}

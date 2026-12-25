@@ -1,0 +1,143 @@
+{
+ "bench": "bench72",
+ "set": "f1",
+ "id": "F-08",
+ "title": "Freight not offered when adding costs to received goods",
+ "expected_verdict": "cause",
+ "type": "fault",
+ "shape": null,
+ "model": "openai/gpt-oss-20b",
+ "model_name": "gpt-oss-20b",
+ "provider": "groq",
+ "run": 1,
+ "today": "2026-12-25",
+ "fix_steps_unverified": [
+  1
+ ],
+ "verdict": "cause",
+ "cause": "The product \"Freight Charges\" is defined as a service, so it is not available in the Add Cost wizard for received goods, which only lists stockable products.",
+ "confidence": "high",
+ "suggested_fix": "Change the product type of \"Freight Charges\" to \"Stockable Product\" (type \"product\") or create a new stockable product for freight charges.",
+ "evidence": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Freight Charges"
+     ]
+    ],
+    "limit": 10,
+    "model": "product.product"
+   },
+   "quote": "{\"id\": 98, \"name\": \"Freight Charges\", \"type\": \"service\"}",
+   "why": "Shows the product type is service, not stockable",
+   "match": "verbatim"
+  }
+ ],
+ "rejected_evidence": [],
+ "notes": [
+  "fix step not verified: it names something no tool result showed: In the \"Inventory\" tab, set the product type to \"Stockable Product\" (type \"product\")"
+ ],
+ "fix_steps": [
+  "Open the product form for \"Freight Charges\" (or create a new product)",
+  "In the \"Inventory\" tab, set the product type to \"Stockable Product\" (type \"product\")",
+  "Save the changes"
+ ],
+ "confirm_fixed": "After changing the product type, open the receipt and use the \"Add Cost\" wizard; \"Freight Charges\" should now appear in the product selection list.",
+ "next_checks": [],
+ "client": "demo",
+ "log_evidence": "available",
+ "limitations": [],
+ "key_label": "key 1",
+ "key_labels": [
+  "key 1"
+ ],
+ "infra_error": null,
+ "tool_calls": [
+  {
+   "ref": "T1",
+   "tool": "search_records",
+   "args": {
+    "fields": [
+     "id",
+     "name",
+     "type"
+    ],
+    "filters": [
+     [
+      "name",
+      "ilike",
+      "Freight Charges"
+     ]
+    ],
+    "limit": 10,
+    "model": "product.product"
+   },
+   "ok": true,
+   "result": "{\"model\": \"product.product\", \"total\": 1, \"returned\": 1, \"records\": [{\"id\": 98, \"name\": \"Freight Charges\", \"type\": \"service\"}]}",
+   "secs": 0.15,
+   "repeat_of": null,
+   "by_code": false
+  }
+ ],
+ "raw_answer": {
+  "verdict": "cause",
+  "cause": "The product \"Freight Charges\" is defined as a service, so it is not available in the Add Cost wizard for received goods, which only lists stockable products.",
+  "evidence": [
+   {
+    "ref": "T1",
+    "quote": "{\"id\": 98, \"name\": \"Freight Charges\", \"type\": \"service\"}",
+    "why": "Shows the product type is service, not stockable"
+   }
+  ],
+  "confidence": "high",
+  "suggested_fix": "Change the product type of \"Freight Charges\" to \"Stockable Product\" (type \"product\") or create a new stockable product for freight charges.",
+  "fix_steps": [
+   "Open the product form for \"Freight Charges\" (or create a new product)",
+   "In the \"Inventory\" tab, set the product type to \"Stockable Product\" (type \"product\")",
+   "Save the changes"
+  ],
+  "confirm_fixed": "After changing the product type, open the receipt and use the \"Add Cost\" wizard; \"Freight Charges\" should now appear in the product selection list.",
+  "next_checks": []
+ },
+ "tokens": {
+  "prompt": 5518,
+  "completion": 1172,
+  "total": 6690,
+  "cached_prompt": 2560,
+  "max_call_prompt": 2808
+ },
+ "llm_calls": 2,
+ "rate_limit_waits": 0,
+ "rate_limit_wait_secs": 0.0,
+ "seconds": 2.63,
+ "seconds_excluding_waits": 2.63,
+ "llm_seconds": 2.48,
+ "llm_call_seconds": [
+  1.29,
+  1.19
+ ],
+ "tool_seconds": 0.15,
+ "toolbox_start_seconds": 1.91,
+ "status": "ok",
+ "finished_at": "2026-12-25T01:28:34+00:00",
+ "attempts": 1,
+ "score": {
+  "correct": false,
+  "verdict_ok": true,
+  "right_evidence": false,
+  "abstained": false,
+  "confident_wrong": true,
+  "reason": "verdict ok but cause misses keywords [['landed cost', 'landed_cost_ok']]"
+ },
+ "cost_usd": 0.00076545
+}
